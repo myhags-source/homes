@@ -1,777 +1,2431 @@
-<!-- ... existing code ... -->
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    html, body {
-<!-- ... existing code ... -->
-          <button id="btn-start-new" class="w-full py-3.5 rounded-xl font-bold text-sm border transition active:scale-95" style="background: rgba(212,175,106,0.14); border-color: #d4af6a; color: #f6efe2;">
-            제1부 제1장 「셜록 홈스 씨」 시작
-          </button>
-          <button id="btn-start-ch2" class="w-full py-3 rounded-xl font-bold text-xs border transition active:scale-95" style="background: rgba(155,17,30,0.42); border-color: rgba(212,175,106,0.7); color: #fef3c7;">
-            ✨ 신규 제1부 제2장 「추리의 과학」 바로 시작
-          </button>
-          <button id="btn-cover-toc" class="w-full py-2.5 rounded-xl text-xs font-bold text-amber-200/90 border border-amber-200/30 active:scale-95">
-            📚 전 14장 전체 목차 보기
-          </button>
-        </div>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>주홍색 연구: 왓슨의 만년필, 홈스의 시선</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment: #f4ecd8;
+      --parchment-deep: #e6dac0;
+      --crimson: #8b1e24;
+      --crimson-bright: #e11d48;
+      --navy: #1b365d;
+      --gold: #b08d42;
+      --noir: #0e0e11;
+      --ink: #1f1a14;
+    }
 
-        <div class="text-[10px] text-amber-200/65 mt-3">
-          제1부 제1장·제2장 완역 전문(총 7구간) 수록 · 전 14장 확장 엔진
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0b0908;
+      color: var(--ink);
+      font-family: 'Noto Serif KR', 'AppleMyungjo', 'Batang', Georgia, serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-sans-kr { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+
+    .font-sm .book-text { font-size: 15px; line-height: 1.92; }
+    .font-md .book-text { font-size: 16.5px; line-height: 2.02; }
+    .font-lg .book-text { font-size: 18.5px; line-height: 2.12; }
+
+    #app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--parchment);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(176, 141, 66, 0.14), transparent 46%),
+        radial-gradient(circle at 84% 88%, rgba(139, 30, 36, 0.10), transparent 52%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.92);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    .scroll-area {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 8, 7, 0.78);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.active {
+      display: flex;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-size: 3.1em;
+      line-height: 0.85;
+      padding-right: 10px;
+      padding-top: 4px;
+      font-weight: 900;
+      color: var(--crimson);
+    }
+
+    .sentence-span {
+      cursor: pointer;
+      border-radius: 2px;
+      padding: 1px 2px;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(27, 59, 111, 0.06) 0%,
+          rgba(27, 59, 111, 0.22) 8%,
+          rgba(22, 49, 94, 0.27) 52%,
+          rgba(27, 59, 111, 0.22) 92%,
+          rgba(27, 59, 111, 0.06) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(27, 59, 111, 0.28) 0%,
+          #1B3B6F 6%,
+          #142e57 50%,
+          #1B3B6F 94%,
+          rgba(27, 59, 111, 0.28) 100%
+        );
+      background-repeat: no-repeat;
+      background-position: 0 90%, 0 100%;
+      background-size: 0% 34%, 0% 2.3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition:
+        background-size 0.43s cubic-bezier(0.22, 0.61, 0.36, 1),
+        color 0.28s ease;
+    }
+    .sentence-span:active {
+      background-color: rgba(27, 59, 111, 0.09);
+    }
+    .sentence-span.watson-picked {
+      background-size: 100% 34%, 100% 2.3px;
+      color: #0e2240;
+      font-weight: 700;
+    }
+
+    .fountain-nib-glide {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      z-index: 96;
+      pointer-events: none;
+      transform: translate(-18%, -88%) rotate(42deg);
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.36));
+      opacity: 0;
+      transition:
+        left 0.43s cubic-bezier(0.22, 0.61, 0.36, 1),
+        top 0.43s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.06s ease-out;
+    }
+    .fountain-nib-glide.lifting {
+      transition:
+        left 0.43s cubic-bezier(0.22, 0.61, 0.36, 1),
+        top 0.43s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 0.09s ease-in;
+    }
+
+    .plate-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #1a1410;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(24, 16, 10, 0.35), inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+    .forensic-layer {
+      opacity: 0;
+      transform-origin: center;
+      transition: opacity 0.45s cubic-bezier(.16, .84, .44, 1);
+    }
+    .forensic-layer.unlocked {
+      opacity: 1;
+    }
+
+    .noir-mode {
+      background: var(--noir) !important;
+      color: #f1ece1 !important;
+    }
+    .noir-plate {
+      border-color: #be123c !important;
+      box-shadow: 0 0 28px rgba(225, 29, 72, 0.28), inset 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+    .noir-plate .base-art {
+      filter: grayscale(100%) contrast(136%) brightness(0.64);
+      transition: filter 0.55s ease;
+    }
+
+    @keyframes viewportShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      12% { transform: translate3d(-8px, 5px, 0) rotate(-0.6deg); }
+      25% { transform: translate3d(8px, -5px, 0) rotate(0.6deg); }
+      38% { transform: translate3d(-7px, -4px, 0) rotate(-0.4deg); }
+      52% { transform: translate3d(6px, 4px, 0) rotate(0.4deg); }
+      68% { transform: translate3d(-4px, 2px, 0) rotate(-0.2deg); }
+      84% { transform: translate3d(3px, -2px, 0) rotate(0.2deg); }
+    }
+    .shake-impact {
+      animation: viewportShake 0.46s cubic-bezier(.36, .07, .19, .97) both;
+    }
+
+    @keyframes screenFlash {
+      0% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+    .impact-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 82;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 241, 242, 0.85), rgba(225, 29, 72, 0.45) 55%, transparent 85%);
+      animation: screenFlash 0.42s ease-out forwards;
+    }
+
+    @keyframes shockwaveRing {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 1; border-width: 5px; }
+      100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; border-width: 1px; }
+    }
+    .shockwave-ring {
+      position: fixed;
+      top: 42%;
+      left: 50%;
+      width: 150px;
+      height: 150px;
+      border-radius: 9999px;
+      border-style: solid;
+      z-index: 85;
+      pointer-events: none;
+      animation: shockwaveRing 0.72s cubic-bezier(.16, .84, .44, 1) forwards;
+    }
+
+    @keyframes waxSealSlam {
+      0% { transform: translate(-50%, -50%) scale(3.1) rotate(-24deg); opacity: 0; }
+      42% { transform: translate(-50%, -50%) scale(0.88) rotate(-6deg); opacity: 1; }
+      62% { transform: translate(-50%, -50%) scale(1.06) rotate(-9deg); opacity: 1; }
+      82% { transform: translate(-50%, -50%) scale(1) rotate(-8deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.04) rotate(-8deg); opacity: 0; }
+    }
+    .wax-seal-stamp {
+      position: fixed;
+      top: 42%;
+      left: 50%;
+      z-index: 92;
+      pointer-events: none;
+      padding: 14px 28px;
+      border: 4px double #fde047;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 30%, #dc2626 0%, #881337 65%, #4c0519 100%);
+      color: #fffbeb;
+      font-weight: 900;
+      font-size: 23px;
+      letter-spacing: 0.14em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      box-shadow:
+        0 14px 36px rgba(225, 29, 72, 0.85),
+        0 0 0 4px #7f1d1d,
+        inset 0 2px 10px rgba(255, 255, 255, 0.35);
+      animation: waxSealSlam 1.08s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    @keyframes comboFloat {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+      30% { transform: translate(-50%, -48px) scale(1.12); opacity: 1; }
+      80% { transform: translate(-50%, -62px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -74px) scale(0.95); opacity: 0; }
+    }
+    .combo-callout {
+      position: fixed;
+      top: 34%;
+      left: 50%;
+      z-index: 94;
+      pointer-events: none;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #1c1917;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.65);
+      animation: comboFloat 1.05s ease-out forwards;
+    }
+
+    @keyframes crimsonSlash {
+      0% { transform: translate(-50%, -50%) rotate(-28deg) scaleX(0); opacity: 1; }
+      45% { transform: translate(-50%, -50%) rotate(-28deg) scaleX(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -50%) rotate(-28deg) scaleX(1.2); opacity: 0; }
+    }
+    .razor-slash {
+      position: fixed;
+      top: 44%;
+      left: 50%;
+      width: 125vw;
+      height: 4px;
+      z-index: 90;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, #f43f5e 20%, #ffffff 50%, #f43f5e 80%, transparent);
+      box-shadow: 0 0 18px #f43f5e;
+      animation: crimsonSlash 0.55s cubic-bezier(.16, .84, .44, 1) forwards;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 89;
+      pointer-events: none;
+    }
+
+    @keyframes cardRevealIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .clue-card-enter {
+      animation: cardRevealIn 0.36s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-md">
+  <canvas id="fx-canvas"></canvas>
+
+  <div id="app-shell">
+    <!-- 상단 공통 툴바 -->
+    <header id="global-header" class="shrink-0 flex items-center justify-between px-3.5 py-2.5 border-b" style="border-color: rgba(176,141,66,0.42); background: rgba(232,222,195,0.92);">
+      <button id="btn-home" class="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg border active:scale-95" style="border-color: rgba(176,141,66,0.52);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>표지</span>
+      </button>
+
+      <div id="header-progress-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background: rgba(139,30,36,0.12); color: var(--crimson);">
+        0 / 7구간 완료
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-font" title="글자 크기" class="text-xs font-bold px-2 py-1.5 rounded-lg border active:scale-95" style="border-color: rgba(176,141,66,0.52);">
+          가+
+        </button>
+        <button id="btn-sfx" title="효과음" class="text-xs font-bold px-2 py-1.5 rounded-lg border active:scale-95" style="border-color: rgba(176,141,66,0.52);">
+          소리
+        </button>
+        <button id="btn-library" title="주석본 서재" class="flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border active:scale-95" style="border-color: rgba(176,141,66,0.52);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>주석본</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. 표지 화면 -->
+    <section id="screen-cover" class="screen active scroll-area px-5 py-5 justify-between">
+      <div class="rounded-2xl p-5 border-2 shadow-xl text-center relative overflow-hidden" style="background: linear-gradient(165deg, #2b1315 0%, #140a0b 100%); border-color: var(--gold); color: #f4ecd8;">
+        <div class="flex justify-center mb-2.5">
+          <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="#1e1210" stroke="#b08d42" stroke-width="2"/>
+            <circle cx="27" cy="27" r="11" fill="none" stroke="#f5d08a" stroke-width="2.4"/>
+            <line x1="35" y1="35" x2="47" y2="47" stroke="#f5d08a" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M44 15 L23 36 L19 45 L28 41 L49 20 Z" fill="#e11d48" stroke="#fef08a" stroke-width="1.3"/>
+            <line x1="23" y1="36" x2="28" y2="41" stroke="#fef08a" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="text-[10px] tracking-[0.22em] font-bold mb-1" style="color: #e2b857;">아서 코난 도일 원작 · 한국어 완역</div>
+        <h1 class="text-2xl font-black tracking-tight leading-snug mb-1" style="color: #fdf6e7;">주홍색 연구</h1>
+        <p class="text-xs font-bold mb-3" style="color: #e2b857;">왓슨의 만년필, 홈스의 시선 — 원문 완역 에디션</p>
+        <div class="w-16 h-0.5 mx-auto mb-3" style="background: var(--crimson-bright);"></div>
+        <p class="text-[11.5px] leading-relaxed opacity-90">
+          밑줄 힌트 없는 원작 소설을 직접 읽으며 <strong>왓슨의 만년필</strong>로 단서를 짚고,<br />
+          장면의 끝에서 <strong>홈스의 시선</strong>과 대조하여 진실의 타격감을 체험하십시오.
+        </p>
+      </div>
+
+      <div class="my-3.5 space-y-2">
+        <button id="btn-start-ch1" class="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white shadow-lg flex items-center justify-between active:scale-98" style="background: linear-gradient(135deg, var(--crimson), #5f0f14);">
+          <span>사건 파일 열기 (제1장부터 시작)</span>
+          <span>→</span>
+        </button>
+
+        <button id="btn-resume" class="hidden w-full py-3 px-4 rounded-xl font-bold text-xs text-white shadow flex items-center justify-between active:scale-98" style="background: linear-gradient(135deg, var(--navy), #0f233c);">
+          <span id="resume-label">이어서 읽기</span>
+          <span>→</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-open-toc" class="py-2.5 px-3 rounded-xl font-bold text-xs border text-center shadow-sm active:scale-98" style="background: #fbf5e6; border-color: var(--gold); color: var(--ink);">
+            전체 목차 (14장)
+          </button>
+          <button id="btn-cover-library" class="py-2.5 px-3 rounded-xl font-bold text-xs border text-center shadow-sm active:scale-98" style="background: #fbf5e6; border-color: var(--gold); color: var(--crimson);">
+            주석본 서재
+          </button>
         </div>
       </div>
+
+      <div class="rounded-2xl p-3.5 border space-y-2" style="background: rgba(232,222,195,0.68); border-color: rgba(176,141,66,0.45);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold" style="color: var(--crimson);">수록 구간 바로가기 (제1부 제1장 · 제2장)</span>
+          <span id="cover-stats" class="text-[11px] font-bold opacity-75">완료 0 / 7구간</span>
+        </div>
+        <div id="quick-sections-list" class="space-y-1.5 text-xs"></div>
+      </div>
     </section>
-<!-- ... existing code ... -->
-    <!-- =========================================================
-         8. 모달: 챕터 완독 보고서 (1장·2장 공용)
-         ========================================================= -->
-    <div id="report-modal" class="hidden absolute inset-0 z-80 flex items-center justify-center p-4 overflow-y-auto" style="background: rgba(12,7,6,0.93);">
-      <div class="w-full max-w-sm rounded-2xl p-5 text-center space-y-3.5 border-2" style="background: #f6efe2; border-color: #9a7b3e; color: #241c15;">
-        <div id="rep-code" class="font-cinzel text-[10px] tracking-[0.26em] font-bold" style="color: #9b111e;">CHAPTER COMPLETION REPORT</div>
-        <h2 id="rep-title" class="font-book text-xl font-extrabold" style="color: #9b111e;">제1부 제1장 완독 보고서</h2>
-        <div id="rep-sub" class="text-xs opacity-75">「셜록 홈스 씨」 원문 완역 3구간 완료</div>
-        <div id="rep-grade" class="inline-block px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background: #9b111e;">S등급 · 베이커 가의 명예 파트너</div>
+
+    <!-- 2. 핵심 질문 게이트 화면 -->
+    <section id="screen-gate" class="screen scroll-area px-5 py-6 justify-center">
+      <div class="rounded-2xl p-6 border-2 shadow-2xl space-y-4 text-center" style="background: #fbf6e8; border-color: var(--gold);">
+        <div id="gate-badge" class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold text-white" style="background: var(--crimson);">
+          제1부 제1장 · 제1구간
+        </div>
+        <h2 id="gate-title" class="text-xl font-black leading-snug">셜록 홈스 씨 - 아프가니스탄의 귀환</h2>
+        <div class="h-px w-full" style="background: rgba(176,141,66,0.38);"></div>
+
+        <div class="text-left p-4 rounded-xl border space-y-2" style="background: var(--parchment-deep); border-color: rgba(139,30,36,0.38);">
+          <div class="text-[11px] font-bold" style="color: var(--crimson);">이번 구간의 핵심 질문</div>
+          <p id="gate-question" class="text-sm font-bold leading-relaxed"></p>
+        </div>
+
+        <div class="p-3 rounded-xl text-xs leading-relaxed" style="background: rgba(27,54,93,0.09); color: var(--navy);">
+          본문에는 <strong>밑줄 힌트가 전혀 없습니다.</strong><br />
+          질문에 답이 되는 결정적 문장 <strong id="gate-target-count" class="underline">3문장</strong>을 왓슨의 만년필로 찾아내십시오.
+        </div>
+
+        <button id="btn-enter-read" class="w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-lg active:scale-98" style="background: linear-gradient(135deg, var(--navy), #0f233c);">
+          만년필을 들고 본문 읽기 시작
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 독서 & 만년필 채집 화면 -->
+    <section id="screen-read" class="screen">
+      <div class="shrink-0 px-3.5 py-2 border-b" style="background: #ede3ca; border-color: rgba(176,141,66,0.42);">
+        <button id="btn-toggle-q" class="w-full flex items-center justify-between text-left text-xs font-bold" style="color: var(--crimson);">
+          <span class="truncate pr-2" id="read-short-q">핵심 질문 보기</span>
+          <span id="read-q-arrow" class="text-[10px] shrink-0">▼ 펼치기</span>
+        </button>
+        <p id="read-full-q" class="hidden mt-2 pt-2 border-t text-xs leading-relaxed font-semibold" style="border-color: rgba(176,141,66,0.3); color: var(--ink);"></p>
+      </div>
+
+      <div id="read-scroll" class="scroll-area flex-1 px-4 py-4 space-y-4">
+        <div>
+          <div id="read-sec-meta" class="text-[11px] tracking-wider font-bold" style="color: var(--crimson);">제1부 · 제1장 · 제1구간</div>
+          <h2 id="read-sec-title" class="text-lg font-black mt-0.5">셜록 홈스 씨 - 아프가니스탄의 귀환</h2>
+        </div>
+
+        <figure class="space-y-1.5">
+          <div id="read-plate" class="plate-frame"></div>
+          <figcaption id="read-caption" class="text-[11px] text-center opacity-80 italic"></figcaption>
+        </figure>
+
+        <div id="read-paragraphs" class="book-text space-y-4 pt-1 pb-6"></div>
+      </div>
+
+      <div class="shrink-0 px-3.5 py-2.5 border-t flex items-center justify-between gap-2" style="background: #e8dec3; border-color: rgba(176,141,66,0.48);">
+        <button id="btn-my-lines" class="px-3 py-2.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 shrink-0 active:scale-95" style="background: #fbf5e6; border-color: var(--navy); color: var(--navy);">
+          <span>남은 잉크</span>
+          <span id="ink-counter" class="px-1.5 py-0.5 rounded-full text-[10px] text-white" style="background: var(--navy);">5방울</span>
+        </button>
+
+        <button id="btn-submit-lines" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-white shadow-md active:scale-98" style="background: linear-gradient(135deg, var(--crimson), #5f0f14);">
+          왓슨의 밑줄 마감 · 홈스의 시선 대조하기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 홈스의 시선 대조 화면 -->
+    <section id="screen-reveal" class="screen noir-mode">
+      <div id="reveal-scroll" class="scroll-area flex-1 px-4 py-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10.5px] tracking-widest font-bold" style="color: #fb7185;">홈스의 시선 — 사건의 해부</div>
+            <h2 id="rev-title" class="text-base font-black text-amber-100 mt-0.5">홈스의 시선 해부</h2>
+          </div>
+          <div id="rev-combo-badge" class="px-2.5 py-1 rounded-full font-sans-kr text-xs font-black" style="background: rgba(225,29,72,0.28); border: 1px solid #fb7185; color: #ffe4e6;">
+            0 연속 동조
+          </div>
+        </div>
+
+        <div id="rev-plate" class="plate-frame noir-plate"></div>
+
+        <div id="rev-errant-box" class="hidden rounded-xl p-3.5 border space-y-2" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16);">
+          <div class="text-[11px] font-bold text-amber-300">왓슨의 빗나간 밑줄에 대한 홈스의 한마디</div>
+          <div id="rev-errant-list" class="space-y-2 text-xs text-stone-300"></div>
+        </div>
+
+        <div id="rev-clues-list" class="space-y-3"></div>
+
+        <div id="rev-summary-box" class="hidden rounded-xl p-4 border-2 space-y-2 clue-card-enter" style="background: rgba(136,19,55,0.26); border-color: #fb7185;">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-300">홈스의 종합 추론 결론</span>
+            <span id="rev-score-pill" class="text-xs font-bold px-2 py-0.5 rounded bg-rose-900 text-rose-100">0 / 3 동조</span>
+          </div>
+          <p id="rev-synth-text" class="text-xs leading-relaxed text-stone-200"></p>
+        </div>
+      </div>
+
+      <div class="shrink-0 px-4 py-3 border-t flex gap-2" style="background: #141418; border-color: rgba(255,255,255,0.14);">
+        <button id="btn-rev-step" class="flex-1 py-3.5 rounded-xl font-bold text-xs text-white shadow-lg active:scale-98" style="background: linear-gradient(135deg, #be123c, #881337);">
+          핵심 단서 해부 (1 / 3)
+        </button>
+        <button id="btn-rev-next" class="hidden flex-1 py-3.5 rounded-xl font-black text-xs text-stone-950 shadow-lg active:scale-98" style="background: linear-gradient(135deg, #fbbf24, #d97706);">
+          다음 구간으로 이동 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. 모달: 전체 14장 목차 -->
+    <div id="modal-toc" class="modal">
+      <div class="w-full max-w-md rounded-2xl p-4 border-2 space-y-3 h-[82dvh] flex flex-col" style="background: var(--parchment); border-color: var(--gold);">
+        <div class="flex items-center justify-between border-b pb-2.5" style="border-color: rgba(176,141,66,0.4);">
+          <div>
+            <h3 class="text-sm font-bold" style="color: var(--crimson);">주홍색 연구 · 전 14장 전체 목차</h3>
+            <p class="text-[10.5px] opacity-75">제1부 제1장·제2장 완역 플레이 가능 (제3장~제14장 편찬 중)</p>
+          </div>
+          <button id="btn-close-toc" class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="border-color: rgba(176,141,66,0.52);">닫기</button>
+        </div>
+        <div id="toc-modal-body" class="scroll-area flex-1 space-y-2.5 pr-1 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- 6. 모달: 왓슨의 밑줄 서랍 -->
+    <div id="modal-lines" class="modal">
+      <div class="w-full max-w-sm rounded-2xl p-4 border-2 space-y-3 max-h-[80dvh] flex flex-col" style="background: var(--parchment); border-color: var(--navy);">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold" style="color: var(--navy);">왓슨이 그은 만년필 밑줄</h3>
+          <button id="btn-close-lines" class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="border-color: rgba(27,54,93,0.35);">닫기</button>
+        </div>
+        <p class="text-[11px] opacity-75">문장을 누르면 밑줄을 취소하고 잉크를 회수합니다.</p>
+        <div id="my-lines-list" class="scroll-area flex-1 space-y-2 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- 7. 모달: 주석본 서재 -->
+    <div id="modal-library" class="modal">
+      <div class="w-full max-w-md rounded-2xl p-4 border-2 space-y-3 h-[84dvh] flex flex-col" style="background: var(--parchment); border-color: var(--gold);">
+        <div class="flex items-center justify-between border-b pb-2.5" style="border-color: rgba(176,141,66,0.38);">
+          <div>
+            <h3 class="text-sm font-bold" style="color: var(--crimson);">이중 주석본 서재</h3>
+            <p class="text-[10.5px] opacity-75">남색 밑줄: 왓슨의 선택 · 주홍 하이라이트: 홈스의 시선</p>
+          </div>
+          <button id="btn-close-library" class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="border-color: rgba(176,141,66,0.48);">닫기</button>
+        </div>
+        <div id="library-body" class="scroll-area flex-1 space-y-5 pr-1"></div>
+      </div>
+    </div>
+
+    <!-- 8. 모달: 챕터 / 완독 사건 보고서 -->
+    <div id="modal-report" class="modal">
+      <div class="w-full max-w-sm rounded-2xl p-5 border-2 text-center space-y-3.5 shadow-2xl" style="background: #fbf5e6; border-color: var(--gold);">
+        <div class="text-[10.5px] tracking-[0.2em] font-bold" style="color: var(--crimson);">베이커 가 221B 사건 종결 증서</div>
+        <h2 id="rep-title" class="text-xl font-black" style="color: var(--crimson);">제1부 제1장 완독 보고서</h2>
+        <p id="rep-sub" class="text-xs opacity-80">「셜록 홈스 씨」 원문 완역 완료</p>
+
+        <div id="rep-grade" class="inline-block px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--crimson);">
+          S등급 · 베이커 가의 명예 파트너
+        </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="p-2.5 rounded-xl border" style="background: #ece0cb; border-color: rgba(154,123,62,0.45);">
-            <div class="text-[10px] opacity-70">이번 장 시선 동조율</div>
-            <div id="rep-sync" class="font-bold text-sm mt-0.5" style="color: #9b111e;">0 / 12 (0%)</div>
+          <div class="p-2.5 rounded-xl border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.4);">
+            <div class="text-[10px] opacity-70">홈스와의 시선 동조율</div>
+            <div id="rep-sync" class="font-bold text-sm mt-0.5" style="color: var(--crimson);">0 / 10</div>
           </div>
-          <div class="p-2.5 rounded-xl border" style="background: #ece0cb; border-color: rgba(154,123,62,0.45);">
-            <div class="text-[10px] opacity-70">최대 연속 동조</div>
-            <div id="rep-combo" class="font-bold text-sm mt-0.5" style="color: #9b111e;">0 COMBO</div>
+          <div class="p-2.5 rounded-xl border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.4);">
+            <div class="text-[10px] opacity-70">최고 연속 동조</div>
+            <div id="rep-combo" class="font-bold text-sm mt-0.5" style="color: var(--crimson);">0 연속</div>
           </div>
         </div>
 
-        <div id="rep-breakdown" class="text-left text-[11px] space-y-1 p-3 rounded-xl border" style="background: #ece0cb; border-color: rgba(154,123,62,0.4);"></div>
+        <div id="rep-breakdown" class="text-left text-xs space-y-1.5 p-3 rounded-xl border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.38);"></div>
 
-        <div class="p-3 rounded-xl text-left text-[11px] border space-y-1" style="background: rgba(155,17,30,0.06); border-color: rgba(155,17,30,0.28);">
-          <div id="rep-next-title" class="font-bold" style="color: #9b111e;">🔜 다음 장 예고 · 제1부 제2장 「추리의 과학」</div>
-          <p id="rep-next-desc" class="opacity-80 leading-relaxed">베이커 가 221B에서의 첫 아침. 왓슨은 홈스의 기이한 지식 목록을 작성하고, 마침내 "아프가니스탄에서 오셨군요"의 비밀을 듣게 됩니다.</p>
-        </div>
-
-        <div class="space-y-2">
-          <button id="btn-rep-next-ch" class="hidden w-full min-h-[46px] rounded-xl font-bold text-xs text-white shadow-md active:scale-95" style="background: linear-gradient(135deg, #1d3557, #102138);">
-            ➡️ 제1부 제2장 「추리의 과학」 바로 시작
+        <div class="space-y-2 pt-1">
+          <button id="btn-rep-next-ch" class="w-full py-3 rounded-xl font-bold text-xs text-white shadow active:scale-98" style="background: linear-gradient(135deg, var(--navy), #0f233c);">
+            다음 장 계속 읽기 →
           </button>
-          <button id="btn-rep-book" class="w-full min-h-[44px] rounded-xl font-bold text-xs text-white" style="background: #9b111e;">
-            📖 이중 주석본 서재에서 통독하기
+          <button id="btn-rep-library" class="w-full py-2.5 rounded-xl font-bold text-xs text-white active:scale-98" style="background: var(--crimson);">
+            주석본 서재에서 통독하기
           </button>
-          <button id="btn-rep-toc" class="w-full min-h-[42px] rounded-xl font-bold text-xs border" style="border-color: #9a7b3e;">
-            📚 전 14장 목차 보기
+          <button id="btn-rep-home" class="w-full py-2 rounded-xl font-bold text-xs border" style="border-color: var(--gold);">
+            표지로 돌아가기
           </button>
         </div>
       </div>
     </div>
-<!-- ... existing code ... -->
-          chapters: [
-            { id: 'p1c1', num: '제1장', title: '셜록 홈스 씨', en: 'Mr. Sherlock Holmes', available: true },
-            { id: 'p1c2', num: '제2장', title: '추리의 과학', en: 'The Science of Deduction', available: true },
-            { id: 'p1c3', num: '제3장', title: '로리스턴 가든의 미스터리', en: 'The Lauriston Gardens Mystery', available: false },
-<!-- ... existing code ... -->
+  </div>
+
+  <script>
+    const ROADMAP = [
+      {
+        part: '제1부 · 전직 육군 군의관 존 H. 왓슨의 회고록',
+        items: [
+          { id: 'p1c1', label: '제1장 · 셜록 홈스 씨' },
+          { id: 'p1c2', label: '제2장 · 추리의 과학' },
+          { id: 'p1c3', label: '제3장 · 로리스턴 가든의 미스터리' },
+          { id: 'p1c4', label: '제4장 · 존 랜스 순경의 증언' },
+          { id: 'p1c5', label: '제5장 · 신문 광고를 보고 찾아온 방문객' },
+          { id: 'p1c6', label: '제6장 · 토비아스 그레그슨의 활약' },
+          { id: 'p1c7', label: '제7장 · 어둠 속의 한 줄기 빛' }
+        ]
+      },
+      {
+        part: '제2부 · 성도들의 나라 (유타의 과거사)',
+        items: [
+          { id: 'p2c1', label: '제1장 · 거대한 알칼리 평원에서' },
+          { id: 'p2c2', label: '제2장 · 유타의 꽃' },
+          { id: 'p2c3', label: '제3장 · 존 페리어와 예언자의 대화' },
+          { id: 'p2c4', label: '제4장 · 목숨을 건 도주' },
+          { id: 'p2c5', label: '제5장 · 복수의 천사들' },
+          { id: 'p2c6', label: '제6장 · 존 H. 왓슨 박사의 회고록 속편' },
+          { id: 'p2c7', label: '제7장 · 결론' }
+        ]
+      }
+    ];
+
+    const CHAPTERS = [
+      {
+        id: 'p1c1',
+        partLabel: '제1부 제1장',
+        title: '셜록 홈스 씨',
+        sections: [
+          {
+            id: '1-1',
+            code: '제1부 · 제1장 · 제1구간',
+            shortLabel: '제1구간',
+            title: '셜록 홈스 씨 - 아프가니스탄의 귀환',
+            caption: '제1도 · 1880년 아프가니스탄 마이완드 전투와 군의관 왓슨의 귀환',
+            svgKey: 's1_1',
+            question: '마이완드 전투 이후 런던으로 돌아온 왓슨 박사의 신체 상태와 경제적 처지를 결정지은 핵심 단서 3문장을 찾아 밑줄을 그으시오.',
+            shortQ: '왓슨의 전쟁 부상·질병·귀환 처지 3문장은?',
+            synthAnswer: '버크셔 연대에 배속되어 참전한 마이완드 전투에서 왼쪽 어깨에 제자일 소총탄을 맞아 쇄골하동맥이 손상된 중상, 페샤와르 야전 병원에서 겹친 장티푸스로 인한 극심한 쇠약, 그리고 하루 11실링 6펜스의 9개월 시한부 연금을 받고 런던에 홀로 돌아온 처지가 홈스와의 만남을 이끕니다.',
+            paragraphs: [
+              [
+                { id: '1_1_1', text: '1878년에 나는 런던 대학교에서 의학박사 학위를 취득한 뒤, 군의관 수련 과정을 밟기 위해 네틀리로 향했다.' },
+                { id: '1_1_2', text: '그곳에서 정해진 교육을 마친 나는 곧바로 제5 노섬벌랜드 보병연대의 부군의관으로 임명되었다.' },
+                { id: '1_1_3', text: '당시 그 연대는 인도에 주둔하고 있었는데, 내가 채 도착하기도 전에 제2차 아프가니스탄 전쟁이 발발하고 말았다.' },
+                { id: '1_1_4', text: '봄베이에 상륙한 나는 소속 부대가 이미 산악 지대를 넘어 적진 깊숙이 진군했다는 소식을 들었다.' },
+                { id: '1_1_5', text: '나는 다른 장교들과 함께 뒤를 쫓아 칸다하르에 무사히 도착했고, 그곳에서 연대와 합류해 즉시 임무에 투입되었다.' }
+              ],
+              [
+                { id: '1_1_6', text: '그 전역은 많은 이들에게 훈장과 승진을 안겨 주었으나, 내게는 오직 불운과 재난만을 가져다주었다.' },
+                { id: '1_1_7', text: '나는 부대에서 전출되어 버크셔 연대에 배속되었고, 그들과 함께 치명적인 마이완드 전투에 참전하게 되었다.' },
+                { id: '1_1_8', text: '그 싸움에서 나는 왼쪽 어깨에 제자일 소총탄을 맞아 뼈가 부서지고 쇄골하동맥이 손상되는 중상을 입었다.' },
+                { id: '1_1_9', text: '충직한 당번병 머리가 나를 짐말에 태워 영국군 전선까지 무사히 데려오지 않았더라면, 나는 틀림없이 잔인한 가지족 전사들의 손에 목숨을 잃었을 것이다.' },
+                { id: '1_1_10', text: '고통과 오랜 고초로 기력이 다한 채 페샤와르의 야전 병원으로 후송된 나는, 병세가 호전될 무렵 병동의 저주인 장티푸스에까지 걸리고 말았다.' },
+                { id: '1_1_11', text: '수개월 동안 사경을 헤맨 끝에 간신히 의식을 되찾았을 때, 나는 뼈만 앙상하게 쇠약해져 있었고 의료 위원회는 지체 없이 나를 본국으로 송환하기로 결정했다.' }
+              ],
+              [
+                { id: '1_1_12', text: '그리하여 나는 본국 병무 수송선 오론테스호를 타고 한 달 뒤 포츠머스 부두에 내렸으며, 건강은 돌이킬 수 없이 망가져 있었으나 정부로부터 향후 구 개월간 건강 회복을 위해 지급되는 하루 11실링 6펜스의 연금을 받게 되었다.' },
+                { id: '1_1_13', text: '영국 땅에는 친척도 친구도 전혀 없었기에, 나는 그저 공기처럼 자유로운 몸으로 대영제국의 모든 게으름뱅이와 빈둥거리는 자들이 빨려 들어가는 거대한 시궁창, 런던으로 자연스레 흘러들었다.' },
+                { id: '1_1_14', text: '나는 스트랜드 거리의 한 개인 호텔에 묵으며, 내가 가진 수입에 비해 지나치게 안락하고 사치스러운 생활을 이어 갔다.' },
+                { id: '1_1_15', text: '그러다 마침내 재정 상태가 심각한 위기에 처하자, 나는 당장 런던을 떠나 시골 구석에 틀어박히거나 아니면 생활 방식을 완전히 뜯어고쳐야 한다는 사실을 깨달았다.' },
+                { id: '1_1_16', text: '후자를 택하기로 결심한 나는 먼저 호텔을 나와 좀 더 소박하고 저렴한 거처로 옮기기로 마음먹었다.' }
+              ],
+              [
+                { id: '1_1_17', text: '바로 그 결심을 내린 날, 내가 크라이테리언 바에 서 있을 때 누군가 내 어깨를 툭 쳤다. 뒤돌아보니 성 바르톨로메오 병원에서 내 아래 조수로 일하던 젊은 스탬퍼드였다.' },
+                { id: '1_1_18', text: '런던의 황량한 인파 속에서 반가운 얼굴을 만난 것은 외로운 사내에게 더없이 큰 기쁨이었다.' },
+                { id: '1_1_19', text: '우리는 홀본 식당으로 자리를 옮겨 점심을 함께했고, 오랜만에 마주 앉아 지난 세월의 이야기를 나누었다.' }
+              ]
+            ],
+            holmesClues: {
+              '1_1_8': {
+                tag: '단서 ① · 제자일 소총탄에 의한 왼쪽 어깨 및 쇄골하동맥 중상',
+                hitText: '정확하군, 왓슨! 훗날 내가 초면인 자네의 뻣뻣한 왼팔 움직임만 보고도 전장의 총상을 꿰뚫어 볼 수 있었던 물리적 근거가 바로 이 대목일세.',
+                missText: '왼쪽 어깨의 제자일 소총탄 부상과 쇄골하동맥 손상. 자네의 왼팔이 부자연스럽게 굳어 버린 결정적 원인이지.'
+              },
+              '1_1_10': {
+                tag: '단서 ② · 페샤와르 야전 병원에서 겹친 장티푸스와 극심한 쇠약',
+                hitText: '예리해! 단순한 외상이 아니라 열대 병동의 장티푸스가 자네 얼굴에 뼈가 드러날 만큼 깊은 병고의 흔적을 새겼던 것이지.',
+                missText: '총상 회복 중에 덮친 장티푸스. 자네의 수척한 안색과 본국 송환을 결정지은 치명적 고초라네.'
+              },
+              '1_1_12': {
+                tag: '단서 ③ · 망가진 건강과 하루 11실링 6펜스의 9개월 시한부 연금',
+                hitText: '완벽해! 건강 파탄과 하루 11실링 6펜스라는 빡빡한 연금 한계선 때문에 자네가 저렴한 공동 하숙을 찾게 된 것이네!',
+                missText: '하루 11실링 6펜스, 단 9개월간의 회복 연금. 런던 호텔비를 버틸 수 없게 만들어 결국 베이커 가 221B로 이끈 경제적 조건이라네.'
+              }
+            },
             redHerrings: {
-              '1_3_28': '베이커 가 221B의 첫 언급은 반갑지만, 이 구간의 핵심 질문인 시약의 혁명성이나 첫 추리는 아니라네.',
-              '1_3_35': '내 바이올린 실력을 걱정해 준 건 고맙지만, 단서와는 거리가 멀지!'
+              '1_1_1': '1878년 의학박사 취득은 자네의 훌륭한 출발점이지만, 아프가니스탄 귀환과 하숙을 결정지은 직접 위기는 아니라네.',
+              '1_1_19': '홀본 식당의 점심은 유쾌한 재회였지만, 자네의 몸과 처지를 결정지은 핵심 단서는 아니지!'
+            }
+          },
+          {
+            id: '1-2',
+            code: '제1부 · 제1장 · 제2구간',
+            shortLabel: '제2구간',
+            title: '성 바르톨로메오 병원의 기인',
+            caption: '제2도 · 알칼로이드 독약 대조 실험과 해부실의 냉혹한 검증',
+            svgKey: 's1_2',
+            question: '스탬퍼드가 전하는 셜록 홈스의 기이한 면모 중, 그가 평범한 의대생이 아니라 냉혹하고 기이한 과학적 탐구자임을 보여주는 결정적 단서 3문장을 찾아 밑줄을 그으시오.',
+            shortQ: '홈스의 냉혹하고 기이한 탐구 기질 3문장은?',
+            synthAnswer: '정통 의학 과정이 아닌 화학과 해부학에만 기이하게 편중된 지식, 자신의 연구를 위해서라면 친구에게조차 알칼로이드 독약을 한 알 권해 볼 수 있는 차가운 지적 호기심, 그리고 사후 타박상을 검증하려 해부실 시신을 막대기로 두드리는 냉혹한 실험 정신이 그를 평범한 학자와 가릅니다.',
+            paragraphs: [
+              [
+                { id: '1_2_1', text: '"도대체 그동안 어떻게 지낸 건가, 왓슨?" 한성 마차를 타고 홀본을 달리는 동안 스탬퍼드가 깜짝 놀란 눈으로 나를 바라보며 물었다. "자네, 꼭 뼈만 남은 해골 같아 보이네."' },
+                { id: '1_2_2', text: '나는 그에게 내 모험담을 간략히 들려주었고, 마차가 목적지에 도착할 무렵 이야기는 대충 마무리되었다.' },
+                { id: '1_2_3', text: '"정말 가엾은 친구로군!" 내 불운한 사연을 다 들은 스탬퍼드가 동정 어린 목소리로 말했다. "그래서 이제는 뭘 할 생각인가?"' },
+                { id: '1_2_4', text: '"살 곳을 구해야지." 내가 대답했다. "적당한 가격에 편안한 방을 구할 수 있을지 알아보려는 참일세."' },
+                { id: '1_2_5', text: '"참 묘한 일이군." 스탬퍼드가 빙그레 웃으며 말했다. "오늘 자네가 그 말을 꺼낸 두 번째 사람일세."' },
+                { id: '1_2_6', text: '"첫 번째 사람은 누구였나?" 내가 물었다.' },
+                { id: '1_2_7', text: '"우리 병원 화학 실험실에서 일하는 셜록 홈스라는 친구지. 오늘 아침에도 아주 멋진 방을 하나 봐 두었는데 혼자 감당하기엔 집세가 너무 비싸서, 반씩 나누어 낼 괜찮은 룸메이트를 못 구해 투덜거리더군."' }
+              ],
+              [
+                { id: '1_2_8', text: '"세상에!" 내가 반색하며 외쳤다. "집세와 편의를 나눌 사람을 정말 찾고 있다면, 내가 바로 그 적임자일세! 나는 혼자 지내는 것보다 누군가 함께 있는 편이 훨씬 좋거든."' },
+                { id: '1_2_9', text: '스탬퍼드는 와인 잔 너머로 나를 조금 기묘한 눈빛으로 바라보았다. "자네는 아직 셜록 홈스를 잘 몰라서 그러네." 그가 말했다. "함께 살다 보면 영 불편한 룸메이트가 될지도 모르는데."' },
+                { id: '1_2_10', text: '"무슨 흠이라도 있나?" 내가 물었다.' },
+                { id: '1_2_11', text: '"흠이라고 말하기는 어렵지만, 생각과 취향이 좀 유별난 친구지. 정통 의학 과정을 밟는 것도 아니면서 화학에는 열광적인 애호가이고, 해부학도 매우 정확히 알고 있지만 모든 지식이 체계적이지 않고 기이하게 편중되어 있다네."' },
+                { id: '1_2_12', text: '"그 친구에게 어떤 인생의 목적이 있는지 나로선 도무지 알 수가 없어."' }
+              ],
+              [
+                { id: '1_2_13', text: '"그럼 바이올린이라도 켜나?" 내가 가볍게 물었다.' },
+                { id: '1_2_14', text: '"바이올린도 잘 켜지. 하지만 홈스는 너무 냉정하고 과학적인 사내라 가끔은 비인간적이라는 느낌마저 든다네."' },
+                { id: '1_2_15', text: '"그가 어떤 새로운 식물성 알칼로이드 독약을 한 알 꺼내 친구에게 건넨다고 상상해 보게. 악의가 있어서가 아니라, 그저 약효가 어떻게 나타나는지 정확히 알고 싶다는 순수한 지적 호기심 때문에 그런 짓을 저지를 사람이라니까!"' },
+                { id: '1_2_16', text: '"물론 그 자신도 똑같은 양을 기꺼이 삼켜 볼 걸세. 정확한 지식을 향한 열정만큼은 대단하니까."' },
+                { id: '1_2_17', text: '"그건 참 옳은 태도일세." 내가 대꾸했다.' },
+                { id: '1_2_18', text: '"그래, 하지만 정도가 지나치지. 얼마 전에는 사후에 타박상이 얼마나 생길 수 있는지 확인한다며 해부실의 시신을 막대기로 두드리고 있는 걸 내가 직접 목격했다니까."' },
+                { id: '1_2_19', text: '"하지만 어쨌든 나는 그 친구를 만나 보고 싶네." 내가 단호히 말했다. "조용하고 학구적인 룸메이트라면 내 신경 상태에 딱 맞을 것 같아. 자네가 우리 둘을 소개해 주겠나?"' },
+                { id: '1_2_20', text: '"기꺼이 해 주지." 스탬퍼드가 자리에서 일어나며 말했다. "지금쯤이면 실험실에 있을 걸세. 자, 함께 가 보세나."' }
+              ]
+            ],
+            holmesClues: {
+              '1_2_11': {
+                tag: '단서 ① · 정통 의학이 아닌 화학·해부학에 기이하게 편중된 지식',
+                hitText: '정확해! 의사가 되려는 것이 아니라, 오직 범죄 수사에 쓸 지식만 골라 익히는 내 특성을 스탬퍼드가 처음 포착한 대목이지.',
+                missText: '정통 의학 과정이 아니면서 화학과 해부학에만 기이하게 편중된 지식—일반 의대생과 전혀 다른 목적을 품고 있다는 신호라네.'
+              },
+              '1_2_15': {
+                tag: '단서 ② · 순수한 지적 호기심으로 알칼로이드 독약을 시험하려는 냉혹함',
+                hitText: '예리하군! 감정이 아니라 오직 "정확한 검증"을 위해 움직이는 냉철한 과학자의 면모를 정확히 짚었네.',
+                missText: '악의가 아니라 순수한 지적 호기심으로 알칼로이드 독약의 반응을 시험하려는 태도. 차가운 객관성이 극대화된 기질이지.'
+              },
+              '1_2_18': {
+                tag: '단서 ③ · 사후 타박상을 검증하려 해부실 시신을 막대기로 두드리는 실험',
+                hitText: '완벽 간파! 법의학적 사후 경직과 멍의 진위를 직접 실험하던 그 장면이야말로 내 탐정 수업의 실체라네!',
+                missText: '시신을 막대기로 두드려 사후 타박상을 확인하는 기이한 행동—타살과 사고사를 가려내기 위한 법의학 실험이었지.'
+              }
+            },
+            redHerrings: {
+              '1_2_7': '내가 반값을 낼 룸메이트를 찾고 있었다는 건 반가운 소식이지만, 내 기이한 탐구 기질을 보여주는 단서는 아니라네.',
+              '1_2_19': '그건 자네가 내 성격을 듣고도 만나 보겠다고 결심한 대목이지!'
+            }
+          },
+          {
+            id: '1-3',
+            code: '제1부 · 제1장 · 제3구간',
+            shortLabel: '제3구간',
+            title: '헤모글로빈 시약과 첫 추론',
+            caption: '제3도 · 성 바르톨로메오 화학 실험실의 혈흔 침전 반응과 첫 추리',
+            svgKey: 's1_3',
+            question: '홈스가 발명한 시약이 법의학 역사에 혁명을 일으킬 결정적 이유와, 초면인 왓슨을 보자마자 전장을 꿰뚫어 본 순간을 담은 4문장을 찾아 밑줄을 그으시오.',
+            shortQ: '헤모글로빈 시약의 혁명성과 첫 추론 순간 4문장은?',
+            synthAnswer: '오래된 핏자국과 새 핏자국 모두에 반응해 수년 전 범죄의 혈흔까지 갈색 침전물로 증명하는 정밀 시약의 발견, 기존의 불확실한 구아이아쿰 검사를 대체하는 법의학적 가치, 그리고 악수 직후 날카로운 시선으로 "아프가니스탄에 다녀오셨군요"라고 꿰뚫은 첫 추리가 홈스의 비범함을 각인시킵니다.',
+            paragraphs: [
+              [
+                { id: '1_3_1', text: '성 바르톨로메오 병원은 낡은 런던 시가지의 좁은 골목 안쪽에 자리 잡고 있었다.' },
+                { id: '1_3_2', text: '높은 천장과 수많은 시약병이 빼곡히 들어찬 화학 실험실 안에는 단 한 사람만이 몸을 굽힌 채 실험에 몰두해 있었다.' },
+                { id: '1_3_3', text: '우리의 발소리를 들은 그가 고개를 휙 돌리더니, 기쁨에 찬 환호성을 지르며 자리에서 벌떡 일어났다.' },
+                { id: '1_3_4', text: '"찾아냈소! 찾아냈소!" 그가 손에 시험관을 든 채 우리 쪽으로 달려오며 외쳤다. "헤모글로빈에만 정확히 침전 반응을 일으키고, 다른 어떤 물질에도 반응하지 않는 시약을 마침내 찾아냈단 말이오!"' },
+                { id: '1_3_5', text: '금광을 발견한 사람이라 해도 그보다 더 순수한 환희를 드러내지는 못했을 것이다.' }
+              ],
+              [
+                { id: '1_3_6', text: '"왓슨 박사, 이쪽은 셜록 홈스 씨일세." 스탬퍼드가 우리를 소개했다.' },
+                { id: '1_3_7', text: '"반갑습니다." 홈스가 내가 예상했던 것보다 훨씬 힘찬 악수로 내 손을 꽉 쥐며 말했다. "아프가니스탄에 다녀오셨군요."' },
+                { id: '1_3_8', text: '"아니, 그걸 어떻게 아셨습니까?" 내가 깜짝 놀라 되물었다.' },
+                { id: '1_3_9', text: '"그건 중요하지 않습니다." 그가 빙그레 웃으며 손을 내저었다. "지금 중요한 건 헤모글로빈 문제입니다! 이 발견이 가진 실용적 가치를 한눈에 알아보시겠지요?"' },
+                { id: '1_3_10', text: '"화학적 관점에서는 흥미롭겠지만, 실용적인 면에서는 글쎄요—" 내가 대답했다.' },
+                { id: '1_3_11', text: '"무슨 말씀입니까, 박사님! 이것은 지난 몇 년간 법의학계에서 이루어진 가장 실용적인 발견입니다! 핏자국에 대한 완벽하고도 의심의 여지가 없는 감별법이지 않습니까!"' }
+              ],
+              [
+                { id: '1_3_12', text: '"이리 와 보십시오!" 홈스가 들뜬 목소리로 내 외투 소매를 잡아끌어 실험대 앞으로 데려갔다. "자, 신선한 피를 조금 뽑아 봅시다."' },
+                { id: '1_3_13', text: '그는 긴 바늘로 자기 손가락을 찔러 피 한 방울을 유리 피펫에 빨아들인 뒤, 물이 담긴 비커에 떨어뜨렸다. 물은 맑고 투명한 상태를 유지했다.' },
+                { id: '1_3_14', text: '"이제 여기에 하얀 결정 가루 몇 알과 투명한 액체 몇 방울을 넣습니다." 순식간에 물빛이 짙은 마호가니 색으로 변하더니 바닥에 갈색 가루가 가라앉았다.' },
+                { id: '1_3_15', text: '"하! 하!" 홈스가 손뼉을 치며 어린아이처럼 기뻐했다. "이 시약이 있으면 낡은 구아이아쿰 검사처럼 엉터리 결과를 낼 일이 전혀 없습니다!"' },
+                { id: '1_3_16', text: '"피가 갓 흘린 것이든, 아니면 몇 년 전에 묻어 말라붙은 것이든 똑같이 반응합니다. 이 시약만 일찍 있었더라면 지금도 거리를 활보하고 있을 수백 명의 살인범들이 벌써 교수대에 매달렸을 것입니다!"' },
+                { id: '1_3_17', text: '"실로 놀랍군요!" 내가 중얼거렸다.' },
+                { id: '1_3_18', text: '"살인 사건의 결정적 유죄 증거가 셔츠에 묻은 작고 희미한 갈색 얼룩 하나에 달려 있는 경우가 부지기수입니다. 지금까지는 그 얼룩이 피인지 녹물인지 과일즙인지조차 확실히 가려낼 수 없었지요. 이제 그 모든 의문이 끝난 것입니다!"' }
+              ],
+              [
+                { id: '1_3_19', text: '그는 눈을 반짝이며 가슴에 손을 얹고, 마치 상상의 청중에게 감사 인사를 하듯 깊이 허리를 숙였다.' },
+                { id: '1_3_20', text: '뒤이어 우리는 베이커 가 221B의 방을 함께 나누어 쓰기로 합의했고, 나는 이 기이하고도 매력적인 사내와의 동거를 기쁘게 받아들였다.' }
+              ]
+            ],
+            holmesClues: {
+              '1_3_4': {
+                tag: '단서 ① · 헤모글로빈에만 정확히 침전 반응을 일으키는 특이 시약',
+                hitText: '정확해! 다른 어떤 단백질이나 물질에도 속지 않고 오직 혈액 속 헤모글로빈만 짚어내는 순도 100%의 화학 무기지!',
+                missText: '오직 헤모글로빈에만 침전 반응을 일으키는 시약의 발견. 녹물이나 과일즙을 혈흔으로 오인하던 기존 수사의 한계를 깬 열쇠라네.'
+              },
+              '1_3_7': {
+                tag: '단서 ② · 초면 악수와 동시에 꿰뚫은 "아프가니스탄에 다녀오셨군요"',
+                hitText: '완벽해! 스탬퍼드가 귀띔할 틈조차 없던 찰나에 자네의 전장을 맞힌 그 첫마디야말로 내 추리 실력의 명함이었지!',
+                missText: '초면 악수 직후 단 1초 만에 내뱉은 "아프가니스탄에 다녀오셨군요"—추리의 과학이 처음으로 실체를 드러낸 순간이라네.'
+              },
+              '1_3_11': {
+                tag: '단서 ③ · 지난 몇 년간 법의학계에서 이루어진 가장 실용적인 발견',
+                hitText: '예리하군! 순수 화학이 아니라 "살인범을 잡는 법의학 도구"라는 실용적 가치가 내 환희의 본질이었지.',
+                missText: '이 시약이 단순한 실험실 장난이 아니라 법의학의 판도를 바꾸는 실용적 무기라는 선언일세.'
+              },
+              '1_3_16': {
+                tag: '단서 ④ · 갓 흘린 피든 몇 년 전 말라붙은 혈흔이든 동일하게 반응',
+                hitText: '백 점 만점이야! 시간이 흘러 증거가 희미해져도 진실은 결코 지워지지 않는다는 것을 증명하는 대목이지!',
+                missText: '몇 년 전 말라붙은 오래된 핏자국까지 똑같이 검출한다는 점. 완전범죄를 꿈꾸며 세월 뒤에 숨은 살인범들을 끌어낼 결정타라네.'
+              }
+            },
+            redHerrings: {
+              '1_3_13': '내 손가락을 바늘로 찌른 건 실험 시연의 도입부이지, 시약의 혁명성을 뜻하는 핵심은 아니라네.',
+              '1_3_20': '베이커 가 221B 동거 합의는 반가운 결말이지만, 질문의 핵심인 시약의 가치와 첫 추리는 아니라네!'
             }
           }
         ]
       },
-
-      /* =====================================================================
-         PART I, CHAPTER II 「추리의 과학」 — COMPLETE UNABRIDGED KOREAN DATA (4 SECTIONS)
-         ===================================================================== */
       {
         id: 'p1c2',
         partLabel: '제1부 제2장',
         title: '추리의 과학',
-        subtitle: '(베이커 가 221B에서의 동거와 「인생의 서」)',
         sections: [
-          /* ---------- 제1구간 (2-1) ---------- */
           {
             id: '2-1',
-            code: 'PART I · CHAPTER II · SECTION 1',
+            code: '제1부 · 제2장 · 제1구간',
             shortLabel: '제1구간',
-            title: '베이커 가 221B와 셜록 홈스의 한계',
-            caption: '베이커 가 221B의 응접실과 왓슨의 「셜록 홈스 — 그의 한계」 메모',
+            title: '추리의 과학 - 베이커 가 221B',
+            caption: '제4도 · 인간의 뇌, 빈 다락방 이론과 「셜록 홈스 — 그의 한계」',
             svgKey: 's2_1',
-            inkLimit: 6,
             question: '홈스의 극단적인 지식 편식과 수상한 방문객들의 행렬은, 그가 과연 어떤 직업과 목적에 인생을 바치고 있음을 가리키는가? 본문에서 그 정체를 드러내는 결정적 단서 4문장을 찾아 밑줄을 그으시오.',
-            shortQ: '홈스의 극단적 지식 편식과 방문객들이 가리키는 직업의 단서 4문장은?',
-            synthAnswer: '인간의 뇌를 필요한 도구만 채워야 하는 "작은 빈 다락방"으로 보는 철학, 바지에 튄 진흙만으로 런던의 어느 구역인지 가려내는 실용 지질학, 금세기 모든 흉악 범죄를 꿰뚫는 방대한 범죄 문학 지식, 그리고 쥐 상의 누르스름한 얼굴을 한 레스트레이드 같은 정체불명의 방문객들이 모두 "범죄 수사 전문가"임을 가리킵니다.',
+            shortQ: '홈스의 지식 편식과 방문객이 가리키는 직업 단서 4문장은?',
+            synthAnswer: '인간의 뇌를 필요한 도구만 채워 넣는 "작은 빈 다락방"으로 보는 철저한 실용주의, 바지에 튄 진흙만으로 런던의 구역을 판별하는 토양 지식, 금세기 모든 흉악 범죄를 꿰뚫는 방대한 범죄 문학 지식, 그리고 스코틀랜드 야드의 레스트레이드 형사 같은 의뢰인들의 방문이 모두 그가 "자문 탐정"임을 가리킵니다.',
             paragraphs: [
               [
                 { id: '2_1_1', text: '우리는 약속대로 이튿날 다시 만나 베이커 가 221B 번지의 방을 둘러보았다.' },
                 { id: '2_1_2', text: '그 집은 아늑한 침실 두 개와, 넓은 창문 두 개로 환한 빛이 쏟아져 들어오는 널찍하고 쾌적한 응접실 하나로 이루어져 있었다.' },
-                { id: '2_1_3', text: '방들이 워낙 마음에 들었고 두 사람이 나누어 내면 집세도 무척 합리적이었기에, 우리는 그 자리에서 계약을 확정 짓고 즉시 짐을 옮겨 들였다.' },
-                { id: '2_1_4', text: '그날 저녁에 나는 호텔에서 짐을 꾸려 옮겼고, 이튿날 아침에는 셜록 홈스가 수많은 상자와 여행 가방을 싣고 도착했다.' },
-                { id: '2_1_5', text: '며칠 동안 우리는 짐을 풀고 소지품을 정리하느라 분주했고, 그 일이 끝나자 점차 새로운 환경에 뿌리를 내리며 안정을 찾아갔다.' }
+                { id: '2_1_3', text: '방들이 워낙 마음에 들었고 두 사람이 나누어 내면 집세도 합리적이었기에, 우리는 그 자리에서 계약을 확정 짓고 즉시 짐을 옮겨 들였다.' },
+                { id: '2_1_4', text: '홈스는 결코 함께 지내기 까다로운 사람이 아니었다. 그는 조용하고 규칙적인 생활을 했다.' },
+                { id: '2_1_5', text: '무언가에 몰두할 때 그의 에너지는 폭발적이었으나, 이따금 반작용이 찾아오면 며칠씩 소파에 누워 말 한마디 없이 허공만 응시했다.' }
               ],
               [
-                { id: '2_1_6', text: '홈스는 결코 함께 지내기 까다로운 사람이 아니었다. 그는 조용하고 규칙적인 생활을 했다.' },
-                { id: '2_1_7', text: '밤 열 시 이후까지 깨어 있는 일은 드물었고, 내가 아침에 일어나기 전에 이미 식사를 마치고 외출해 있는 경우가 허다했다.' },
-                { id: '2_1_8', text: '때로는 하루 종일 화학 실험실에 틀어박혀 있었고, 때로는 해부실에 머물렀으며, 가끔은 런던의 가장 밑바닥 빈민가까지 장거리 산책을 다녀오곤 했다.' },
-                { id: '2_1_9', text: '무언가에 몰두할 때 그의 에너지는 그야말로 폭발적이었으나, 이따금 반작용이 찾아오면 며칠씩 응접실 소파에 누워 아침부터 밤까지 말 한마디 없이 손가락 하나 까딱하지 않은 채 허공만 응시했다.' },
-                { id: '2_1_10', text: '그런 때 그의 눈동자에 서린 공허하고 몽롱한 빛을 보며 나는 그가 마약에 중독된 것은 아닐까 의심하기도 했으나, 평소 생활이 워낙 절제되고 청결했기에 곧 그 의심을 거두었다.' }
+                { id: '2_1_6', text: '내가 그의 무지에 경악한 것도 바로 그 무렵이었다. 현대 문학과 철학, 정치에 대한 그의 지식은 거의 전무하다시피 했다.' },
+                { id: '2_1_7', text: '나를 가장 아연실색하게 만든 것은 그가 코페르니쿠스의 지동설과 태양계의 구조조차 전혀 모르고 있다는 사실이었다.' },
+                { id: '2_1_8', text: '"깜짝 놀라신 모양이군요." 내 표정을 보고 그가 미소 지었다. "하지만 이제 알았으니 잊어버리려고 최선을 다해야겠습니다."' },
+                { id: '2_1_9', text: '"보십시오. 나는 인간의 뇌가 본래 텅 빈 작은 다락방과 같다고 생각합니다. 거기에는 자기가 선택한 가구만 채워 넣어야 하지요. 숙련된 장인은 자신의 일에 도움이 될 도구들만 엄선해 질서 정연하게 정리해 둡니다."' },
+                { id: '2_1_10', text: '"지구가 태양 주위를 돈다고 하셨지요. 설령 달 주위를 돈다고 해도 내 일과 내 밥벌이에는 털끝만큼의 차이도 생기지 않습니다."' }
               ],
               [
-                { id: '2_1_11', text: '몇 주가 흐르면서 이 사내와 그의 인생 목적에 대한 나의 호기심은 갈수록 깊어만 갔다.' },
-                { id: '2_1_12', text: '그의 외모부터가 평범한 관찰자의 시선조차 단번에 사로잡을 만큼 인상적이었다. 키는 6피트를 훌쩍 넘었으며, 워낙 마른 체형이라 실제보다 훨씬 더 커 보였다.' },
-                { id: '2_1_13', text: '앞으로 언급한 무기력 발작 때만 빼면 그의 눈빛은 날카롭고 꿰뚫어 보는 듯했고, 가늘고 매부리처럼 굽은 코가 얼굴 전체에 기민하고 단호한 인상을 더했다. 턱 역시 앞으로 툭 튀어나오고 각이 져서 강한 결단력을 드러냈다.' },
-                { id: '2_1_14', text: '그의 손은 늘 잉크와 화학 약품에 얼룩져 있었으나, 연약한 유리 실험 기구를 다룰 때 보면 놀라울 만큼 섬세한 손놀림을 지니고 있었다.' }
+                { id: '2_1_11', text: '나는 혼자 곰곰이 생각한 끝에 연필을 들고 그가 가진 지식과 한계를 목록으로 정리해 보았다.' },
+                { id: '2_1_12', text: '『셜록 홈스 — 그의 한계』: 1. 문학 지식 — 전무. 2. 철학 지식 — 전무. 3. 천문학 지식 — 전무. 4. 정치학 지식 — 미약.' },
+                { id: '2_1_13', text: '5. 식물학 지식 — 편중됨. 벨라도나, 아편 및 독극물 전반에는 정통하나, 실용 원예에 대해서는 전혀 모름.' },
+                { id: '2_1_14', text: '6. 지질학 지식 — 실용적이나 제한적. 서로 다른 토양을 한눈에 구별하며, 산책 후 바지에 튄 진흙의 색깔과 점도만으로 그것이 런던의 어느 구역에서 묻었는지 정확히 맞힘.' },
+                { id: '2_1_15', text: '7. 화학 지식 — 심오함. 8. 해부학 지식 — 정확하나 비체계적.' },
+                { id: '2_1_16', text: '9. 선정적 범죄 문학 — 방대함. 금세기에 일어난 거의 모든 흉악 범죄의 세부 사항을 낱낱이 꿰고 있는 듯함.' },
+                { id: '2_1_17', text: '10. 바이올린 연주에 능숙함. 11. 봉술, 권투, 검술의 달인. 12. 영국 법률에 대한 해박한 실무 지식을 지님.' },
+                { id: '2_1_18', text: '여기까지 적고 나서 나는 도무지 이 기묘한 재능들이 어떤 단일한 직업을 향해 모여드는지 알 수 없어 종이를 난로 불속에 던져 버렸다.' }
               ],
               [
-                { id: '2_1_15', text: '내가 그의 무지에 경악한 것도 바로 그 무렵이었다. 현대 문학과 철학, 정치에 대한 그의 지식은 거의 전무하다시피 했다.' },
-                { id: '2_1_16', text: '어느 날 내가 우연히 토머스 칼라일을 언급했을 때, 그는 칼라일이 누구이며 무슨 일을 한 사람이냐고 천진난만하게 되물었다.' },
-                { id: '2_1_17', text: '하지만 나를 가장 아연실색하게 만든 것은 그가 코페르니쿠스의 지동설과 태양계의 구조조차 전혀 모르고 있다는 사실이었다. 19세기를 살아가는 문명인이 지구가 태양 주위를 돈다는 사실조차 모른다니, 도저히 믿기지 않을 지경이었다.' },
-                { id: '2_1_18', text: '"깜짝 놀라신 모양이군요." 내 표정을 보고 그가 미소 지었다. "하지만 이제 알았으니 잊어버리려고 최선을 다해야겠습니다."' },
-                { id: '2_1_19', text: '"잊어버리다니요!" 내가 되물었다.' },
-                { id: '2_1_20', text: '"보십시오," 그가 설명했다. "나는 인간의 뇌가 본래 텅 빈 작은 다락방과 같다고 생각합니다. 거기에는 자기가 선택한 가구만 채워 넣어야 하지요. 어리석은 자는 손에 잡히는 잡동사니를 모조리 쑤셔 넣다가 정작 유용한 지식이 들어갈 자리를 잃어버립니다. 반면 숙련된 장인은 자신의 일에 도움이 될 도구들만 엄선해 질서 정연하게 정리해 두지요."' },
-                { id: '2_1_21', text: '"하지만 태양계는—" 내가 항의했다.' },
-                { id: '2_1_22', text: '"도대체 그게 나와 무슨 상관이 있단 말입니까!" 그가 조바심을 내며 말을 끊었다. "지구가 태양 주위를 돈다고 하셨지요. 설령 달 주위를 돈다고 해도 내 일과 내 밥벌이에는 털끝만큼의 차이도 생기지 않습니다."' }
-              ],
-              [
-                { id: '2_1_23', text: '나는 그 일이 도대체 무엇이냐고 물어보려다 그의 태도를 보고 입을 다물었다. 대신 혼자 곰곰이 생각한 끝에 연필을 들고 그가 가진 지식과 한계를 목록으로 정리해 보았다.' },
-                { id: '2_1_24', text: '『셜록 홈스 — 그의 한계』: 1. 문학 지식 — 전무. 2. 철학 지식 — 전무. 3. 천문학 지식 — 전무. 4. 정치학 지식 — 미약.' },
-                { id: '2_1_25', text: '5. 식물학 지식 — 편중됨. 벨라도나, 아편 및 독극물 전반에는 정통하나, 실용 원예에 대해서는 전혀 모름.' },
-                { id: '2_1_26', text: '6. 지질학 지식 — 실용적이나 제한적. 서로 다른 토양을 한눈에 구별하며, 산책 후 바지에 튄 진흙의 색깔과 점도만으로 그것이 런던의 어느 구역에서 묻었는지 정확히 맞힘.' },
-                { id: '2_1_27', text: '7. 화학 지식 — 심오함. 8. 해부학 지식 — 정확하나 비체계적.' },
-                { id: '2_1_28', text: '9. 선정적 범죄 문학 — 방대함. 금세기에 일어난 거의 모든 흉악 범죄의 세부 사항을 낱낱이 꿰고 있는 듯함.' },
-                { id: '2_1_29', text: '10. 바이올린 연주에 능숙함. 11. 봉술, 권투, 검술의 달인. 12. 영국 법률에 대한 해박한 실무 지식을 지님.' },
-                { id: '2_1_30', text: '여기까지 적고 나서 나는 도무지 이 기묘한 재능들이 어떤 단일한 직업을 향해 모여드는지 알 수 없어 절망감에 종이를 난로 불속에 던져 버렸다.' }
-              ],
-              [
-                { id: '2_1_31', text: '그의 바이올린 연주는 실로 탁월했으나, 이 역시 그의 다른 모든 습관과 마찬가지로 기이했다.' },
-                { id: '2_1_32', text: '내가 요청하면 멘델스존의 가곡이나 내가 좋아하는 곡들을 감미롭게 켜 주기도 했지만, 혼자 내버려 두면 악보도 없이 안락의자에 기대어 눈을 감고 우울하거나 기괴한 즉흥 선율을 긁어 대곤 했다.' },
-                { id: '2_1_33', text: '게다가 나는 그의 손님들이 누구인지도 도무지 종잡을 수 없었다. 처음에는 그에게 친구가 전혀 없는 줄 알았으나, 곧 다양한 계층의 지인들이 찾아온다는 사실을 알게 되었다.' },
-                { id: '2_1_34', text: '어느 날은 창백하고 초라한 사내가 찾아왔고, 또 어느 날은 백발의 노파나 거친 철도 짐꾼이 들렀으며, 그중에서도 가장 자주 찾아온 이는 쥐 상에 누르스름한 얼굴과 새까만 눈을 가진 레스트레이드라는 사내였다.' },
-                { id: '2_1_35', text: '그가 손님을 맞을 때마다 나는 예의상 내 침실로 물러나 주었고, 홈스는 응접실을 빌려 써서 미안하다며 "이 방을 내 업무 공간으로 쓰고 있네. 이 사람들은 내 의뢰인들이야"라고 사과하곤 했다.' }
+                { id: '2_1_19', text: '게다가 나는 그의 손님들이 누구인지도 도무지 종잡을 수 없었다. 다양한 계층의 지인들이 수시로 찾아왔기 때문이다.' },
+                { id: '2_1_20', text: '창백하고 초라한 사내, 백발의 노파, 거친 철도 짐꾼이 들렀으며, 그중에서도 가장 자주 찾아온 이는 쥐 상에 누르스름한 얼굴과 새까만 눈을 가진 레스트레이드라는 사내였다.' },
+                { id: '2_1_21', text: '홈스는 응접실을 빌려 써서 미안하다며 "이 방을 내 업무 공간으로 쓰고 있네. 이 사람들은 내 의뢰인들이야"라고 사과하곤 했다.' }
               ]
             ],
             holmesClues: {
-              '2_1_20': {
-                forensicId: 'f21_1',
-                tag: '단서 ① · 인간의 뇌는 "작은 빈 다락방" — 목적 지향적 지식 엄선',
-                hitText: '정확해, 왓슨! 나의 지식 편식은 무지가 아니라, 오직 사건 해결이라는 단 하나의 목적을 위해 불필요한 정보를 버린 결과라네.',
-                missText: '천문학이나 문학을 버리고 오직 업무에 쓰일 도구만 뇌 속에 정리해 두는 태도. 이는 학자가 아니라 극도로 실용적인 현장 전문가의 사고방식일세.'
+              '2_1_9': {
+                tag: '단서 ① · 인간의 뇌는 "작은 빈 다락방" — 실용적 도구만 엄선',
+                hitText: '정확해, 왓슨! 나의 지식 편식은 무지가 아니라 오직 사건 해결이라는 단 하나의 목적을 위해 불필요한 잡동사니를 버린 결과라네.',
+                missText: '천문학을 버리고 오직 업무에 쓰일 도구만 뇌 속에 정리해 두는 사고방식. 학자가 아니라 극도로 실용적인 현장 전문가의 태도지.'
               },
-              '2_1_26': {
-                forensicId: 'f21_2',
-                tag: '단서 ② · 바지에 튄 진흙만으로 런던의 구역을 판별하는 실용 지질학',
+              '2_1_14': {
+                tag: '단서 ② · 바지에 튄 진흙만으로 런던의 구역을 판별하는 토양 지식',
                 hitText: '예리하군! 토양학이 아니라 용의자의 동선을 추적하기 위해 런던의 진흙을 외운 것임을 꿰뚫었네!',
-                missText: '런던 각 구역의 진흙 색깔과 점도를 한눈에 구별하는 능력. 훗날 로리스턴 가든의 붉은 진흙에서 범인의 발자취를 읽어낼 핵심 무기라네.'
+                missText: '런던 각 구역의 진흙 색깔과 점도를 한눈에 구별하는 능력. 훗날 로리스턴 가든의 붉은 진흙에서 범인의 발자취를 읽어낼 무기라네.'
               },
-              '2_1_28': {
-                forensicId: 'f21_3',
+              '2_1_16': {
                 tag: '단서 ③ · 금세기의 모든 흉악 범죄를 꿰뚫는 방대한 범죄사 지식',
                 hitText: '완벽해! 독극물·토양·화학·영국법의 중심에 놓인 결정적 축을 정확히 잡았군!',
                 missText: '금세기의 모든 흉악 범죄 세부 사항을 통달하고 있다는 사실. 과거의 사건을 꿰뚫는 것은 새로운 범죄의 패턴을 간파하기 위함이지.'
               },
-              '2_1_34': {
-                forensicId: 'f21_4',
-                tag: '단서 ④ · 다양한 계층의 의뢰인과 가장 자주 찾아온 레스트레이드',
+              '2_1_20': {
+                tag: '단서 ④ · 다양한 의뢰인과 가장 자주 찾아온 형사 레스트레이드',
                 hitText: '탁월해! 스코틀랜드 야드 형사 레스트레이드가 드나드는 이유—바로 그가 내 조언을 구하러 오는 의뢰인이기 때문일세!',
-                missText: '노파와 짐꾼, 그리고 쥐 상의 레스트레이드까지. 신분을 가리지 않고 찾아오는 이들은 모두 미스터리를 안고 "자문 탐정"을 찾는 의뢰인들일세.'
+                missText: '노파와 짐꾼, 그리고 쥐 상의 레스트레이드까지. 신분을 가리지 않고 찾아오는 이들은 모두 미스터리를 안고 "자문 탐정"을 찾는 의뢰인들이지.'
               }
             },
             redHerrings: {
-              '2_1_12': '내 키가 6피트가 넘고 매부리코라는 건 외모 묘사일 뿐, 내 직업의 정체를 밝히는 단서는 아니라네.',
-              '2_1_32': '바이올린 즉흥 연주는 내 사색의 습관이지, 직업적 단서와는 거리가 멀지!'
+              '2_1_7': '지동설을 몰랐다는 건 내가 잊어버리려 한 지식의 예일 뿐, 내 직업 자체를 가리키는 단서는 아니라네.',
+              '2_1_17': '바이올린과 권투는 내 취미와 호신술이지, 직업의 핵심 열쇠와는 거리가 멀지!'
             }
           },
-
-          /* ---------- 제2구간 (2-2) ---------- */
           {
             id: '2-2',
-            code: 'PART I · CHAPTER II · SECTION 2',
+            code: '제1부 · 제2장 · 제2구간',
             shortLabel: '제2구간',
-            title: '『인생의 서』와 세계 유일의 자문 탐정',
-            caption: '3월 4일 아침 식탁의 잡지 「인생의 서」와 아프가니스탄 추론의 사슬',
+            title: '『인생의 서』와 한 방울의 물',
+            caption: '제5도 · 잡지 논문 「인생의 서」와 아프가니스탄 추론의 네 고리',
             svgKey: 's2_2',
-            inkLimit: 6,
-            question: '홈스는 첫 만남에서 왓슨을 보자마자 "아프가니스탄에서 온 군의관"임을 단 1초 만에 간파했다. 그가 마침내 공개한 추리 사슬에서, 왓슨의 과거를 증명한 4가지 신체적·태도적 증거를 담은 문장을 찾아 밑줄을 그으시오.',
+            question: '홈스는 첫 만남에서 왓슨을 보자마자 "아프가니스탄에서 온 군의관"임을 단 1초 만에 간파했다. 그가 마침내 공개한 추리 사슬에서, 왓슨의 과거를 증명한 4가지 증거 문장을 찾아 밑줄을 그으시오.',
             shortQ: '홈스가 왓슨을 "아프간 군의관"으로 간파한 4가지 증거 문장은?',
             synthAnswer: '의사 타입의 신사에 군인의 기질이 배어 있는 태도(군의관), 얼굴은 검게 그을렸으나 손목은 하얀 피부 경계선(열대 지방), 수척한 얼굴에 새겨진 고생과 병고의 흔적(질병), 그리고 뻣뻣하고 부자연스럽게 움직이는 왼팔(부상)이라는 네 가지 증거가 사슬처럼 맞물려 아프가니스탄이라는 유일한 결론에 도달했습니다.',
             paragraphs: [
               [
                 { id: '2_2_1', text: '3월 4일 아침이었다. 내 호기심이 마침내 풀리게 된 날을 나는 뚜렷이 기억한다.' },
-                { id: '2_2_2', text: '그날 나는 평소보다 일찍 일어나 아침 식탁으로 내려갔는데, 홈스가 아직 식사를 마치지 않은 상태였다.' },
-                { id: '2_2_3', text: '나는 커피를 따르고 토스트를 먹으며 식탁 위에 놓인 잡지 한 권을 집어 들었다. 한 기사 옆에 연필로 진하게 밑줄이 그어져 있어 자연스레 그 대목에 눈이 갔다.' },
-                { id: '2_2_4', text: '기사의 제목은 다소 거창하게도 「인생의 서(The Book of Life)」였으며, 예리한 관찰자가 자기 앞을 스쳐 가는 모든 것을 정확하고 체계적으로 분석한다면 얼마나 많은 사실을 알아낼 수 있는지 논하고 있었다.' },
-                { id: '2_2_5', text: '글쓴이는 이렇게 주장했다. "단 한 방울의 물만으로도 논리학자는 대서양이나 나이아가라 폭포를 한 번도 보거나 듣지 못했더라도 그 존재를 추론해 낼 수 있다. 그리하여 모든 삶은 거대한 사슬과 같아서, 그 고리 하나만 보아도 전체의 본질을 파악할 수 있다."' },
-                { id: '2_2_6', text: '"순간적인 표정이나 근육의 미세한 떨림, 눈길의 움직임만으로도 인간의 가장 은밀한 속내를 꿰뚫을 수 있다. 손톱과 외투 소매, 구두와 바지 무릎, 엄지와 검지의 굳은살, 표정과 셔츠 소맷동—이 모든 것이 한 인간의 직업을 명백히 드러낸다. 이 모든 단서를 종합하고도 진실에 도달하지 못한다면 그것은 기적에 가까울 것이다."' }
+                { id: '2_2_2', text: '나는 커피를 따르고 토스트를 먹으며 식탁 위에 놓인 잡지 한 권을 집어 들었다. 한 기사 옆에 연필로 진하게 밑줄이 그어져 있었다.' },
+                { id: '2_2_3', text: '기사의 제목은 「인생의 서(The Book of Life)」였으며, 예리한 관찰자가 자기 앞을 스쳐 가는 모든 것을 체계적으로 분석한다면 얼마나 많은 사실을 알아낼 수 있는지 논하고 있었다.' },
+                { id: '2_2_4', text: '글쓴이는 이렇게 주장했다. "단 한 방울의 물만으로도 논리학자는 대서양이나 나이아가라 폭포를 한 번도 보거나 듣지 못했더라도 그 존재를 추론해 낼 수 있다. 모든 삶은 거대한 사슬과 같아서, 그 고리 하나만 보아도 전체의 본질을 파악할 수 있다."' },
+                { id: '2_2_5', text: '"손톱과 외투 소매, 구두와 바지 무릎, 엄지와 검지의 굳은살, 표정과 셔츠 소맷동—이 모든 것이 한 인간의 직업을 명백히 드러낸다."' }
               ],
               [
-                { id: '2_2_7', text: '"얼토당토않은 헛소리군!" 나는 잡지를 식탁 위에 쾅 내던지며 외쳤다. "태어나서 이런 허무맹랑한 글은 처음 읽어 보네."' },
-                { id: '2_2_8', text: '"무슨 글이길래 그러십니까?" 셜록 홈스가 차분히 물었다.' },
-                { id: '2_2_9', text: '"바로 이 기사 말이오." 나는 달걀 숟가락으로 잡지를 가리키며 말했다. "연필로 표시해 둔 걸 보니 자네도 읽은 모양이군. 문장이야 매끄럽지만, 이 양반은 현실 감각이 전혀 없는 이론가야. 런던 지하철 삼등 칸에 앉혀 놓고 승객들의 직업을 맞혀 보라고 하면 천 대 일로도 못 맞힐 걸세."' },
-                { id: '2_2_10', text: '"그 내기라면 박사님이 돈을 잃으실 겁니다." 홈스가 태연히 말했다. "그리고 그 기사는 바로 내가 쓴 것입니다."' },
-                { id: '2_2_11', text: '"자네가 썼다고!" 내가 깜짝 놀라 외쳤다.' },
-                { id: '2_2_12', text: '"그렇습니다. 나는 관찰과 추리를 모두 즐깁니다. 박사님이 헛소리라 부른 그 이론들은 사실 지극히 실용적이지요—내가 바로 그것으로 밥을 먹고 살고 있으니까요."' }
+                { id: '2_2_6', text: '"얼토당토않은 헛소리군!" 나는 잡지를 식탁 위에 쾅 내던지며 외쳤다.' },
+                { id: '2_2_7', text: '"그 내기라면 박사님이 돈을 잃으실 겁니다." 홈스가 태연히 말했다. "그리고 그 기사는 바로 내가 쓴 것입니다. 나는 세상에서 하나뿐인 \'자문 탐정(Consulting Detective)\'입니다. 경찰과 사립 탐정들이 막다른 길에 부딪히면 나를 찾아오지요."' }
               ],
               [
-                { id: '2_2_13', text: '"대체 어떻게 말이오?" 내가 저도 모르게 되물었다.' },
-                { id: '2_2_14', text: '"내 직업은 나만의 독특한 것입니다. 아마 세상에서 나 하나뿐일 겁니다. 나는 \'자문 탐정(Consulting Detective)\'입니다. 런던에는 공식 경찰 수사관도 많고 사립 탐정도 많지요. 그들이 막다른 길에 부딪히면 나를 찾아옵니다. 그러면 나는 그들의 증거를 검토하고 전문가의 지식으로 올바른 길을 짚어 주지요."' },
-                { id: '2_2_15', text: '"레스트레이드라는 사내도 널리 알려진 형사입니다만, 최근 어떤 위조 사건으로 쩔쩔매다 나를 찾아왔던 것입니다."' },
-                { id: '2_2_16', text: '"그럼 다른 방문객들도 전부—?"' },
-                { id: '2_2_17', text: '"대부분 사립 탐정이나 도움이 절실한 사람들입니다. 나는 그들의 이야기를 듣고 내 의견을 말해 준 뒤 수수료를 받지요."' },
-                { id: '2_2_18', text: '"잠깐만요," 내가 말했다. "방 밖으로 나가지도 않고 다른 이들이 놓친 매듭을 푼다는 말씀입니까?"' },
-                { id: '2_2_19', text: '"그렇습니다. 내게는 일종의 직관이 있습니다. 게다가 나는 범죄사에 대한 방대한 지식을 갖추고 있지요. 범죄 사이에는 강한 가족적 유사성이 있어서, 과거 천 건의 사건을 꿰뚫고 있다면 천한 번째 사건을 풀지 못할 이유가 없습니다."' }
-              ],
-              [
-                { id: '2_2_20', text: '홈스는 잠시 말을 멈추더니 미소를 띠며 나를 바라보았다. "박사님이 내 이론을 의심하시는 모양이니, 우리가 처음 만났을 때 내가 어떻게 박사님이 아프가니스탄에서 오셨는지 알아맞혔는지 들려드리지요."' },
-                { id: '2_2_21', text: '"스탬퍼드가 미리 귀띔해 준 게 아니었나요?" 내가 물었다.' },
-                { id: '2_2_22', text: '"천만에요. 나는 단번에 알았습니다. 내 머릿속을 스쳐 지나간 추론의 사슬은 이랬습니다."' },
-                { id: '2_2_23', text: '"여기 의사 타입의 신사가 서 있는데, 몸에 밴 기질은 영락없는 군인이다. 그러니 분명 군의관일 것이다."' },
-                { id: '2_2_24', text: '"그는 방금 열대 지방에서 돌아왔다. 얼굴은 검게 그을렸으나 손목이 하얀 것을 보니 타고난 피부색이 아니기 때문이다."' },
-                { id: '2_2_25', text: '"그의 수척한 얼굴은 그가 극심한 고생과 병고를 겪었음을 명백히 말해 준다."' },
-                { id: '2_2_26', text: '"게다가 왼팔을 뻣뻣하고 부자연스럽게 움직이는 것으로 보아 그쪽에 부상을 입었음이 틀림없다."' },
-                { id: '2_2_27', text: '"그렇다면 영국의 군의관이 열대 지방에서 극심한 고생을 하고 팔에 부상을 입을 만한 곳이 지금 세상 어디에 있겠는가? 당연히 아프가니스탄뿐이다! 이 모든 생각은 채 1초도 걸리지 않았고, 나는 그저 \'아프가니스탄에 다녀오셨군요\'라고 말했을 뿐입니다."' },
-                { id: '2_2_28', text: '"설명을 듣고 보니 참으로 간단하군요!" 내가 감탄하며 웃었다.' }
+                { id: '2_2_8', text: '홈스는 미소를 띠며 나를 바라보았다. "우리가 처음 만났을 때 내가 어떻게 박사님이 아프가니스탄에서 오셨는지 알아맞혔는지 들려드리지요. 내 머릿속을 스쳐 지나간 추론의 사슬은 이랬습니다."' },
+                { id: '2_2_9', text: '"여기 의사 타입의 신사가 서 있는데, 몸에 밴 기질은 영락없는 군인이다. 그러니 분명 군의관일 것이다."' },
+                { id: '2_2_10', text: '"그는 방금 열대 지방에서 돌아왔다. 얼굴은 검게 그을렸으나 손목이 하얀 것을 보니 타고난 피부색이 아니기 때문이다."' },
+                { id: '2_2_11', text: '"그의 수척한 얼굴은 그가 극심한 고생과 병고를 겪었음을 명백히 말해 준다."' },
+                { id: '2_2_12', text: '"게다가 왼팔을 뻣뻣하고 부자연스럽게 움직이는 것으로 보아 그쪽에 부상을 입었음이 틀림없다."' },
+                { id: '2_2_13', text: '"그렇다면 영국의 군의관이 열대 지방에서 극심한 고생을 하고 팔에 부상을 입을 만한 곳이 지금 세상 어디에 있겠는가? 당연히 아프가니스탄뿐이다! 이 모든 생각은 채 1초도 걸리지 않았습니다."' },
+                { id: '2_2_14', text: '"설명을 듣고 보니 참으로 간단하군요!" 내가 감탄하며 웃었다.' }
               ]
             ],
             holmesClues: {
-              '2_2_23': {
-                forensicId: 'f22_1',
-                tag: '사슬 ① · 의사 타입의 신사 + 군인의 기질 → 군의관',
+              '2_2_9': {
+                tag: '고리 ① · 의사 타입의 신사 + 군인의 기질 → 군의관',
                 hitText: '정확해, 왓슨! 직업적 태도와 군인의 절도에서 "군의관"이라는 첫 고리를 정확히 짚어냈군!',
                 missText: '의사 특유의 차분한 기품과 군인 특유의 꼿꼿한 태도. 두 가지 직업적 흔적이 한 사람에게 겹치면 답은 오직 "군의관"뿐이라네.'
               },
-              '2_2_24': {
-                forensicId: 'f22_2',
-                tag: '사슬 ② · 검게 그을린 얼굴과 하얀 손목의 경계선 → 열대 지방',
+              '2_2_10': {
+                tag: '고리 ② · 검게 그을린 얼굴과 하얀 손목의 경계선 → 열대 지방',
                 hitText: '완벽해! 소매 끝에서 끊기는 피부색의 대조야말로 열대 복무의 결정적 물증이지!',
-                missText: '얼굴은 호두처럼 검게 그을렸는데 소매 안쪽 손목은 하얗다. 타고난 피부가 아니라 강렬한 열대의 태양 아래 오래 서 있었다는 뜻일세.'
+                missText: '얼굴은 검게 그을렸는데 소매 안쪽 손목은 하얗다. 타고난 피부가 아니라 강렬한 열대의 태양 아래 오래 서 있었다는 뜻일세.'
               },
-              '2_2_25': {
-                forensicId: 'f22_3',
-                tag: '사슬 ③ · 수척하고 쇠약한 얼굴 → 극심한 고생과 병고',
+              '2_2_11': {
+                tag: '고리 ③ · 수척하고 쇠약한 얼굴 → 극심한 고생과 병고',
                 hitText: '예리하군! 안색에 새겨진 장티푸스와 전장 고초의 흔적을 놓치지 않았네!',
                 missText: '단순한 피로가 아니라 뼈가 드러날 만큼 수척한 얼굴. 이는 열대 전염병과 죽음의 문턱을 넘나든 병고의 흔적이라네.'
               },
-              '2_2_26': {
-                forensicId: 'f22_4',
-                tag: '사슬 ④ · 뻣뻣하고 부자연스러운 왼팔의 움직임 → 총상 부상',
+              '2_2_12': {
+                tag: '고리 ④ · 뻣뻣하고 부자연스러운 왼팔의 움직임 → 총상 부상',
                 hitText: '백 점 만점이야! 이 네 번째 고리가 맞물리는 순간 "아프가니스탄"이라는 유일한 결론이 완성되지!',
                 missText: '왼팔을 무의식중에 뻣뻣하게 감싸 쥐는 동작. 열대 지방에서 영국 군의관이 병을 앓고 팔까지 다칠 전장은 오직 아프가니스탄뿐이었지.'
               }
             },
             redHerrings: {
-              '2_2_5': '물방울과 대서양의 비유는 내 추리 철학의 서문이지만, 자네를 아프간 군의관으로 간파한 직접 증거는 아니라네.',
-              '2_2_14': '내가 세계 유일의 자문 탐정이라는 설명은 중요하지만, 질문은 자네의 과거를 꿰뚫은 4가지 증거라네.'
+              '2_2_4': '물방울과 대서양의 비유는 내 추리 철학의 서문이지만, 자네를 아프간 군의관으로 간파한 직접 증거는 아니라네.',
+              '2_2_7': '내가 자문 탐정이라는 소개는 중요하지만, 질문은 자네의 과거를 꿰뚫은 4가지 신체적 증거라네!'
             }
           },
-
-          /* ---------- 제3구간 (2-3) ---------- */
           {
             id: '2-3',
-            code: 'PART I · CHAPTER II · SECTION 3',
+            code: '제1부 · 제2장 · 제3구간',
             shortLabel: '제3구간',
-            title: '뒤팽과 르코크, 그리고 창밖의 퇴역 해병대 하사관',
-            caption: '221B 넓은 창문 너머 푸른 봉투를 들고 번지수를 찾는 심부름꾼',
+            title: '뒤팽과 르코크, 그리고 거리의 퇴역 하사관',
+            caption: '제6도 · 베이커 가 창밖의 방문객과 손등의 푸른 닻 문신 확대경',
             svgKey: 's2_3',
-            inkLimit: 6,
             question: '홈스는 창밖 길 건너편을 스쳐 지나간 낯선 심부름꾼을 힐끗 보고서 "퇴역한 해병대 하사관"이라고 단언해 왓슨을 경악시킨다. 홈스가 이 남자의 신분을 증명해 낸 4가지 시각적 단서를 본문에서 찾아 밑줄을 그으시오.',
             shortQ: '창밖 심부름꾼이 "퇴역 해병대 하사관"임을 증명한 4가지 단서는?',
             synthAnswer: '손등에 새겨진 커다란 푸른 닻 문신(바다와의 인연), 군인 특유의 당당한 자세와 규정대로 다듬은 구레나룻(해병대), 고개를 든 각도와 지팡이를 휘두르는 모습에 배어 있는 지휘관의 위엄, 그리고 듬직하고 점잖은 중년의 풍채(하사관)가 홈스의 눈앞에서 단숨에 조합되었습니다.',
             paragraphs: [
               [
-                { id: '2_3_1', text: '"자네 얘기를 듣고 보니 에드거 앨런 포의 뒤팽이 떠오르는군." 내가 말했다. "그런 인물이 현실 세계에도 존재하리라고는 상상도 못 했네."' },
-                { id: '2_3_2', text: '셜록 홈스는 자리에서 일어나 파이프에 불을 붙였다. "아마 나를 뒤팽에 비유해서 칭찬해 주시는 거겠지만," 그가 말했다. "내 생각에 뒤팽은 꽤 하찮은 인물입니다."' },
-                { id: '2_3_3', text: '"십오 분 동안 침묵을 지키다가 느닷없이 친구의 생각을 읽는 척하는 그 재주는 사실 천박하고 겉멋만 든 속임수지요. 물론 분석적 재능은 있었지만, 포가 상상한 것처럼 경이로운 인물은 결코 아니었습니다."' },
-                { id: '2_3_4', text: '"그럼 가보리오의 작품은 읽어 보았나?" 내가 물었다. "르코크는 자네 기준에 맞는 탐정인가?"' },
-                { id: '2_3_5', text: '셜록 홈스는 경멸하듯 코웃음을 쳤다. "르코크는 형편없는 얼간이입니다." 그가 화난 듯 말했다. "그에게 장점이 하나 있다면 오직 끈기뿐이지요. 미지의 죄수를 식별하는 법을 다룬 책이었는데, 나 같으면 스물네 시간 만에 끝냈을 일을 르코크는 여섯 달이나 끌더군요. 탐정이 피해야 할 교과서로 쓰면 딱 좋을 책입니다."' }
+                { id: '2_3_1', text: '"자네 얘기를 듣고 보니 에드거 앨런 포의 뒤팽이나 가보리오의 르코크가 떠오르는군." 내가 말했다.' },
+                { id: '2_3_2', text: '셜록 홈스는 코웃음을 쳤다. "뒤팽은 겉멋만 든 인물이고, 르코크는 끈기밖에 없는 형편없는 얼간이입니다. 나 같으면 스물네 시간 만에 끝냈을 일을 여섯 달이나 끌더군요."' },
+                { id: '2_3_3', text: '나는 그의 거만한 태도에 슬슬 짜증이 나 화제를 돌리기로 마음먹었다. "저기 길 건너편에 있는 사내는 뭘 찾고 있는 걸까?" 내가 창밖을 가리키며 물었다.' },
+                { id: '2_3_4', text: '맞은편 보도를 따라 수수하고 단정한 차림의 사내 하나가 천천히 걸어오며 집집마다 번지수를 살피고 있었다. 그의 손에는 커다란 푸른색 봉투가 들려 있었다.' },
+                { id: '2_3_5', text: '"저기 퇴역한 해병대 하사관 말씀이십니까?" 셜록 홈스가 창밖을 힐끗 보더니 무심히 대답했다.' }
               ],
               [
-                { id: '2_3_6', text: '내가 아끼던 두 영웅이 이토록 무참히 깎여 나가는 것을 보며 나는 속으로 약간 불쾌해졌다. 나는 창가로 걸어가 밖을 내다보며 속으로 중얼거렸다. \'이 친구, 똑똑하긴 한데 자만심이 하늘을 찌르는군.\'' },
-                { id: '2_3_7', text: '"요즘은 제대로 된 범죄도 없고, 지적인 범죄자도 없습니다." 홈스가 투덜거렸다. "이 분야에서 뛰어난 두뇌를 가지고 있어 봤자 무슨 소용입니까? 나는 내 이름을 세상에 떨칠 능력이 있다는 걸 잘 알지만, 세상이 내게 기회를 주지 않으니 원."' },
-                { id: '2_3_8', text: '나는 그의 거만한 태도에 슬슬 짜증이 나 화제를 돌리기로 마음먹었다. "저기 길 건너편에 있는 사내는 뭘 찾고 있는 걸까?" 내가 창밖을 가리키며 물었다.' },
-                { id: '2_3_9', text: '맞은편 보도를 따라 수수하고 단정한 차림의 사내 하나가 천천히 걸어오며 집집마다 문패와 번지수를 초조하게 살피고 있었다. 그의 손에는 커다란 푸른색 봉투가 들려 있었는데, 분명 심부름꾼인 듯했다.' },
-                { id: '2_3_10', text: '"저기 퇴역한 해병대 하사관 말씀이십니까?" 셜록 홈스가 창밖을 힐끗 보더니 무심히 대답했다.' }
+                { id: '2_3_6', text: '‘허풍 떨고 있네!’ 나는 속으로 비웃었다. 하지만 내 속마음이 채 끝나기도 전에, 그 사내는 우리 집 문패를 발견하고는 도로를 가로질러 뛰어왔다.' },
+                { id: '2_3_7', text: '"셜록 홈스 씨 앞으로 온 편지입니다." 사내가 방 안으로 들어와 푸른 봉투를 건네며 말했다.' },
+                { id: '2_3_8', text: '나는 가장 부드러운 목소리로 물었다. "실례지만 여보시오, 예전 직업이 무엇이었소?"' },
+                { id: '2_3_9', text: '"왕립 해병 경보병대 하사관이었습니다, 선생님!" 사내는 발뒤꿈치를 딱 붙이고 거수경례를 한 뒤 자리를 떠났다.' }
               ],
               [
-                { id: '2_3_11', text: '\'허풍 떨고 있네!\' 나는 속으로 비웃었다. \'내가 그 말을 검증할 길이 없다는 걸 알고 저렇게 막 던지는군.\'' },
-                { id: '2_3_12', text: '하지만 내 속마음이 채 끝나기도 전에, 그 사내는 우리 집 문패를 발견하고는 도로를 가로질러 뛰어왔다. 곧 묵직한 노크 소리와 함께 아래층에서 굵직한 목소리가 들리더니, 계단을 올라오는 무거운 발소리가 울렸다.' },
-                { id: '2_3_13', text: '"셜록 홈스 씨 앞으로 온 편지입니다." 사내가 방 안으로 들어와 내 친구에게 푸른 봉투를 건네며 말했다.' },
-                { id: '2_3_14', text: '드디어 그의 자만심을 꺾어 놓을 절호의 기회가 찾아왔다. 나는 가장 부드러운 목소리로 심부름꾼에게 물었다. "실례지만 여보시오, 지금 하시는 일 말고 예전 직업이 무엇이었소?"' },
-                { id: '2_3_15', text: '"지금은 심부름꾼입니다, 선생님." 그가 공손히 대답했다. "제복을 수선 맡겨서 사복을 입고 나왔습니다."' },
-                { id: '2_3_16', text: '"그럼 그전에는 무엇을 하셨소?" 내가 홈스를 슬쩍 곁눈질하며 다시 물었다.' },
-                { id: '2_3_17', text: '"왕립 해병 경보병대 하사관이었습니다, 선생님! 답장은 없으신지요? 알겠습니다, 선생님." 사내는 발뒤꿈치를 딱 붙이고 손을 들어 거수경례를 한 뒤 자리를 떠났다.' }
-              ],
-              [
-                { id: '2_3_18', text: '나는 실로 아연실색하고 말았다. 홈스가 편지를 뜯어 읽는 동안에도 나는 여전히 충격에서 헤어나지 못한 채 그를 바라보았다.' },
-                { id: '2_3_19', text: '"대체 그걸 어떻게 알아맞혔단 말인가!" 마침내 내가 소리쳤다.' },
-                { id: '2_3_20', text: '"뭘 말씀입니까?" 편지에 정신이 팔린 그가 퉁명스레 되물었다.' },
-                { id: '2_3_21', text: '"그 남자가 퇴역한 해병대 하사관이라는 걸 말일세!"' },
-                { id: '2_3_22', text: '"지금 그런 시시한 얘기를 할 시간이 없습니다." 홈스가 무뚝뚝하게 답했다가 곧 미소를 지었다. "미안합니다, 왓슨. 너무 사소한 일이라 깜빡했군요. 길 건너편에 있을 때도 그의 손등에 새겨진 커다란 푸른 닻 문신을 볼 수 있었습니다. 그것은 바다의 냄새를 풍기지요."' },
-                { id: '2_3_23', text: '"하지만 그에게는 군인 특유의 당당한 자세와 규정대로 깔끔하게 다듬은 구레나룻이 있었습니다. 바다와 군인이 합쳐지면 바로 해병대지요."' },
-                { id: '2_3_24', text: '"게다가 고개를 꼿꼿이 든 각도와 지팡이를 휘두르는 몸짓에는 아랫사람을 지휘해 본 사람 특유의 위엄이 배어 있었습니다."' },
-                { id: '2_3_25', text: '"마지막으로 그의 듬직하고 점잖은 중년의 풍채를 보십시오. 이 모든 것을 종합하면 그가 틀림없이 하사관 출신이라는 결론이 나오지 않겠습니까?"' },
-                { id: '2_3_26', text: '"놀랍군!" 내가 감탄하며 외쳤다. "지극히 평범한 일입니다." 홈스가 대답했으나, 그의 표정에는 내 놀라움과 찬탄에 흡족해하는 빛이 역력했다.' }
+                { id: '2_3_10', text: '"대체 그걸 어떻게 알아맞혔단 말인가!" 마침내 내가 소리쳤다.' },
+                { id: '2_3_11', text: '"미안합니다, 왓슨. 너무 사소한 일이라 깜빡했군요. 길 건너편에 있을 때도 그의 손등에 새겨진 커다란 푸른 닻 문신을 볼 수 있었습니다. 그것은 바다의 냄새를 풍기지요."' },
+                { id: '2_3_12', text: '"하지만 그에게는 군인 특유의 당당한 자세와 규정대로 깔끔하게 다듬은 구레나룻이 있었습니다. 바다와 군인이 합쳐지면 바로 해병대지요."' },
+                { id: '2_3_13', text: '"게다가 고개를 꼿꼿이 든 각도와 지팡이를 휘두르는 몸짓에는 아랫사람을 지휘해 본 사람 특유의 위엄이 배어 있었습니다."' },
+                { id: '2_3_14', text: '"마지막으로 그의 듬직하고 점잖은 중년의 풍채를 보십시오. 이 모든 것을 종합하면 그가 틀림없이 하사관 출신이라는 결론이 나오지 않겠습니까?"' },
+                { id: '2_3_15', text: '"놀랍군!" 내가 감탄하며 외쳤다.' }
               ]
             ],
             holmesClues: {
-              '2_3_22': {
-                forensicId: 'f23_1',
+              '2_3_11': {
                 tag: '단서 ① · 손등에 새겨진 커다란 푸른 닻 문신 → 바다의 이력',
                 hitText: '정확해! 길 건너편에서도 햇빛에 드러난 손등의 닻 문신을 놓치지 않았군!',
                 missText: '손등의 커다란 푸른 닻 문신. 선원이든 해병이든 바다와 깊은 인연을 맺은 사내라는 첫 번째 결정적 표시라네.'
               },
-              '2_3_23': {
-                forensicId: 'f23_2',
+              '2_3_12': {
                 tag: '단서 ② · 군인의 당당한 자세와 규정 구레나룻 → 해병대',
                 hitText: '완벽해! 바다의 표식과 육군식 군기가 결합하는 지점이 바로 왕립 해병대지!',
                 missText: '군인 특유의 절도 있는 자세와 규정대로 다듬은 구레나룻. 바다의 문신에 군인의 외양이 더해지면 답은 해병대뿐이라네.'
               },
-              '2_3_24': {
-                forensicId: 'f23_3',
+              '2_3_13': {
                 tag: '단서 ③ · 고개를 든 각도와 지팡이를 휘두르는 지휘관의 위엄',
                 hitText: '예리하군! 사병이 아니라 부하를 호령해 본 부사관의 몸짓을 정확히 포착했네!',
-                missText: '고개를 든 각도와 지팡이를 휘두르는 리듬. 평생 명령만 따른 병사가 아니라, 지휘봉을 쥐고 호령해 본 자의 위엄이라네.'
+                missText: '고개를 든 각도와 지팡이를 휘두르는 리듬. 평생 명령만 따른 병사가 아니라 지휘봉을 쥐고 호령해 본 자의 위엄이라네.'
               },
-              '2_3_25': {
-                forensicId: 'f23_4',
+              '2_3_14': {
                 tag: '단서 ④ · 듬직하고 점잖은 중년의 풍채 → 퇴역 하사관',
                 hitText: '완벽 간파! 네 가지 시각 정보가 합쳐져 "퇴역 해병대 하사관"이 단 1초 만에 완성되지!',
                 missText: '신참 장교도, 어린 병사도 아닌 듬직하고 점잖은 중년의 풍채. 오랜 복무를 마치고 명예롭게 전역한 하사관의 전형이라네.'
               }
             },
             redHerrings: {
-              '2_3_5': '르코크를 얼간이라 혹평한 건 내 솔직한 서평일 뿐, 심부름꾼의 신분 단서는 아니라네.',
-              '2_3_17': '그건 남자가 직접 밝힌 정답이지, 내가 창밖에서 미리 알아맞힌 시각적 단서가 아니라네!'
+              '2_3_2': '뒤팽과 르코크를 혹평한 건 내 솔직한 서평일 뿐, 심부름꾼의 신분 단서는 아니라네.',
+              '2_3_9': '그건 남자가 직접 밝힌 정답이지, 내가 창밖에서 미리 알아맞힌 시각적 단서가 아니라네!'
             }
           },
-
-          /* ---------- 제4구간 (2-4) ---------- */
           {
             id: '2-4',
-            code: 'PART I · CHAPTER II · SECTION 4',
+            code: '제1부 · 제2장 · 제4구간',
             shortLabel: '제4구간',
-            title: '토비아스 그레그슨의 편지: 브릭스턴 가의 수수께끼',
-            caption: '스코틀랜드 야드의 푸른 편지지와 브릭스턴 가 로리스턴 가든 3호',
+            title: '토비아스 그레그슨의 편지와 브릭스턴 가의 비극',
+            caption: '제7도 · 비 내리는 브릭스턴 가, 로리스턴 가든 3호와 깨진 주홍 밀랍 서신',
             svgKey: 's2_4',
-            inkLimit: 6,
             question: '그레그슨의 편지가 전하는 "로리스턴 가든 3호 사건"이 평범한 범죄가 아니라 홈스의 발길을 끌어당긴 기이한 미스터리인 이유는 무엇인가? 편지 속에서 사건의 기괴함과 결정적 모순을 드러내는 4문장을 찾아 밑줄을 그으시오.',
-            shortQ: '로리스턴 가든 3호 사건이 기이한 미스터리인 결정적 단서 4문장은?',
+            shortQ: '로리스턴 가든 3호 사건이 기이한 미스터리인 단서 4문장은?',
             synthAnswer: '새벽 2시 텅 빈 집에서 불빛이 목격되어 문이 열린 채 발견된 시신, 주머니 명함 속 미국 클리블랜드 출신 "이녹 J. 드레버"라는 이방인의 신원, 강도 흔적도 사인도 알 수 없는 의문, 그리고 무엇보다 "방 안에 핏자국이 흥건한데 시신에는 상처가 전혀 없다"는 강렬한 모순이 홈스를 현장으로 이끌었습니다.',
             paragraphs: [
               [
                 { id: '2_4_1', text: '"방금 전에 범죄자가 없다고 말했지요? 내가 틀렸습니다. 이것 좀 보십시오!" 홈스가 심부름꾼이 가져온 편지를 내 쪽으로 휙 던져 주었다.' },
-                { id: '2_4_2', text: '"아니, 이런 끔찍한 일이!" 나는 편지를 대충 훑어보고는 소리쳤다.' },
-                { id: '2_4_3', text: '"보통 사건과는 좀 다른 모양이군요." 홈스가 차분히 말했다. "소리 내어 한 번 읽어 주시겠습니까?"' },
-                { id: '2_4_4', text: '그리하여 나는 스코틀랜드 야드의 토비아스 그레그슨이 보낸 편지를 소리 내어 낭독했다.' },
-                { id: '2_4_5', text: '「친애하는 셜록 홈스 씨께. 간밤에 브릭스턴 가에서 조금 벗어난 로리스턴 가든 3호에서 아주 불미스러운 사건이 발생했습니다.」' },
-                { id: '2_4_6', text: '「새벽 두 시경 순찰을 돌던 경관이 비어 있는 그 집 안에서 불빛이 새어 나오는 것을 보았고, 이상히 여겨 확인해 보니 문이 열려 있었으며 가구가 하나도 없는 앞방 바닥에 말쑥하게 차려입은 신사의 시신이 누워 있었습니다.」' },
-                { id: '2_4_7', text: '「주머니에서 나온 명함에는 \'미국 오하이오주 클리블랜드, 이녹 J. 드레버\'라고 적혀 있었습니다.」' },
-                { id: '2_4_8', text: '「강도를 당한 흔적은 전혀 없으며, 그가 대체 어떻게 죽음에 이르렀는지도 도무지 알 수가 없습니다.」' },
-                { id: '2_4_9', text: '「방 안에는 핏자국이 여기저기 묻어 있는데, 정작 시신 어디에도 상처라고는 전혀 찾아볼 수 없습니다.」' },
-                { id: '2_4_10', text: '「그가 어째서 그 텅 빈 집에 들어갔는지도 알 수 없거니와, 사건 전체가 그야말로 완벽한 수수께끼입니다. 정오 전까지 현장을 그대로 보존해 둘 터이니, 부디 시간을 내어 들러 주시면 대단히 감사하겠습니다. 급히 쓰느라 이만 줄입니다. 토비아스 그레그슨 올림.」' }
+                { id: '2_4_2', text: '"보통 사건과는 좀 다른 모양이군요." 홈스가 차분히 말했다. "소리 내어 한 번 읽어 주시겠습니까?"' },
+                { id: '2_4_3', text: '그리하여 나는 스코틀랜드 야드의 토비아스 그레그슨이 보낸 편지를 소리 내어 낭독했다.' },
+                { id: '2_4_4', text: '「친애하는 셜록 홈스 씨께. 간밤에 브릭스턴 가에서 조금 벗어난 로리스턴 가든 3호에서 아주 불미스러운 사건이 발생했습니다.」' },
+                { id: '2_4_5', text: '「새벽 두 시경 순찰을 돌던 경관이 비어 있는 그 집 안에서 불빛이 새어 나오는 것을 보았고, 확인해 보니 문이 열려 있었으며 가구가 하나도 없는 앞방 바닥에 말쑥하게 차려입은 신사의 시신이 누워 있었습니다.」' },
+                { id: '2_4_6', text: '「주머니에서 나온 명함에는 \'미국 오하이오주 클리블랜드, 이녹 J. 드레버\'라고 적혀 있었습니다.」' },
+                { id: '2_4_7', text: '「강도를 당한 흔적은 전혀 없으며, 그가 대체 어떻게 죽음에 이르렀는지도 도무지 알 수가 없습니다.」' },
+                { id: '2_4_8', text: '「방 안에는 핏자국이 여기저기 묻어 있는데, 정작 시신 어디에도 상처라고는 전혀 찾아볼 수 없습니다.」' },
+                { id: '2_4_9', text: '「정오 전까지 현장을 그대로 보존해 둘 터이니, 부디 시간을 내어 들러 주시면 대단히 감사하겠습니다. 토비아스 그레그슨 올림.」' }
               ],
               [
-                { id: '2_4_11', text: '"그레그슨은 스코틀랜드 야드에서 가장 영리한 녀석이지요." 홈스가 내게 말했다. "그와 레스트레이드는 어중이떠중이들 가운데 그나마 나은 축에 속합니다. 둘 다 부지런하고 민첩하지만, 틀에 박힌 사고방식에서 벗어나지 못하지요. 게다가 호랑이처럼 서로를 질투하며 으르렁댑니다. 만약 둘 다 이 사건에 달려든다면 꽤 볼만한 구경거리가 될 겁니다."' },
-                { id: '2_4_12', text: '"그렇다면 일분일초도 지체할 수 없지 않나!" 내가 자리에서 일어나며 외쳤다. "당장 가서 마차를 불러 올까?"' },
-                { id: '2_4_13', text: '"글쎄요, 갈지 말지 아직 결정을 못 했습니다." 홈스가 난로 앞을 서성이며 말했다. "나는 세상에서 가장 구제 불능인 게으름뱅이니까요. 게다가 내가 애써 사건을 다 풀어 줘도 공은 전부 그레그슨과 레스트레이드 녀석들이 가로채 갈 텐데 말입니다."' },
-                { id: '2_4_14', text: '"하지만 그레그슨이 자네에게 도움을 청하지 않았나!" 내가 설득했다.' },
-                { id: '2_4_15', text: '"그렇긴 하지요. 그 녀석도 내가 자기보다 한 수 위라는 걸 알기에 내 앞에서는 인정하지만, 제3자 앞에서는 죽어도 내 이름을 꺼내지 않을 겁니다. 에라, 모르겠다. 어쨌든 한 번 가 보기나 합시다. 내가 혼자서 사건을 풀더라도 적어도 그 녀석들을 골려 먹는 재미는 쏠쏠할 테니까요!"' },
-                { id: '2_4_16', text: '홈스는 벌떡 일어나 외투를 걸치며 방금 전의 나른함이 싹 가신 활기찬 몸짓으로 모자와 지팡이를 챙겼다.' },
-                { id: '2_4_17', text: '"자, 모자를 쓰십시오, 왓슨!" 그가 외쳤다. "내가 안 가고 못 배기겠군요. 함께 갑시다!"' },
-                { id: '2_4_18', text: '"자네가 괜찮다면 나도 기꺼이 동행하겠네. 마침 할 일도 없었거든."' },
-                { id: '2_4_19', text: '"그럼 어서 모자를 쓰시지요!" 그렇게 말하고 일 분 뒤, 우리는 두 사람 모두 마차에 올라타 안개 낀 브릭스턴 가를 향해 힘차게 달리고 있었다.' }
+                { id: '2_4_10', text: '"그레그슨은 스코틀랜드 야드에서 가장 영리한 녀석이지요." 홈스가 말했다. "그와 레스트레이드는 부지런하고 민첩하지만, 틀에 박힌 사고방식에서 벗어나지 못합니다."' },
+                { id: '2_4_11', text: '"그렇다면 일분일초도 지체할 수 없지 않나!" 내가 자리에서 일어나며 외쳤다.' },
+                { id: '2_4_12', text: '홈스는 벌떡 일어나 외투를 걸치며 활기찬 몸짓으로 모자와 지팡이를 챙겼다. "자, 모자를 쓰십시오, 왓슨! 내가 안 가고 못 배기겠군요. 함께 갑시다!"' },
+                { id: '2_4_13', text: '그렇게 말하고 일 분 뒤, 우리는 두 사람 모두 마차에 올라타 안개 낀 브릭스턴 가를 향해 힘차게 달리고 있었다.' }
               ]
             ],
             holmesClues: {
-              '2_4_6': {
-                forensicId: 'f24_1',
+              '2_4_5': {
                 tag: '단서 ① · 새벽 2시, 가구 없는 텅 빈 집의 불빛과 열린 문',
                 hitText: '정확해, 왓슨! 한밤중 빈집의 불빛은 범인과 피해자가 그곳에 함께 있었다는 시간적 단서지!',
                 missText: '새벽 두 시, 가구조차 없는 빈집에서 새어 나온 불빛과 열린 문. 누군가가 어둠 속에서 의식을 치르듯 그 방에 머물렀다는 뜻이라네.'
               },
-              '2_4_7': {
-                forensicId: 'f24_2',
+              '2_4_6': {
                 tag: '단서 ② · 미국 오하이오주 클리블랜드 출신 이녹 J. 드레버',
                 hitText: '예리하군! 먼 대서양 너머 미국에서 온 이방인의 죽음—단순한 런던 시내의 우발 범죄가 아니라는 신호일세!',
-                missText: '미국 오하이오주 클리블랜드의 이녹 J. 드레버. 대서양을 건너온 이방인이 왜 런던 외곽 빈집에서 죽었는지, 그 과거에 거대한 비밀이 숨어 있지.'
+                missText: '미국 오하이오주 클리블랜드의 이녹 J. 드레버. 대서양을 건너온 이방인이 왜 런던 외곽 빈집에서 죽었는지, 그 과거에 비밀이 숨어 있지.'
               },
-              '2_4_8': {
-                forensicId: 'f24_3',
+              '2_4_7': {
                 tag: '단서 ③ · 강도 흔적 전무 & 외견상 불명확한 사인',
-                hitText: '완벽해! 금품을 노린 범죄가 아니라면 남은 동기는 오직 원한이나 정치, 혹은 복수뿐이지!',
+                hitText: '완벽해! 금품을 노린 범죄가 아니라면 남은 동기는 오직 원한이나 복수뿐이지!',
                 missText: '강도의 흔적이 전혀 없고 사인조차 불분명하다. 돈을 노린 좀도둑의 소행이 아니라 치밀하게 계획된 독살이나 복수극일 가능성이 높다네.'
               },
-              '2_4_9': {
-                forensicId: 'f24_4',
+              '2_4_8': {
                 tag: '단서 ④ · 방 안의 흥건한 핏자국과 "상처 없는 시신"의 모순',
                 hitText: '최고야! 이 강렬한 모순 하나만으로 나는 외투를 걸치지 않을 수 없었네. 피가 피해자의 것이 아니라면—바로 범인의 피겠지!',
                 missText: '방 안에는 피가 흥건한데 시신에는 상처가 하나도 없다! 그렇다면 그 피는 제3자, 즉 범인이 흘렸거나 극도의 흥분으로 코피를 쏟았다는 뜻이라네!'
               }
             },
             redHerrings: {
-              '2_4_11': '그레그슨과 레스트레이드의 라이벌 관계는 흥미로운 뒷이야기지만, 로리스턴 가든 사건의 미스터리 자체는 아니라네.',
-              '2_4_13': '내가 잠깐 게으름을 피우며 망설인 건 내 성격 탓이지, 사건의 단서가 아니라네!'
+              '2_4_10': '그레그슨과 레스트레이드의 평가도 흥미롭지만, 로리스턴 가든 사건의 미스터리 자체는 아니라네.',
+              '2_4_13': '우리가 마차를 타고 출발한 건 결말이지, 사건의 기괴한 단서가 아니라네!'
             }
           }
         ]
       }
     ];
-<!-- ... existing code ... -->
-      // s1_3: 성 바르톨로메오 실험실
-      if (svgKey === 's1_3') {
-        return `<svg viewBox="0 0 480 300" class="w-full h-full">${defs}
-<!-- ... existing code ... -->
-        <g class="forensic-item${act('f13_4')}">
-          <rect x="28" y="28" width="212" height="36" rx="6" fill="rgba(217,4,41,0.22)" stroke="#d90429" stroke-width="2"/>
-          <text x="40" y="50" fill="#fda4af" font-size="11" font-weight="700">OLD/NEW BLOOD · MEDICO-LEGAL</text>
-        </g>
-      </svg>`;
-      }
 
-      // s2_1: 베이커 가 221B 응접실 & '홈스의 한계'
-      if (svgKey === 's2_1') {
-        return `<svg viewBox="0 0 480 300" class="w-full h-full">${defs}
-          <g class="plate-base">
-            <rect width="480" height="300" fill="#e7dbc4"/>
-            <rect width="480" height="300" fill="url(#${pid})"/>
-            <!-- 넓은 창문 두 개 -->
-            <rect x="26" y="26" width="84" height="132" fill="#f7f1e3" stroke="#3a2e23" stroke-width="2"/>
-            <line x1="68" y1="26" x2="68" y2="158" stroke="#3a2e23" stroke-width="1.4"/>
-            <line x1="26" y1="92" x2="110" y2="92" stroke="#3a2e23" stroke-width="1.4"/>
-            <!-- 벽난로 -->
-            <rect x="172" y="128" width="136" height="148" fill="#5c4938" stroke="#241c15" stroke-width="2"/>
-            <path d="M204 276 V186 Q240 164 276 186 V276 Z" fill="#2b1e16"/>
-            <path d="M226 266 Q240 218 254 266 Z" fill="#d97706" opacity="0.8"/>
-            <!-- 바이올린 -->
-            <ellipse cx="144" cy="216" rx="14" ry="22" fill="#8b4513" stroke="#241c15" stroke-width="1.5"/>
-            <line x1="144" y1="168" x2="144" y2="238" stroke="#241c15" stroke-width="2.5"/>
-            <!-- '홈스의 한계' 메모지 & 레스트레이드 실루엣 -->
-            <rect x="336" y="54" width="112" height="144" rx="4" fill="#fbf6ea" stroke="#4a3b2c" stroke-width="1.6"/>
-            <line x1="350" y1="78" x2="432" y2="78" stroke="#9b111e" stroke-width="1.8"/>
-            <line x1="350" y1="98" x2="424" y2="98" stroke="#4a3b2c" stroke-width="1.2"/>
-            <line x1="350" y1="116" x2="416" y2="116" stroke="#4a3b2c" stroke-width="1.2"/>
-            <line x1="350" y1="134" x2="428" y2="134" stroke="#4a3b2c" stroke-width="1.2"/>
-            <line x1="350" y1="152" x2="412" y2="152" stroke="#4a3b2c" stroke-width="1.2"/>
-            <circle cx="392" cy="242" r="18" fill="#3a322a"/>
-            <path d="M364 294 L372 262 Q392 254 412 262 L420 294 Z" fill="#3a322a"/>
-          </g>
-          <g class="forensic-item${act('f21_1')}">
-            <rect x="196" y="34" width="94" height="62" rx="8" fill="rgba(217,4,41,0.22)" stroke="#d90429" stroke-width="2.2" stroke-dasharray="4 2"/>
-            <text x="178" y="24" fill="#fda4af" font-size="10.5" font-weight="700">BRAIN-ATTIC MODEL</text>
-          </g>
-          <g class="forensic-item${act('f21_2')}">
-            <circle cx="68" cy="218" r="28" fill="rgba(217,4,41,0.22)" stroke="#d90429" stroke-width="2.2"/>
-            <text x="20" y="266" fill="#fda4af" font-size="10.5" font-weight="700">LONDON SOIL / MUD</text>
-          </g>
-          <g class="forensic-item${act('f21_3')}">
-            <rect x="330" y="48" width="124" height="156" rx="6" fill="none" stroke="#d90429" stroke-width="2.4" stroke-dasharray="5 3"/>
-            <text x="326" y="38" fill="#fda4af" font-size="10.5" font-weight="700">CRIME ENCYCLOPEDIA</text>
-          </g>
-          <g class="forensic-item${act('f21_4')}">
-            <circle cx="392" cy="252" r="32" fill="rgba(217,4,41,0.24)" stroke="#d90429" stroke-width="2.2"/>
-            <text x="284" y="286" fill="#fda4af" font-size="10.5" font-weight="700">CLIENT: LESTRADE</text>
-          </g>
-        </svg>`;
-      }
-
-      // s2_2: 3월 4일 아침 식탁 '인생의 서' & 왓슨 추론
-      if (svgKey === 's2_2') {
-        return `<svg viewBox="0 0 480 300" class="w-full h-full">${defs}
-          <g class="plate-base">
-            <rect width="480" height="300" fill="#ebe0ca"/>
-            <rect width="480" height="300" fill="url(#${pid})"/>
-            <!-- 아침 식탁 & 펼친 잡지 '인생의 서' -->
-            <rect x="18" y="204" width="444" height="16" fill="#523e2d" stroke="#241c15" stroke-width="1.6"/>
-            <path d="M52 198 L142 186 L232 198 L142 212 Z" fill="#fcf8ee" stroke="#241c15" stroke-width="1.6"/>
-            <line x1="142" y1="186" x2="142" y2="212" stroke="#4a3b2c" stroke-width="1.2"/>
-            <!-- 커피잔 -->
-            <rect x="256" y="176" width="32" height="28" rx="4" fill="#f5eedc" stroke="#241c15" stroke-width="1.6"/>
-            <!-- 왓슨의 초상 (얼굴, 왼팔, 손목) -->
-            <circle cx="364" cy="94" r="26" fill="#9c6c45" stroke="#241c15" stroke-width="1.6"/>
-            <path d="M318 204 L328 134 Q364 122 400 134 L410 204 Z" fill="#4f4032" stroke="#241c15" stroke-width="1.6"/>
-            <path d="M334 146 L352 186 L392 190" fill="none" stroke="#362b21" stroke-width="14" stroke-linecap="round"/>
-            <rect x="386" y="182" width="18" height="12" rx="3" fill="#f7ebda" stroke="#241c15" stroke-width="1"/>
-          </g>
-          <g class="forensic-item${act('f22_1')}">
-            <circle cx="364" cy="94" r="35" fill="none" stroke="#d90429" stroke-width="2.2" stroke-dasharray="4 3"/>
-            <text x="272" y="54" fill="#fda4af" font-size="11" font-weight="700">ARMY DOCTOR TYPE</text>
-          </g>
-          <g class="forensic-item${act('f22_2')}">
-            <circle cx="394" cy="188" r="20" fill="rgba(217,4,41,0.25)" stroke="#d90429" stroke-width="2.2"/>
-            <line x1="386" y1="168" x2="386" y2="208" stroke="#d90429" stroke-width="2.6"/>
-            <text x="276" y="246" fill="#fda4af" font-size="11" font-weight="700">DARK FACE / WHITE WRIST</text>
-          </g>
-          <g class="forensic-item${act('f22_3')}">
-            <rect x="344" y="84" width="40" height="22" rx="5" fill="rgba(217,4,41,0.24)" stroke="#d90429" stroke-width="2"/>
-            <text x="242" y="110" fill="#fda4af" font-size="11" font-weight="700">HAGGARD · ILLNESS</text>
-          </g>
-          <g class="forensic-item${act('f22_4')}">
-            <path d="M334 146 L352 186 L392 190" fill="none" stroke="#d90429" stroke-width="4" stroke-dasharray="5 3"/>
-            <text x="44" y="140" fill="#fda4af" font-size="11.5" font-weight="700">STIFF LEFT ARM → AFGHANISTAN!</text>
-          </g>
-        </svg>`;
-      }
-
-      // s2_3: 221B 창밖의 퇴역 해병대 하사관
-      if (svgKey === 's2_3') {
-        return `<svg viewBox="0 0 480 300" class="w-full h-full">${defs}
-          <g class="plate-base">
-            <rect width="480" height="300" fill="#e2d6bf"/>
-            <rect width="480" height="300" fill="url(#${pid})"/>
-            <!-- 창틀 프레임 -->
-            <rect x="16" y="16" width="448" height="268" fill="none" stroke="#3a2e23" stroke-width="8"/>
-            <line x1="240" y1="16" x2="240" y2="284" stroke="#3a2e23" stroke-width="4"/>
-            <!-- 베이커 가 보도 & 심부름꾼 실루엣 -->
-            <rect x="20" y="230" width="440" height="50" fill="#cbbba0"/>
-            <circle cx="154" cy="108" r="20" fill="#4f4338"/>
-            <path d="M126 244 L134 138 Q154 128 174 138 L182 244 Z" fill="#2d3748"/>
-            <!-- 커다란 푸른 봉투 & 지팡이 -->
-            <rect x="176" y="164" width="38" height="24" rx="2" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/>
-            <line x1="126" y1="184" x2="96" y2="246" stroke="#241c15" stroke-width="4" stroke-linecap="round"/>
-            <!-- 우측 확대: 손등의 푸른 닻 문신 -->
-            <circle cx="358" cy="146" r="56" fill="#f5eedc" stroke="#4a3b2c" stroke-width="2"/>
-            <path d="M358 118 V172 M344 134 H372 M338 156 Q358 184 378 156" fill="none" stroke="#1d3557" stroke-width="4.5" stroke-linecap="round"/>
-          </g>
-          <g class="forensic-item${act('f23_1')}">
-            <circle cx="358" cy="146" r="62" fill="rgba(217,4,41,0.16)" stroke="#d90429" stroke-width="2.6" stroke-dasharray="5 3"/>
-            <text x="292" y="72" fill="#fda4af" font-size="11" font-weight="700">BLUE ANCHOR TATTOO (SEA)</text>
-          </g>
-          <g class="forensic-item${act('f23_2')}">
-            <line x1="154" y1="74" x2="154" y2="244" stroke="#d90429" stroke-width="2.2" stroke-dasharray="4 3"/>
-            <text x="44" y="64" fill="#fda4af" font-size="11" font-weight="700">MILITARY BEARING · WHISKERS</text>
-          </g>
-          <g class="forensic-item${act('f23_3')}">
-            <path d="M126 184 L96 246" stroke="#d90429" stroke-width="4.5"/>
-            <text x="36" y="210" fill="#fda4af" font-size="11" font-weight="700">CANE OF COMMAND</text>
-          </g>
-          <g class="forensic-item${act('f23_4')}">
-            <rect x="116" y="82" width="76" height="166" rx="8" fill="none" stroke="#d90429" stroke-width="2.2"/>
-            <text x="266" y="246" fill="#fda4af" font-size="11" font-weight="700">RETIRED MARINE SERGEANT</text>
-          </g>
-        </svg>`;
-      }
-
-      // s2_4: 그레그슨의 편지 & 로리스턴 가든 3호
-      return `<svg viewBox="0 0 480 300" class="w-full h-full">${defs}
-        <g class="plate-base">
-          <rect width="480" height="300" fill="#dcd0ba"/>
-          <rect width="480" height="300" fill="url(#${pid})"/>
-          <!-- 안개 낀 로리스턴 가든 3호 외관 -->
-          <rect x="26" y="76" width="184" height="196" fill="#4f463e" stroke="#241c15" stroke-width="2"/>
-          <polygon points="16,76 118,24 220,76" fill="#322b25"/>
-          <rect x="54" y="114" width="44" height="58" fill="#f59e0b" opacity="0.72" stroke="#241c15" stroke-width="1.6"/>
-          <rect x="134" y="182" width="44" height="90" fill="#241c15"/>
-          <!-- 스코틀랜드 야드 푸른 편지지 & 드레버 명함 -->
-          <rect x="242" y="34" width="212" height="236" rx="4" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
-          <text x="260" y="64" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#1e3a8a">SCOTLAND YARD</text>
-          <line x1="258" y1="84" x2="434" y2="84" stroke="#64748b" stroke-width="1.4"/>
-          <line x1="258" y1="104" x2="420" y2="104" stroke="#64748b" stroke-width="1.4"/>
-          <line x1="258" y1="124" x2="430" y2="124" stroke="#64748b" stroke-width="1.4"/>
-          <!-- 명함 -->
-          <rect x="272" y="156" width="152" height="68" rx="3" fill="#fffbeb" stroke="#78350f" stroke-width="1.5"/>
-          <text x="286" y="184" font-family="Cinzel, serif" font-size="10.5" font-weight="700" fill="#241c15">ENOCH J. DREBBER</text>
-          <text x="286" y="204" font-size="9.5" fill="#57534e">Cleveland, Ohio, U.S.A.</text>
+    function svgKoreanTag(x, y, w, text, tone = 'crimson') {
+      const bg = tone === 'gold' ? '#1c140d' : '#2a090d';
+      const stroke = tone === 'gold' ? '#fbbf24' : '#fb7185';
+      const fill = tone === 'gold' ? '#fef08a' : '#ffe4e6';
+      return `
+        <g>
+          <rect x="${x}" y="${y}" width="${w}" height="18" rx="4" fill="${bg}" fill-opacity="0.93" stroke="${stroke}" stroke-width="1.3"/>
+          <text x="${x + w / 2}" y="${y + 12.5}" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="9.5" font-weight="800" fill="${fill}">${text}</text>
         </g>
-        <g class="forensic-item${act('f24_1')}">
-          <rect x="48" y="108" width="56" height="70" fill="rgba(217,4,41,0.22)" stroke="#d90429" stroke-width="2.4"/>
-          <text x="28" y="54" fill="#fda4af" font-size="11" font-weight="700">02:00 AM · EMPTY HOUSE</text>
-        </g>
-        <g class="forensic-item${act('f24_2')}">
-          <rect x="266" y="150" width="164" height="80" rx="5" fill="none" stroke="#d90429" stroke-width="2.6" stroke-dasharray="5 3"/>
-          <text x="268" y="254" fill="#fda4af" font-size="10.5" font-weight="700">AMERICAN VISITOR</text>
-        </g>
-        <g class="forensic-item${act('f24_3')}">
-          <circle cx="156" cy="226" r="28" fill="rgba(217,4,41,0.22)" stroke="#d90429" stroke-width="2.2"/>
-          <text x="26" y="290" fill="#fda4af" font-size="10.5" font-weight="700">NO ROBBERY · UNKNOWN CAUSE</text>
-        </g>
-        <g class="forensic-item${act('f24_4')}">
-          <rect x="248" y="76" width="198" height="58" rx="6" fill="rgba(217,4,41,0.24)" stroke="#d90429" stroke-width="2.4"/>
-          <text x="256" y="148" fill="#fda4af" font-size="11" font-weight="700">BLOOD IN ROOM / NO WOUND!</text>
-        </g>
-      </svg>`;
+      `;
     }
-<!-- ... existing code ... -->
-      function penScratch(isAdd = true) {
-        if (!state.sound) return;
-        const c = ensureCtx(); if (!c) return;
-        const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.085), c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI);
-        const src = c.createBufferSource(); src.buffer = buf;
-        const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = isAdd ? 2450 : 1450;
-        const g = c.createGain(); g.gain.value = 0.065;
-        src.connect(flt).connect(g).connect(c.destination); src.start();
-        if (typeof navigator.vibrate === 'function') navigator.vibrate(12);
+
+    function renderPlateSVG(svgKey, unlockedIds = []) {
+      const has = (id) => unlockedIds.includes(id) ? ' unlocked' : '';
+
+      const sharedDefs = `
+        <defs>
+          <pattern id="hatch-light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="#2c1e12" stroke-width="0.65" opacity="0.22"/>
+          </pattern>
+          <pattern id="hatch-dark" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#180f09" stroke-width="0.9" opacity="0.46"/>
+            <line x1="0" y1="0" x2="4" y2="0" stroke="#180f09" stroke-width="0.6" opacity="0.3"/>
+          </pattern>
+          <radialGradient id="parchment-glow" cx="50%" cy="46%" r="62%">
+            <stop offset="0%" stop-color="#f7edd6"/>
+            <stop offset="62%" stop-color="#dfcea8"/>
+            <stop offset="100%" stop-color="#9e845c"/>
+          </radialGradient>
+          <radialGradient id="gaslight-beam" cx="50%" cy="22%" r="58%">
+            <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#f5d08a" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#1c140d" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="crimson-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+      `;
+
+      function ornateFrame(plateHeader) {
+        return `
+          <g pointer-events="none">
+            <rect x="4" y="4" width="392" height="242" fill="none" stroke="#2b1d12" stroke-width="2.2"/>
+            <rect x="8.5" y="8.5" width="383" height="233" fill="none" stroke="#5c4128" stroke-width="0.85" stroke-dasharray="3 1.5"/>
+            <path d="M8 26 Q8 8 26 8 M13 22 Q13 13 22 13" fill="none" stroke="#2b1d12" stroke-width="1.6"/>
+            <path d="M392 26 Q392 8 374 8 M387 22 Q387 13 378 13" fill="none" stroke="#2b1d12" stroke-width="1.6"/>
+            <path d="M8 224 Q8 242 26 242 M13 228 Q13 237 22 237" fill="none" stroke="#2b1d12" stroke-width="1.6"/>
+            <path d="M392 224 Q392 242 374 242 M387 228 Q387 13 378 237" fill="none" stroke="#2b1d12" stroke-width="1.6"/>
+            <rect x="74" y="9" width="252" height="19" rx="3" fill="#23170e" stroke="#b08d42" stroke-width="1"/>
+            <text x="200" y="22" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9.5" font-weight="700" fill="#f7edd6">${plateHeader}</text>
+          </g>
+        `;
       }
-<!-- ... existing code ... -->
-      return { ensureCtx, syncRain, penScratch, pageTurn, enterSherlockGaze, hitImpact, missSting };
+
+      const scenes = {
+        s1_1: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <circle cx="76" cy="64" r="22" fill="#f59e0b" opacity="0.35"/>
+              <path d="M8 148 Q68 95 130 132 T225 148 L225 242 L8 242 Z" fill="#bba37a" stroke="#3a291a" stroke-width="1.2"/>
+              <path d="M8 148 Q68 95 130 132 T225 148 L225 242 L8 242 Z" fill="url(#hatch-dark)"/>
+              <path d="M240 242 L240 138 L256 138 L256 96 L264 72 L272 96 L272 138 L312 138 L312 112 L352 112 L352 242 Z" fill="#8c7554" opacity="0.62"/>
+              <ellipse cx="192" cy="98" rx="21" ry="26" fill="#ebd9b7" stroke="#23170e" stroke-width="1.8"/>
+              <path d="M172 90 Q192 72 212 90 Q210 74 192 70 Q174 74 172 90 Z" fill="#2b1d12"/>
+              <path d="M180 98 Q185 96 189 98 M196 98 Q201 96 206 98" stroke="#23170e" stroke-width="1.4" fill="none"/>
+              <path d="M183 111 Q192 107 201 111" stroke="#2b1d12" stroke-width="2.2" fill="none"/>
+              <path d="M146 226 C148 164 166 136 192 136 C218 136 236 164 238 226 Z" fill="#3a2c20" stroke="#1e140c" stroke-width="1.8"/>
+              <path d="M146 226 C148 164 166 136 192 136 C218 136 236 164 238 226 Z" fill="url(#hatch-dark)"/>
+              <path d="M160 146 L208 196 L154 202 Z" fill="#f5ebd6" stroke="#2b1d12" stroke-width="1.4"/>
+              <g transform="translate(22, 152) rotate(-2)">
+                <rect width="114" height="68" rx="3" fill="#faf2df" stroke="#2b1d12" stroke-width="1.5"/>
+                <line x1="10" y1="16" x2="104" y2="16" stroke="#8b1e24" stroke-width="1.4"/>
+                <text x="12" y="31" font-family="'Noto Sans KR', sans-serif" font-size="9.5" font-weight="800" fill="#1f1a14">연금: 하루 11실링 6펜스</text>
+                <text x="12" y="45" font-family="'Noto Sans KR', sans-serif" font-size="8.5" fill="#4a3828">지급 기한: 향후 9개월간</text>
+                <text x="12" y="59" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="700" fill="#8b1e24">스트랜드 호텔 숙박비 초과</text>
+              </g>
+            </g>
+            <g class="forensic-layer${has('1_1_8')}" filter="url(#crimson-glow)">
+              <path d="M108 116 L166 154" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="4 2"/>
+              <circle cx="166" cy="154" r="15" fill="rgba(225,29,72,0.26)" stroke="#fde047" stroke-width="2"/>
+              ${svgKoreanTag(18, 92, 134, '제자일 소총탄 · 쇄골 관통', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('1_1_10')}" filter="url(#crimson-glow)">
+              <ellipse cx="192" cy="98" rx="27" ry="31" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 2"/>
+              ${svgKoreanTag(236, 62, 136, '장티푸스 후유증 · 쇠약', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('1_1_12')}" filter="url(#crimson-glow)">
+              <rect x="18" y="148" width="122" height="75" rx="6" fill="rgba(225,29,72,0.16)" stroke="#fde047" stroke-width="2"/>
+              ${svgKoreanTag(238, 198, 138, '버크셔 연대 군의관 연금', 'gold')}
+            </g>
+            ${ornateFrame('제1도 · 1880년 아프가니스탄 마이완드 전투')}
+          </svg>`,
+
+        s1_2: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <ellipse cx="200" cy="40" rx="190" ry="130" fill="url(#gaslight-beam)"/>
+              <rect x="166" y="214" width="68" height="10" rx="2" fill="#2b1d12"/>
+              <line x1="200" y1="68" x2="200" y2="214" stroke="#2b1d12" stroke-width="4"/>
+              <polygon points="200,56 193,68 207,68" fill="#8b1e24"/>
+              <line x1="92" y1="92" x2="308" y2="82" stroke="#2b1d12" stroke-width="3.2"/>
+              <line x1="92" y1="92" x2="72" y2="142" stroke="#4a3828" stroke-width="1.3"/>
+              <line x1="92" y1="92" x2="112" y2="142" stroke="#4a3828" stroke-width="1.3"/>
+              <path d="M62 142 Q92 154 122 142 Z" fill="#5c4128"/>
+              <rect x="78" y="106" width="28" height="36" rx="5" fill="#e0f2fe" stroke="#1e140c" stroke-width="1.6"/>
+              <rect x="85" y="96" width="14" height="10" fill="#cbb794" stroke="#1e140c" stroke-width="1.3"/>
+              <line x1="308" y1="82" x2="288" y2="132" stroke="#4a3828" stroke-width="1.3"/>
+              <line x1="308" y1="82" x2="328" y2="132" stroke="#4a3828" stroke-width="1.3"/>
+              <path d="M278 132 Q308 144 338 132 Z" fill="#5c4128"/>
+              <rect x="294" y="96" width="28" height="36" rx="5" fill="#fee2e2" stroke="#8b1e24" stroke-width="1.8"/>
+              <circle cx="308" cy="112" r="6.5" fill="#1f1a14"/>
+              <rect x="304" y="117" width="8" height="5" fill="#1f1a14"/>
+              <rect x="28" y="186" width="102" height="22" rx="2" fill="#593c24" stroke="#1e140c" stroke-width="1.4"/>
+              <text x="79" y="201" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="9" font-weight="800" fill="#f7edd6">화학 · 해부학 편중</text>
+              <line x1="258" y1="205" x2="372" y2="164" stroke="#2b1d12" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <g class="forensic-layer${has('1_2_11')}" filter="url(#crimson-glow)">
+              <circle cx="92" cy="124" r="34" fill="rgba(225,29,72,0.16)" stroke="#fb7185" stroke-width="2"/>
+              ${svgKoreanTag(24, 42, 128, '무해한 알칼로이드 대조', 'gold')}
+            </g>
+            <g class="forensic-layer${has('1_2_15')}" filter="url(#crimson-glow)">
+              <circle cx="308" cy="114" r="34" fill="rgba(225,29,72,0.22)" stroke="#fde047" stroke-width="2.2"/>
+              ${svgKoreanTag(244, 42, 134, '치명적 독극물 · 1정 실험', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('1_2_18')}" filter="url(#crimson-glow)">
+              <line x1="254" y1="208" x2="374" y2="162" stroke="#fb7185" stroke-width="5.5"/>
+              ${svgKoreanTag(236, 214, 144, '현행 의학 판별 불가 검증', 'crimson')}
+            </g>
+            ${ornateFrame('제2도 · 알칼로이드 독약 대조 실험')}
+          </svg>`,
+
+        s1_3: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <ellipse cx="145" cy="30" rx="165" ry="125" fill="url(#gaslight-beam)"/>
+              <rect x="14" y="182" width="372" height="14" fill="#3a291a" stroke="#1a110a" stroke-width="1.5"/>
+              <rect x="14" y="196" width="372" height="44" fill="url(#hatch-dark)"/>
+              <rect x="38" y="88" width="82" height="94" fill="none" stroke="#2b1d12" stroke-width="2.2"/>
+              <line x1="38" y1="118" x2="120" y2="118" stroke="#2b1d12" stroke-width="2"/>
+              <rect x="56" y="72" width="16" height="96" rx="8" fill="#f7edd6" stroke="#1e140c" stroke-width="1.6"/>
+              <rect x="57" y="114" width="14" height="52" rx="6" fill="#7c2d12" opacity="0.9"/>
+              <rect x="86" y="78" width="16" height="90" rx="8" fill="#f7edd6" stroke="#1e140c" stroke-width="1.6"/>
+              <rect x="87" y="132" width="14" height="34" rx="6" fill="#991b1b" opacity="0.72"/>
+              <path d="M164 182 C166 132 180 114 200 114 C220 114 232 132 234 182 Z" fill="#231912"/>
+              <path d="M188 98 C186 74 198 60 214 62 C226 64 231 76 228 86 L237 93 L227 98 L229 107 L217 112 L198 112 Z" fill="#ebd8b5" stroke="#1e140c" stroke-width="1.7"/>
+              <path d="M188 84 Q190 60 214 60 Q228 62 230 74 Q212 68 198 82 Z" fill="#1e140c"/>
+              <circle cx="316" cy="112" r="36" fill="#faf2df" stroke="#2b1d12" stroke-width="3.2"/>
+              <line x1="342" y1="138" x2="372" y2="174" stroke="#2b1d12" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="316" cy="112" r="14" fill="#7f1d1d" opacity="0.82"/>
+              <circle cx="316" cy="112" r="22" fill="none" stroke="#8b1e24" stroke-width="1.1" stroke-dasharray="2 2"/>
+            </g>
+            <g class="forensic-layer${has('1_3_4')}" filter="url(#crimson-glow)">
+              <rect x="48" y="64" width="32" height="112" rx="8" fill="rgba(225,29,72,0.2)" stroke="#fb7185" stroke-width="2.2"/>
+              ${svgKoreanTag(18, 40, 124, '헤모글로빈 전용 시약', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('1_3_7')}" filter="url(#crimson-glow)">
+              <circle cx="212" cy="88" r="30" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 2"/>
+              ${svgKoreanTag(166, 36, 174, '「아프가니스탄에 다녀오셨군요」', 'gold')}
+            </g>
+            <g class="forensic-layer${has('1_3_11')}" filter="url(#crimson-glow)">
+              <circle cx="316" cy="112" r="40" fill="none" stroke="#fb7185" stroke-width="2.4"/>
+              ${svgKoreanTag(254, 156, 128, '법의학 완벽 혈흔 감별', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('1_3_16')}" filter="url(#crimson-glow)">
+              <rect x="96" y="205" width="208" height="24" rx="5" fill="rgba(225,29,72,0.28)" stroke="#fb7185" stroke-width="1.8"/>
+              <text x="200" y="220.5" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="9.5" font-weight="800" fill="#fff1f2">100만 분의 1 혈흔 검출 · 신구 혈흔 일치</text>
+            </g>
+            ${ornateFrame('제3도 · 성 바르톨로메오 화학 실험실')}
+          </svg>`,
+
+        s2_1: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <path d="M52 224 C52 174 36 154 36 116 C36 62 78 36 128 36 C176 36 208 66 208 112 C208 134 198 148 206 162 L194 170 L194 188 L172 192 L172 224 Z" fill="#2c2017" stroke="#18100a" stroke-width="2"/>
+              <polygon points="56,104 122,56 188,104 188,168 56,168" fill="#f6ebd3" stroke="#b08d42" stroke-width="1.6"/>
+              <line x1="66" y1="132" x2="178" y2="132" stroke="#5c4128" stroke-width="1.4"/>
+              <rect x="70" y="108" width="48" height="22" rx="2" fill="#7c2d12"/>
+              <text x="94" y="122" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#fef3c7">화학 도구</text>
+              <rect x="124" y="108" width="48" height="22" rx="2" fill="#1b365d"/>
+              <text x="148" y="122" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#dbeafe">범죄 기록</text>
+              <rect x="76" y="138" width="96" height="22" rx="2" fill="#3a291a"/>
+              <text x="124" y="152" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#f7edd6">런던 토양 · 영국 법률</text>
+              <rect x="218" y="34" width="162" height="192" rx="4" fill="#faf2df" stroke="#23170e" stroke-width="1.8"/>
+              <text x="299" y="53" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9.5" font-weight="900" fill="#8b1e24">「셜록 홈스 — 그의 한계」</text>
+              <line x1="228" y1="60" x2="370" y2="60" stroke="#23170e" stroke-width="1"/>
+              <text x="230" y="77" font-family="'Noto Sans KR', sans-serif" font-size="8.5" fill="#44403c">1. 문학·철학 ......... 전무</text>
+              <text x="230" y="94" font-family="'Noto Sans KR', sans-serif" font-size="8.5" fill="#44403c">3. 천문학(지동설) ..... 전무</text>
+              <line x1="228" y1="103" x2="370" y2="103" stroke="#8b1e24" stroke-width="0.8" stroke-dasharray="2 2"/>
+              <text x="230" y="120" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1f1a14">6. 지질학 ...... 런던 진흙 판별</text>
+              <text x="230" y="137" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1f1a14">7. 화학 지식 .......... 심오함</text>
+              <text x="230" y="154" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1f1a14">9. 흉악 범죄사 ........ 방대함</text>
+              <text x="230" y="176" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1b365d">의뢰인: 레스트레이드 형사 외</text>
+            </g>
+            <g class="forensic-layer${has('2_1_9')}" filter="url(#crimson-glow)">
+              <polygon points="52,104 122,52 192,104 192,172 52,172" fill="rgba(225,29,72,0.16)" stroke="#fb7185" stroke-width="2.2"/>
+              ${svgKoreanTag(36, 198, 152, '지동설 · 지워버린 기억', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_1_14')}" filter="url(#crimson-glow)">
+              <rect x="224" y="107" width="150" height="18" rx="4" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.8"/>
+              ${svgKoreanTag(224, 186, 150, '문학·철학·천문학 · 전무', 'gold')}
+            </g>
+            <g class="forensic-layer${has('2_1_16')}" filter="url(#crimson-glow)">
+              <rect x="224" y="125" width="150" height="35" rx="4" fill="rgba(225,29,72,0.22)" stroke="#fb7185" stroke-width="1.8"/>
+              ${svgKoreanTag(224, 206, 150, '화학 지식 · 심오함', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_1_20')}" filter="url(#crimson-glow)">
+              <rect x="224" y="162" width="150" height="20" rx="4" fill="rgba(225,29,72,0.28)" stroke="#fde047" stroke-width="2"/>
+            </g>
+            ${ornateFrame('제4도 · 인간의 뇌, 빈 다락방 이론')}
+          </svg>`,
+
+        s2_2: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <ellipse cx="86" cy="128" rx="42" ry="26" fill="#faf2df" stroke="#23170e" stroke-width="4.5"/>
+              <ellipse cx="162" cy="128" rx="42" ry="26" fill="#faf2df" stroke="#5c4128" stroke-width="4.5"/>
+              <ellipse cx="238" cy="128" rx="42" ry="26" fill="#faf2df" stroke="#23170e" stroke-width="4.5"/>
+              <ellipse cx="314" cy="128" rx="42" ry="26" fill="#faf2df" stroke="#8b1e24" stroke-width="4.5"/>
+              <text x="86" y="132" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="10" font-weight="900" fill="#1f1a14">군의관</text>
+              <text x="162" y="132" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="10" font-weight="900" fill="#1f1a14">열대 볕</text>
+              <text x="238" y="132" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="10" font-weight="900" fill="#1f1a14">병고·총상</text>
+              <text x="314" y="132" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="10" font-weight="900" fill="#8b1e24">아프간</text>
+              <rect x="64" y="198" width="272" height="24" rx="4" fill="#ede0c4" stroke="#5c4128" stroke-width="1.2"/>
+              <text x="200" y="213.5" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9.5" font-weight="800" fill="#23170e">잡지 논문 「인생의 서」 — 관찰과 연역의 사슬</text>
+            </g>
+            <g class="forensic-layer${has('2_2_9')}" filter="url(#crimson-glow)">
+              <ellipse cx="86" cy="128" rx="46" ry="30" fill="rgba(225,29,72,0.22)" stroke="#fb7185" stroke-width="2.5"/>
+              ${svgKoreanTag(22, 46, 126, '고리 ① 의사 겸 군인', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_2_10')}" filter="url(#crimson-glow)">
+              <ellipse cx="162" cy="128" rx="46" ry="30" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="2.5"/>
+              ${svgKoreanTag(104, 166, 132, '고리 ② 열대 지방의 볕', 'gold')}
+            </g>
+            <g class="forensic-layer${has('2_2_11')}" filter="url(#crimson-glow)">
+              <ellipse cx="238" cy="128" rx="46" ry="30" fill="rgba(225,29,72,0.22)" stroke="#fb7185" stroke-width="2.5"/>
+              ${svgKoreanTag(188, 46, 126, '고리 ③ 왼팔의 총상', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_2_12')}" filter="url(#crimson-glow)">
+              <ellipse cx="314" cy="128" rx="46" ry="30" fill="rgba(253,224,71,0.24)" stroke="#fde047" stroke-width="2.8"/>
+              ${svgKoreanTag(246, 166, 134, '고리 ④ 아프가니스탄 전쟁', 'gold')}
+            </g>
+            ${ornateFrame('제5도 · 아프가니스탄 추론의 네 고리')}
+          </svg>`,
+
+        s2_3: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <rect x="18" y="34" width="184" height="198" fill="#e9dcc0" stroke="#2b1d12" stroke-width="3"/>
+              <line x1="110" y1="34" x2="110" y2="232" stroke="#2b1d12" stroke-width="2.5"/>
+              <line x1="18" y1="126" x2="202" y2="126" stroke="#2b1d12" stroke-width="2.5"/>
+              <circle cx="110" cy="86" r="16" fill="#3b2d22"/>
+              <rect x="96" y="67" width="28" height="9" rx="2" fill="#1e140c"/>
+              <path d="M84 218 L92 112 Q110 102 128 112 L136 218 Z" fill="#263142" stroke="#141a24" stroke-width="1.6"/>
+              <line x1="86" y1="148" x2="60" y2="216" stroke="#2b1d12" stroke-width="4" stroke-linecap="round"/>
+              <rect x="122" y="136" width="32" height="22" rx="2" fill="#93c5fd" stroke="#1b365d" stroke-width="1.5"/>
+              <circle cx="300" cy="128" r="68" fill="#faf2df" stroke="#23170e" stroke-width="3"/>
+              <circle cx="300" cy="128" r="62" fill="none" stroke="#5c4128" stroke-width="1" stroke-dasharray="3 2"/>
+              <path d="M256 168 C258 122 275 100 300 100 C325 100 342 122 344 168 Z" fill="#e7cda6" stroke="#2b1d12" stroke-width="1.6"/>
+              <circle cx="300" cy="115" r="6" fill="none" stroke="#1b365d" stroke-width="3.2"/>
+              <line x1="300" y1="121" x2="300" y2="164" stroke="#1b365d" stroke-width="4.2" stroke-linecap="round"/>
+              <line x1="284" y1="131" x2="316" y2="131" stroke="#1b365d" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M276 149 Q300 176 324 149" fill="none" stroke="#1b365d" stroke-width="4.2" stroke-linecap="round"/>
+            </g>
+            <g class="forensic-layer${has('2_3_11')}" filter="url(#crimson-glow)">
+              <circle cx="300" cy="128" r="72" fill="none" stroke="#fb7185" stroke-width="2.6"/>
+              ${svgKoreanTag(236, 36, 128, '손등의 푸른 닻 문신', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_3_12')}" filter="url(#crimson-glow)">
+              <line x1="110" y1="58" x2="110" y2="220" stroke="#fde047" stroke-width="2.2" stroke-dasharray="4 3"/>
+              ${svgKoreanTag(36, 42, 136, '해병대 하사관 복무장', 'gold')}
+            </g>
+            <g class="forensic-layer${has('2_3_13')}" filter="url(#crimson-glow)">
+              <rect x="116" y="130" width="44" height="34" rx="4" fill="rgba(225,29,72,0.22)" stroke="#fb7185" stroke-width="2"/>
+              ${svgKoreanTag(38, 198, 134, '긴급 편지 전달 임무', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_3_14')}" filter="url(#crimson-glow)">
+              <rect x="80" y="106" width="60" height="114" rx="8" fill="rgba(253,224,71,0.14)" stroke="#fde047" stroke-width="2"/>
+              ${svgKoreanTag(236, 206, 128, '왕립 해병대 하사관', 'gold')}
+            </g>
+            ${ornateFrame('제6도 · 베이커 가 창밖의 방문객')}
+          </svg>`,
+
+        s2_4: `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <line x1="36" y1="36" x2="26" y2="68" stroke="#5c4128" stroke-width="0.9" opacity="0.45"/>
+              <line x1="88" y1="32" x2="78" y2="64" stroke="#5c4128" stroke-width="0.9" opacity="0.45"/>
+              <line x1="148" y1="38" x2="138" y2="70" stroke="#5c4128" stroke-width="0.9" opacity="0.45"/>
+              <rect x="22" y="82" width="152" height="146" fill="#463a30" stroke="#1c140e" stroke-width="1.8"/>
+              <rect x="22" y="82" width="152" height="146" fill="url(#hatch-dark)"/>
+              <polygon points="14,82 98,36 182,82" fill="#261d16" stroke="#1c140e" stroke-width="1.6"/>
+              <rect x="42" y="106" width="42" height="52" fill="#fbbf24" stroke="#1c140e" stroke-width="1.8"/>
+              <line x1="63" y1="106" x2="63" y2="158" stroke="#1c140e" stroke-width="1.5"/>
+              <line x1="42" y1="132" x2="84" y2="132" stroke="#1c140e" stroke-width="1.5"/>
+              <rect x="112" y="150" width="38" height="78" fill="#18120e" stroke="#1c140e" stroke-width="1.6"/>
+              <rect x="194" y="34" width="186" height="194" rx="4" fill="#dbeafe" stroke="#1b365d" stroke-width="1.8"/>
+              <text x="206" y="54" font-family="'Noto Sans KR', sans-serif" font-size="9.5" font-weight="900" fill="#1b365d">스코틀랜드 야드 · 새벽 2시</text>
+              <line x1="206" y1="60" x2="368" y2="60" stroke="#1b365d" stroke-width="1"/>
+              <circle cx="352" cy="49" r="12" fill="#991b1b" stroke="#450a0a" stroke-width="1.5"/>
+              <text x="206" y="79" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#8b1e24">방 안의 흥건한 핏자국</text>
+              <text x="206" y="95" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1b365d">시신에는 상처 전혀 없음!</text>
+              <text x="206" y="112" font-family="'Noto Sans KR', sans-serif" font-size="8.5" fill="#1e293b">강도 흔적 전무 · 사인 불명</text>
+              <rect x="210" y="128" width="154" height="60" rx="3" fill="#fffbeb" stroke="#78350f" stroke-width="1.5"/>
+              <text x="287" y="151" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="10" font-weight="900" fill="#1f1a14">이녹 J. 드레버</text>
+              <text x="287" y="169" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" fill="#57534e">미국 오하이오주 클리블랜드</text>
+            </g>
+            <g class="forensic-layer${has('2_4_5')}" filter="url(#crimson-glow)">
+              <rect x="36" y="100" width="54" height="64" rx="4" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="2.2"/>
+              ${svgKoreanTag(18, 206, 156, '로리스턴 가든 3호 (빈집)', 'gold')}
+            </g>
+            <g class="forensic-layer${has('2_4_6')}" filter="url(#crimson-glow)">
+              <rect x="204" y="122" width="166" height="72" rx="6" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5 3"/>
+            </g>
+            <g class="forensic-layer${has('2_4_7')}" filter="url(#crimson-glow)">
+              <rect x="202" y="99" width="168" height="19" rx="4" fill="rgba(225,29,72,0.24)" stroke="#fb7185" stroke-width="1.8"/>
+              ${svgKoreanTag(206, 204, 158, '발신 · 토비아스 그레그슨', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('2_4_8')}" filter="url(#crimson-glow)">
+              <rect x="202" y="65" width="168" height="34" rx="5" fill="rgba(225,29,72,0.28)" stroke="#fde047" stroke-width="2.2"/>
+              ${svgKoreanTag(18, 42, 160, '외상 없는 변사체 · 핏자국', 'crimson')}
+            </g>
+            ${ornateFrame('제7도 · 브릭스턴 가, 로리스턴 가든 3호')}
+          </svg>`
+      };
+
+      return scenes[svgKey] || scenes.s1_1;
+    }
+
+    const Sound = (() => {
+      let ctx = null;
+      let paperNoiseBuffer = null;
+
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function getPaperNoiseBuffer() {
+        if (!ctx) return null;
+        if (paperNoiseBuffer && paperNoiseBuffer.sampleRate === ctx.sampleRate) {
+          return paperNoiseBuffer;
+        }
+        const duration = 1.2;
+        const len = Math.floor(ctx.sampleRate * duration);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+
+        let b0 = 0, b1 = 0, b2 = 0, lastBrown = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          const pink = (b0 + b1 + b2 + white * 0.1848) * 0.22;
+
+          lastBrown = (lastBrown + 0.04 * white) / 1.04;
+          const t = i / ctx.sampleRate;
+          const fiberGrain = 0.82 + 0.18 * Math.sin(2 * Math.PI * 44 * t + 0.7 * Math.sin(2 * Math.PI * 17 * t));
+
+          data[i] = (pink * 0.68 + lastBrown * 1.45) * fiberGrain;
+        }
+        paperNoiseBuffer = buf;
+        return buf;
+      }
+
+      function playPenSound(enabled, isAdd = true) {
+        if (!enabled) return;
+        init();
+        if (!ctx) return;
+        const buf = getPaperNoiseBuffer();
+        if (!buf) return;
+
+        const now = ctx.currentTime;
+
+        if (isAdd) {
+          const strokes = [
+            {
+              offset: 0.0,
+              dur: 0.25,
+              fadeIn: 0.045,
+              fadeOut: 0.055,
+              peak: 0.16,
+              fStart: 680,
+              fMid: 1220,
+              fEnd: 820,
+              bufStart: 0.04
+            },
+            {
+              offset: 0.285,
+              dur: 0.185,
+              fadeIn: 0.035,
+              fadeOut: 0.05,
+              peak: 0.12,
+              fStart: 840,
+              fMid: 1320,
+              fEnd: 920,
+              bufStart: 0.42
+            }
+          ];
+
+          strokes.forEach(st => {
+            const t0 = now + st.offset;
+            const tPeak = t0 + st.fadeIn;
+            const tRelease = t0 + st.dur - st.fadeOut;
+            const tEnd = t0 + st.dur;
+
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+
+            const bandpass = ctx.createBiquadFilter();
+            bandpass.type = 'bandpass';
+            bandpass.Q.setValueAtTime(1.5, t0);
+            bandpass.frequency.setValueAtTime(st.fStart, t0);
+            bandpass.frequency.linearRampToValueAtTime(st.fMid, t0 + st.dur * 0.48);
+            bandpass.frequency.linearRampToValueAtTime(st.fEnd, tEnd);
+
+            const highShelf = ctx.createBiquadFilter();
+            highShelf.type = 'highshelf';
+            highShelf.frequency.setValueAtTime(2200, t0);
+            highShelf.gain.setValueAtTime(3.0, t0);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(st.peak, tPeak);
+            gain.gain.setValueAtTime(st.peak * 0.94, Math.max(tPeak + 0.005, tRelease));
+            gain.gain.linearRampToValueAtTime(0.0001, tEnd);
+
+            src.connect(bandpass).connect(highShelf).connect(gain).connect(ctx.destination);
+            src.start(t0, st.bufStart, st.dur + 0.02);
+          });
+        } else {
+          const dur = 0.16;
+          const t0 = now;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.setValueAtTime(900, t0);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.07, t0 + 0.05);
+          gain.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+
+          src.connect(lowpass).connect(gain).connect(ctx.destination);
+          src.start(t0, 0.72, dur + 0.02);
+        }
+      }
+
+      function visceralSyncHit(enabled, combo = 1) {
+        if (!enabled) return;
+        init();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(118, now);
+        subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.28);
+        subGain.gain.setValueAtTime(0.32, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+        subOsc.connect(subGain).connect(ctx.destination);
+        subOsc.start(now);
+        subOsc.stop(now + 0.31);
+
+        const snapLen = Math.floor(ctx.sampleRate * 0.055);
+        const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
+        const snapData = snapBuf.getChannelData(0);
+        for (let i = 0; i < snapLen; i++) {
+          snapData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapLen * 0.3));
+        }
+        const snapSrc = ctx.createBufferSource();
+        snapSrc.buffer = snapBuf;
+        const snapFilter = ctx.createBiquadFilter();
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.value = 1850;
+        const snapGain = ctx.createGain();
+        snapGain.gain.setValueAtTime(0.24, now);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        snapSrc.connect(snapFilter).connect(snapGain).connect(ctx.destination);
+        snapSrc.start(now);
+
+        const semitoneShift = Math.min(combo - 1, 7);
+        const root = 293.66 * Math.pow(1.059463, semitoneShift);
+        [root, root * 1.2599, root * 1.4983, root * 2].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.025);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(i === 3 ? 0.07 : 0.055, now + i * 0.025 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.62);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + i * 0.025);
+          osc.stop(now + 0.64);
+        });
+      }
+
+      function slashMiss(enabled) {
+        if (!enabled) return;
+        init();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(760, now);
+        osc.frequency.exponentialRampToValueAtTime(135, now + 0.28);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      }
+
+      return { init, playPenSound, visceralSyncHit, slashMiss };
     })();
 
-    // iOS Safari 첫 터치 시 Web Audio API 자동 unlock
-    const unlockIOSAudio = () => {
-      AudioEngine.ensureCtx();
-      window.removeEventListener('touchstart', unlockIOSAudio);
-      window.removeEventListener('pointerdown', unlockIOSAudio);
-    };
-    window.addEventListener('touchstart', unlockIOSAudio, { passive: true });
-    window.addEventListener('pointerdown', unlockIOSAudio, { passive: true });
-<!-- ... existing code ... -->
-      if (typeof navigator.vibrate === 'function') navigator.vibrate([25, 30, 55]);
-      AudioEngine.hitImpact(comboNum);
-<!-- ... existing code ... -->
-      const hasNextSec = state.sectionIdx < ch.sections.length - 1;
-      document.getElementById('btn-rev-next').textContent = hasNextSec
-        ? `제${state.sectionIdx + 2}구간 핵심 질문으로 →`
-        : `🏆 ${ch.partLabel} 완독 보고서 받기`;
+    ['touchstart', 'pointerdown'].forEach(evt => {
+      window.addEventListener(evt, () => Sound.init(), { once: true, passive: true });
+    });
 
+    const ParticleFX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function burst(x, y, count = 32) {
+        const palette = ['#fb7185', '#e11d48', '#fbbf24', '#fef08a', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 3.2 + Math.random() * 7.8;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.8,
+            size: 2.2 + Math.random() * 3.4,
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.016,
+            color: palette[i % palette.length]
+          });
+        }
+        if (!rafId) loop();
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.vx *= 0.97;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(loop);
+        } else {
+          rafId = null;
+        }
+      }
+
+      return { burst };
+    })();
+
+    const STORAGE_KEY = 'scarlet_strand_v6';
+    const FONT_CLASSES = ['font-sm', 'font-md', 'font-lg'];
+
+    let state = {
+      chapterIdx: 0,
+      sectionIdx: 0,
+      fontIdx: 1,
+      sfxOn: true,
+      picks: {},
+      cleared: {},
+      combo: 0,
+      maxCombo: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function vibrateSafe(pattern) {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    function curChapter() { return CHAPTERS[state.chapterIdx] || CHAPTERS[0]; }
+    function curSection() { return curChapter().sections[state.sectionIdx] || curChapter().sections[0]; }
+    function getPicks(secId) { return state.picks[secId] || []; }
+
+    function showToast(msg) {
+      const old = document.getElementById('toast-banner');
+      if (old) old.remove();
+      const div = document.createElement('div');
+      div.id = 'toast-banner';
+      div.className = 'fixed top-14 left-1/2 -translate-x-1/2 z-95 px-4 py-2 rounded-full text-xs font-bold text-white shadow-xl';
+      div.style.background = 'rgba(20, 18, 18, 0.95)';
+      div.textContent = msg;
+      document.body.appendChild(div);
+      setTimeout(() => div.remove(), 2000);
+    }
+
+    function triggerVisceralMatch(comboNum) {
+      const shell = document.getElementById('app-shell');
+      shell.classList.remove('shake-impact');
+      void shell.offsetWidth;
+      shell.classList.add('shake-impact');
+
+      const flash = document.createElement('div');
+      flash.className = 'impact-flash';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 450);
+
+      [
+        { color: '#fb7185', delay: 0 },
+        { color: '#fbbf24', delay: 90 }
+      ].forEach(cfg => {
+        setTimeout(() => {
+          const ring = document.createElement('div');
+          ring.className = 'shockwave-ring';
+          ring.style.borderColor = cfg.color;
+          document.body.appendChild(ring);
+          setTimeout(() => ring.remove(), 750);
+        }, cfg.delay);
+      });
+
+      ParticleFX.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, 32);
+
+      const stampLabels = ['시선 동조!', '완벽 간파!', '전율의 일치!'];
+      const stamp = document.createElement('div');
+      stamp.className = 'wax-seal-stamp';
+      stamp.textContent = comboNum >= 2 ? `${comboNum}연속 간파!` : stampLabels[Math.floor(Math.random() * stampLabels.length)];
+      document.body.appendChild(stamp);
+      setTimeout(() => stamp.remove(), 1100);
+
+      if (comboNum >= 2) {
+        const cb = document.createElement('div');
+        cb.className = 'combo-callout';
+        cb.textContent = `COMBO ×${comboNum} · 시선 동조`;
+        document.body.appendChild(cb);
+        setTimeout(() => cb.remove(), 1080);
+      }
+
+      Sound.visceralSyncHit(state.sfxOn, comboNum);
+      vibrateSafe([30, 25, 65]);
+    }
+
+    function triggerVisceralMiss() {
+      const slash = document.createElement('div');
+      slash.className = 'razor-slash';
+      document.body.appendChild(slash);
+      setTimeout(() => slash.remove(), 580);
+
+      Sound.slashMiss(state.sfxOn);
+      vibrateSafe(25);
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+
+      const header = document.getElementById('global-header');
+      if (screenId === 'screen-reveal') {
+        header.style.background = '#141418';
+        header.style.color = '#f5f5f4';
+        header.style.borderColor = 'rgba(255,255,255,0.14)';
+      } else {
+        header.style.background = 'rgba(232,222,195,0.92)';
+        header.style.color = 'var(--ink)';
+        header.style.borderColor = 'rgba(176,141,66,0.42)';
+      }
+    }
+
+    function applyFont() {
+      document.body.classList.remove(...FONT_CLASSES);
+      document.body.classList.add(FONT_CLASSES[state.fontIdx]);
+      document.getElementById('btn-font').textContent = ['가-', '가+', '가++'][state.fontIdx];
+    }
+
+    function renderCover() {
+      const totalSecs = CHAPTERS.reduce((acc, c) => acc + c.sections.length, 0);
+      const clearedCount = Object.keys(state.cleared).length;
+      document.getElementById('cover-stats').textContent = `완료 ${clearedCount} / ${totalSecs}구간`;
+      document.getElementById('header-progress-pill').textContent = `${clearedCount} / ${totalSecs}구간 완료`;
+
+      const resumeBtn = document.getElementById('btn-resume');
+      if (clearedCount > 0 || Object.keys(state.picks).length > 0) {
+        const ch = curChapter();
+        const sec = curSection();
+        document.getElementById('resume-label').textContent = `이어서 읽기 (${ch.partLabel} · ${sec.shortLabel})`;
+        resumeBtn.classList.remove('hidden');
+      } else {
+        resumeBtn.classList.add('hidden');
+      }
+
+      const quickList = document.getElementById('quick-sections-list');
+      quickList.innerHTML = '';
+
+      CHAPTERS.forEach((ch, chIdx) => {
+        const chHeader = document.createElement('div');
+        chHeader.className = 'font-bold text-[11px] pt-1';
+        chHeader.style.color = 'var(--navy)';
+        chHeader.textContent = `${ch.partLabel} · ${ch.title}`;
+        quickList.appendChild(chHeader);
+
+        ch.sections.forEach((sec, sIdx) => {
+          const info = state.cleared[sec.id];
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-3 py-2 rounded-xl border text-[11.5px] flex items-center justify-between active:scale-98';
+          btn.style.cssText = 'background: #fbf6ea; border-color: rgba(176,141,66,0.45);';
+          btn.innerHTML = `
+            <span class="truncate pr-2"><strong>${sec.shortLabel}.</strong> ${sec.title}</span>
+            <span class="text-[10px] font-bold shrink-0" style="color: ${info ? 'var(--crimson)' : 'var(--navy)'};">
+              ${info ? `${info.synced}/${info.total} 동조` : '읽기 →'}
+            </span>
+          `;
+          btn.addEventListener('click', () => startSection(chIdx, sIdx));
+          quickList.appendChild(btn);
+        });
+      });
+
+      showScreen('screen-cover');
+    }
+
+    function openTocModal() {
+      const body = document.getElementById('toc-modal-body');
+      body.innerHTML = '';
+
+      ROADMAP.forEach(group => {
+        const partTitle = document.createElement('div');
+        partTitle.className = 'font-bold text-[11px] pt-1';
+        partTitle.style.color = 'var(--navy)';
+        partTitle.textContent = group.part;
+        body.appendChild(partTitle);
+
+        group.items.forEach(item => {
+          const chIdx = CHAPTERS.findIndex(c => c.id === item.id);
+          if (chIdx >= 0) {
+            const ch = CHAPTERS[chIdx];
+            const card = document.createElement('div');
+            card.className = 'rounded-xl p-2.5 border space-y-1.5';
+            card.style.cssText = 'background: #fbf6ea; border-color: var(--gold);';
+            card.innerHTML = `
+              <div class="flex items-center justify-between font-bold">
+                <span>${item.label}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9.5px] text-white" style="background: var(--crimson);">완역 수록</span>
+              </div>
+            `;
+            ch.sections.forEach((sec, sIdx) => {
+              const info = state.cleared[sec.id];
+              const btn = document.createElement('button');
+              btn.className = 'w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center justify-between active:scale-98';
+              btn.style.cssText = 'background: #f4ecd8; border-color: rgba(176,141,66,0.38);';
+              btn.innerHTML = `
+                <span class="truncate pr-2"><strong>${sec.shortLabel}.</strong> ${sec.title}</span>
+                <span class="text-[10px] font-bold shrink-0" style="color: ${info ? 'var(--crimson)' : 'var(--navy)'};">
+                  ${info ? `${info.synced}/${info.total} 동조` : '시작 →'}
+                </span>
+              `;
+              btn.addEventListener('click', () => {
+                document.getElementById('modal-toc').classList.remove('active');
+                startSection(chIdx, sIdx);
+              });
+              card.appendChild(btn);
+            });
+            body.appendChild(card);
+          } else {
+            const locked = document.createElement('div');
+            locked.className = 'px-3 py-2 rounded-xl border flex items-center justify-between opacity-65';
+            locked.style.cssText = 'background: rgba(232,222,195,0.45); border-color: rgba(176,141,66,0.28);';
+            locked.innerHTML = `
+              <span>${item.label}</span>
+              <span class="text-[10px] font-bold">편찬 예정</span>
+            `;
+            body.appendChild(locked);
+          }
+        });
+      });
+
+      document.getElementById('modal-toc').classList.add('active');
+    }
+
+    function startSection(chIdx, secIdx) {
+      state.chapterIdx = chIdx;
+      state.sectionIdx = secIdx;
+      saveState();
+
+      const ch = curChapter();
+      const sec = curSection();
+      const targetCount = Object.keys(sec.holmesClues).length;
+
+      document.getElementById('gate-badge').textContent = `${ch.partLabel} · ${sec.shortLabel}`;
+      document.getElementById('gate-title').textContent = sec.title;
+      document.getElementById('gate-question').textContent = sec.question;
+      document.getElementById('gate-target-count').textContent = `${targetCount}문장`;
+
+      showScreen('screen-gate');
+    }
+
+    function openReadingScreen() {
+      const sec = curSection();
+      const targetCount = Object.keys(sec.holmesClues).length;
+      const inkLimit = targetCount + 2;
+      const picks = getPicks(sec.id);
+
+      document.getElementById('read-short-q').textContent = `질문: ${sec.shortQ}`;
+      document.getElementById('read-full-q').textContent = sec.question;
+      document.getElementById('read-full-q').classList.add('hidden');
+      document.getElementById('read-q-arrow').textContent = '▼ 펼치기';
+
+      document.getElementById('read-sec-meta').textContent = sec.code;
+      document.getElementById('read-sec-title').textContent = sec.title;
+      document.getElementById('read-plate').innerHTML = renderPlateSVG(sec.svgKey, []);
+      document.getElementById('read-caption').textContent = sec.caption;
+      document.getElementById('ink-counter').textContent = `${Math.max(0, inkLimit - picks.length)}방울`;
+
+      const paraWrap = document.getElementById('read-paragraphs');
+      paraWrap.innerHTML = '';
+
+      sec.paragraphs.forEach((para, pIdx) => {
+        const p = document.createElement('p');
+        p.className = 'text-justify' + (pIdx === 0 ? ' drop-cap' : '');
+        para.forEach((sent, sIdx) => {
+          const span = document.createElement('span');
+          span.className = 'sentence-span' + (picks.includes(sent.id) ? ' watson-picked' : '');
+          span.textContent = sent.text;
+          span.addEventListener('click', () => toggleSentencePick(sent.id, span, inkLimit));
+          p.appendChild(span);
+          if (sIdx < para.length - 1) p.appendChild(document.createTextNode(' '));
+        });
+        paraWrap.appendChild(p);
+      });
+
+      showScreen('screen-read');
+      document.getElementById('read-scroll').scrollTop = 0;
+    }
+
+    function triggerFountainPenGlide(spanEl) {
+      const oldNib = document.getElementById('pen-nib-fx');
+      if (oldNib) oldNib.remove();
+
+      const rects = spanEl.getClientRects();
+      const firstRect = rects.length > 0 ? rects[0] : spanEl.getBoundingClientRect();
+      const lastRect = rects.length > 0 ? rects[rects.length - 1] : firstRect;
+
+      const startX = Math.max(16, firstRect.left + 4);
+      const startY = firstRect.bottom - 2;
+      const endX = Math.min(window.innerWidth - 18, lastRect.right - 2);
+      const endY = lastRect.bottom - 2;
+
+      const nib = document.createElement('div');
+      nib.id = 'pen-nib-fx';
+      nib.className = 'fountain-nib-glide';
+      nib.style.left = `${startX}px`;
+      nib.style.top = `${startY}px`;
+      nib.style.opacity = '0';
+      nib.innerHTML = `
+        <svg width="28" height="28" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold-nib-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="45%" stop-color="#d97706"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 33 L7 14 L12 4 L24 4 L29 14 Z" fill="url(#gold-nib-grad)" stroke="#291d12" stroke-width="1.4" stroke-linejoin="round"/>
+          <line x1="18" y1="33" x2="18" y2="16" stroke="#1B3B6F" stroke-width="1.3"/>
+          <circle cx="18" cy="15.5" r="2.1" fill="#1B3B6F"/>
+          <circle cx="18" cy="33.2" r="2.2" fill="#1B3B6F"/>
+        </svg>
+      `;
+      document.body.appendChild(nib);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nib.style.opacity = '1';
+          nib.style.left = `${endX}px`;
+          nib.style.top = `${endY}px`;
+        });
+      });
+
+      setTimeout(() => {
+        nib.classList.add('lifting');
+        nib.style.opacity = '0';
+        setTimeout(() => nib.remove(), 100);
+      }, 340);
+    }
+
+    function toggleSentencePick(sentId, spanEl, inkLimit) {
+      const secId = curSection().id;
+      const picks = [...getPicks(secId)];
+      const idx = picks.indexOf(sentId);
+
+      if (idx >= 0) {
+        picks.splice(idx, 1);
+        spanEl.classList.remove('watson-picked');
+        Sound.playPenSound(state.sfxOn, false);
+        vibrateSafe(4);
+      } else {
+        if (picks.length >= inkLimit) {
+          showToast(`만년필 잉크는 최대 ${inkLimit}방울까지만 사용할 수 있습니다.`);
+          return;
+        }
+        picks.push(sentId);
+        spanEl.classList.add('watson-picked');
+        triggerFountainPenGlide(spanEl);
+        Sound.playPenSound(state.sfxOn, true);
+        vibrateSafe(8);
+      }
+
+      state.picks[secId] = picks;
+      saveState();
+      document.getElementById('ink-counter').textContent = `${Math.max(0, inkLimit - picks.length)}방울`;
+    }
+
+    let revealSession = null;
+
+    function findSentenceText(sec, sentId) {
+      for (const p of sec.paragraphs) {
+        const found = p.find(s => s.id === sentId);
+        if (found) return found.text;
+      }
+      return '';
+    }
+
+    function enterHolmesReveal() {
+      const sec = curSection();
+      const picks = getPicks(sec.id);
+      const clueIds = Object.keys(sec.holmesClues);
+
+      revealSession = {
+        sec,
+        picks,
+        clueIds,
+        stepIdx: 0,
+        unlockedIds: [],
+        syncedCount: 0
+      };
+
+      document.getElementById('rev-title').textContent = `${sec.shortLabel} · 홈스의 시선`;
+      document.getElementById('rev-combo-badge').textContent = `${state.combo} 연속 동조`;
+      document.getElementById('rev-plate').innerHTML = renderPlateSVG(sec.svgKey, []);
+      document.getElementById('rev-clues-list').innerHTML = '';
+      document.getElementById('rev-summary-box').classList.add('hidden');
+
+      const offPicks = picks.filter(id => !sec.holmesClues[id]);
+      const errBox = document.getElementById('rev-errant-box');
+      const errList = document.getElementById('rev-errant-list');
+      errList.innerHTML = '';
+
+      if (offPicks.length > 0) {
+        errBox.classList.remove('hidden');
+        offPicks.forEach(id => {
+          const text = findSentenceText(sec, id);
+          const comment = (sec.redHerrings && sec.redHerrings[id])
+            ? sec.redHerrings[id]
+            : '흥미로운 구절이지만, 이번 핵심 질문을 푸는 결정적 논리 고리는 아니라네, 왓슨.';
+          const item = document.createElement('div');
+          item.className = 'p-2.5 rounded-lg border-l-2';
+          item.style.cssText = 'background: rgba(0,0,0,0.38); border-color: #93c5fd;';
+          item.innerHTML = `
+            <div class="text-[11px] text-blue-200 italic mb-1">“${text}”</div>
+            <div class="text-[11.5px] text-amber-200">↳ 홈스: ${comment}</div>
+          `;
+          errList.appendChild(item);
+        });
+      } else {
+        errBox.classList.add('hidden');
+      }
+
+      const stepBtn = document.getElementById('btn-rev-step');
+      const nextBtn = document.getElementById('btn-rev-next');
+      stepBtn.classList.remove('hidden');
+      stepBtn.textContent = `핵심 단서 해부 (1 / ${clueIds.length})`;
+      nextBtn.classList.add('hidden');
+
+      showScreen('screen-reveal');
       document.getElementById('reveal-scroll').scrollTop = 0;
     }
 
-    /* =====================================================================
-       9. 이중 주석본 서재 (📖), 전 14장 목차 (📚), 완독 보고서
-       ===================================================================== */
-    function openBookReader() {
-      const body = document.getElementById('book-body');
+    function revealNextClue() {
+      if (!revealSession) return;
+      const { sec, picks, clueIds } = revealSession;
+      if (revealSession.stepIdx >= clueIds.length) return;
+
+      const sentId = clueIds[revealSession.stepIdx];
+      const clue = sec.holmesClues[sentId];
+      const sentText = findSentenceText(sec, sentId);
+      const isSynced = picks.includes(sentId);
+
+      revealSession.unlockedIds.push(sentId);
+      document.getElementById('rev-plate').innerHTML = renderPlateSVG(sec.svgKey, revealSession.unlockedIds);
+
+      if (isSynced) {
+        revealSession.syncedCount += 1;
+        state.combo += 1;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        triggerVisceralMatch(state.combo);
+      } else {
+        state.combo = 0;
+        triggerVisceralMiss();
+      }
+
+      document.getElementById('rev-combo-badge').textContent = `${state.combo} 연속 동조`;
+
+      const card = document.createElement('div');
+      card.className = 'rounded-xl p-3.5 border space-y-2 clue-card-enter';
+      card.style.cssText = isSynced
+        ? 'background: rgba(136,19,55,0.34); border-color: #fb7185; box-shadow: 0 4px 18px rgba(225,29,72,0.22);'
+        : 'background: rgba(255,255,255,0.06); border-color: rgba(244,63,94,0.35);';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-rose-300">${clue.tag}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isSynced ? 'bg-rose-600 text-white' : 'bg-stone-700 text-rose-200'}">
+            ${isSynced ? '★ 시선 동조!' : '시선 엇갈림'}
+          </span>
+        </div>
+        <p class="text-xs leading-relaxed font-semibold p-2.5 rounded-lg border-l-2 ${isSynced ? 'text-amber-50 border-amber-400' : 'text-rose-100 border-rose-500'}" style="background: rgba(0,0,0,0.42);">
+          “${sentText}”
+        </p>
+        <p class="text-xs leading-relaxed ${isSynced ? 'text-rose-100' : 'text-stone-300'}">
+          <strong>홈스의 추론:</strong> ${isSynced ? clue.hitText : clue.missText}
+        </p>
+      `;
+
+      document.getElementById('rev-clues-list').appendChild(card);
+
+      revealSession.stepIdx += 1;
+
+      if (revealSession.stepIdx < clueIds.length) {
+        document.getElementById('btn-rev-step').textContent = `다음 핵심 단서 해부 (${revealSession.stepIdx + 1} / ${clueIds.length})`;
+      } else {
+        state.cleared[sec.id] = {
+          synced: revealSession.syncedCount,
+          total: clueIds.length
+        };
+        saveState();
+
+        document.getElementById('rev-score-pill').textContent = `${revealSession.syncedCount} / ${clueIds.length} 동조`;
+        document.getElementById('rev-synth-text').textContent = sec.synthAnswer;
+        document.getElementById('rev-summary-box').classList.remove('hidden');
+
+        document.getElementById('btn-rev-step').classList.add('hidden');
+        const nextBtn = document.getElementById('btn-rev-next');
+        const ch = curChapter();
+        const hasNextSec = state.sectionIdx < ch.sections.length - 1;
+        nextBtn.textContent = hasNextSec
+          ? `제${state.sectionIdx + 2}구간 핵심 질문으로 →`
+          : `${ch.partLabel} 사건 보고서 확인 →`;
+        nextBtn.classList.remove('hidden');
+      }
+
+      const revScroll = document.getElementById('reveal-scroll');
+      revScroll.scrollTo({ top: revScroll.scrollHeight, behavior: 'smooth' });
+    }
+
+    function openMyLinesModal() {
+      const sec = curSection();
+      const picks = getPicks(sec.id);
+      const list = document.getElementById('my-lines-list');
+      list.innerHTML = '';
+
+      if (picks.length === 0) {
+        list.innerHTML = '<div class="text-center py-8 opacity-65">아직 밑줄을 그은 문장이 없습니다.<br/>본문에서 단서라고 생각되는 문장을 터치해 보세요.</div>';
+      } else {
+        picks.forEach((id, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left p-2.5 rounded-xl border flex items-start justify-between gap-2 active:scale-98';
+          btn.style.cssText = 'background: #fbf6e8; border-color: rgba(27,54,93,0.38);';
+          btn.innerHTML = `
+            <span class="leading-relaxed"><strong style="color:var(--navy);">${idx + 1}.</strong> ${findSentenceText(sec, id)}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 shrink-0">취소</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.picks[sec.id] = getPicks(sec.id).filter(x => x !== id);
+            saveState();
+            openReadingScreen();
+            openMyLinesModal();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      document.getElementById('modal-lines').classList.add('active');
+    }
+
+    function openLibraryModal() {
+      const body = document.getElementById('library-body');
       body.innerHTML = '';
 
-      const allCleared = [];
-      window.CHAPTERS_DATA.forEach(ch => {
+      const clearedList = [];
+      CHAPTERS.forEach(ch => {
         ch.sections.forEach(sec => {
-          if (state.clearedSections.includes(sec.id)) allCleared.push({ ch, sec });
+          if (state.cleared[sec.id]) clearedList.push({ ch, sec });
         });
       });
 
-      if (allCleared.length === 0) {
-        body.innerHTML = '<div class="text-center text-xs opacity-70 py-16">아직 완료한 구간이 없습니다.<br/>구간의 밑줄을 마감하고 셜록의 시선과 대조해 보세요.</div>';
-        document.getElementById('book-modal').classList.remove('hidden');
-        pushOverlayState('book');
-        return;
+      if (clearedList.length === 0) {
+        body.innerHTML = '<div class="text-center py-16 text-xs opacity-70">아직 완료한 구간이 없습니다.<br/>구간의 밑줄을 마감하고 홈스의 시선과 대조하면 이곳에 이중 주석본이 기록됩니다.</div>';
+      } else {
+        clearedList.forEach(({ ch, sec }) => {
+          const picks = getPicks(sec.id);
+          const art = document.createElement('article');
+          art.className = 'pb-5 border-b space-y-3';
+          art.style.borderColor = 'rgba(176,141,66,0.38)';
+
+          art.innerHTML = `
+            <div>
+              <div class="text-[10.5px] font-bold" style="color: var(--crimson);">${ch.partLabel} · ${sec.shortLabel}</div>
+              <h4 class="text-base font-bold">${sec.title}</h4>
+            </div>
+            <div class="p-2.5 rounded-xl text-[11px] leading-relaxed border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.38);">
+              <strong style="color: var(--crimson);">핵심 질문:</strong> ${sec.question}
+            </div>
+          `;
+
+          sec.paragraphs.forEach(para => {
+            const p = document.createElement('p');
+            p.className = 'text-xs leading-loose text-justify';
+            para.forEach((s, idx) => {
+              const isW = picks.includes(s.id);
+              const isH = Boolean(sec.holmesClues[s.id]);
+              const sp = document.createElement('span');
+
+              if (isW && isH) {
+                sp.style.cssText = 'background: rgba(225,29,72,0.18); border-bottom: 2px solid var(--navy); font-weight: 700; padding: 1px 2px; border-radius: 3px;';
+                sp.innerHTML = `${s.text} <sup style="color:var(--crimson);font-weight:900;">★동조</sup>`;
+              } else if (isH) {
+                sp.style.cssText = 'background: rgba(225,29,72,0.13); border-bottom: 2px solid var(--crimson); font-weight: 600; padding: 1px 2px; border-radius: 3px;';
+                sp.textContent = s.text;
+              } else if (isW) {
+                sp.style.cssText = 'border-bottom: 2px solid var(--navy); padding: 1px 2px;';
+                sp.textContent = s.text;
+              } else {
+                sp.textContent = s.text;
+              }
+              p.appendChild(sp);
+              if (idx < para.length - 1) p.appendChild(document.createTextNode(' '));
+            });
+            art.appendChild(p);
+          });
+
+          const noteBox = document.createElement('div');
+          noteBox.className = 'p-3 rounded-xl text-[11px] leading-relaxed border';
+          noteBox.style.cssText = 'background: rgba(139,30,36,0.08); border-color: rgba(139,30,36,0.28);';
+          noteBox.innerHTML = `<strong style="color: var(--crimson);">홈스의 종합 추론:</strong> ${sec.synthAnswer}`;
+          art.appendChild(noteBox);
+
+          body.appendChild(art);
+        });
       }
 
-      allCleared.forEach(({ ch, sec }) => {
-        const picks = getPicks(sec.id);
-        const art = document.createElement('article');
-        art.className = 'pb-6 border-b space-y-3.5';
-        art.style.borderColor = 'rgba(154,123,62,0.35)';
+      document.getElementById('modal-library').classList.add('active');
+    }
 
-        art.innerHTML = `
-          <div>
-            <div class="font-cinzel text-[9.5px] tracking-widest font-bold" style="color:#9b111e;">${ch.partLabel} · ${sec.shortLabel}</div>
-            <h3 class="font-book text-lg font-extrabold">${sec.title}</h3>
-          </div>
-          <div class="p-3 rounded-xl text-[11.5px] leading-relaxed border" style="background:#ece0cb;border-color:rgba(154,123,62,0.4);">
-            <strong style="color:#9b111e;">🔍 핵심 질문:</strong> ${sec.question}
-          </div>
-        `;
-<!-- ... existing code ... -->
-        part.chapters.forEach(chMeta => {
-          const loadedIdx = window.CHAPTERS_DATA.findIndex(c => c.id === chMeta.id);
-          const loadedCh = loadedIdx >= 0 ? window.CHAPTERS_DATA[loadedIdx] : null;
-          if (loadedCh) {
-            const box = document.createElement('div');
-            box.className = 'rounded-xl p-3 border space-y-2';
-            box.style.cssText = 'background:#ece0cb;border-color:#9a7b3e;';
-            box.innerHTML = `
-              <div class="flex items-center justify-between">
-                <div class="font-bold text-xs">${chMeta.num} · ${chMeta.title}</div>
-                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold text-white" style="background:#9b111e;">완역 수록</span>
-              </div>
-            `;
-            loadedCh.sections.forEach((s, sIdx) => {
-              const sync = state.sectionSyncs[s.id];
-              const btn = document.createElement('button');
-              btn.className = 'w-full text-left px-3 py-2 rounded-lg border text-[11.5px] flex items-center justify-between active:scale-98';
-              btn.style.cssText = 'background:#fbf6ea;border-color:rgba(154,123,62,0.4);';
-              const status = sync ? `${sync.synced}/${sync.total} 동조` : '플레이 →';
-              btn.innerHTML = `<span class="truncate pr-2"><strong>${s.shortLabel}</strong> · ${s.title}</span><span class="text-[10px] font-bold shrink-0" style="color:#9b111e;">${status}</span>`;
-              btn.addEventListener('click', () => {
-                state.started = true;
-                state.chapterIdx = loadedIdx;
-                state.sectionIdx = sIdx;
-                saveState();
-                document.getElementById('toc-modal').classList.add('hidden');
-                document.getElementById('cover-screen').classList.add('hidden');
-                AudioEngine.syncRain();
-                openQuestionGate();
-              });
-              box.appendChild(btn);
-            });
-            sec.appendChild(box);
-          } else {
-            const row = document.createElement('div');
-            row.className = 'px-3 py-2.5 rounded-xl border flex items-center justify-between text-xs opacity-60';
-            row.style.cssText = 'background:#e5dac5;border-color:rgba(154,123,62,0.3);';
-            row.innerHTML = `
-              <span class="truncate pr-2">${chMeta.num} · ${chMeta.title}</span>
-              <span class="text-[9.5px] shrink-0">출간 예정</span>
-            `;
-            sec.appendChild(row);
-          }
-        });
-<!-- ... existing code ... -->
-    function showChapterReport() {
+    function openChapterReport() {
       const ch = curChapter();
-      let totalSynced = 0, totalClues = 0;
+      let syncedSum = 0;
+      let totalSum = 0;
       const bd = document.getElementById('rep-breakdown');
       bd.innerHTML = '';
 
-      ch.sections.forEach(s => {
-        const t = Object.keys(s.holmesClues).length;
-        const sync = state.sectionSyncs[s.id]?.synced || 0;
-        totalSynced += sync; totalClues += t;
+      ch.sections.forEach(sec => {
+        const t = Object.keys(sec.holmesClues).length;
+        const s = state.cleared[sec.id]?.synced || 0;
+        syncedSum += s;
+        totalSum += t;
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between';
-        row.innerHTML = `<span class="truncate pr-2">${s.shortLabel} · ${s.title}</span><strong style="color:#9b111e;">${sync} / ${t} 동조</strong>`;
+        row.innerHTML = `<span class="truncate pr-2">${sec.shortLabel} · ${sec.title}</span><strong style="color:var(--crimson);">${s} / ${t} 동조</strong>`;
         bd.appendChild(row);
       });
 
-      const pct = totalClues > 0 ? Math.round((totalSynced / totalClues) * 100) : 0;
-      document.getElementById('rep-title').textContent = `${ch.partLabel} 완독 보고서`;
+      const pct = totalSum > 0 ? Math.round((syncedSum / totalSum) * 100) : 0;
+      document.getElementById('rep-title').textContent = `${ch.partLabel} 사건 보고서`;
       document.getElementById('rep-sub').textContent = `「${ch.title}」 원문 완역 ${ch.sections.length}구간 완료`;
-      document.getElementById('rep-sync').textContent = `${totalSynced} / ${totalClues} (${pct}%)`;
-      document.getElementById('rep-combo').textContent = `${state.maxCombo} COMBO`;
+      document.getElementById('rep-sync').textContent = `${syncedSum} / ${totalSum} (${pct}%)`;
+      document.getElementById('rep-combo').textContent = `${state.maxCombo} 연속`;
       document.getElementById('rep-grade').textContent =
         pct >= 80 ? 'S등급 · 베이커 가의 명예 파트너' :
         pct >= 55 ? 'A등급 · 예리한 관찰자' :
         pct >= 30 ? 'B등급 · 성실한 기록원' : 'C등급 · 경외하는 독자';
 
       const nextChBtn = document.getElementById('btn-rep-next-ch');
-      const nextCh = window.CHAPTERS_DATA[state.chapterIdx + 1];
+      const nextCh = CHAPTERS[state.chapterIdx + 1];
       if (nextCh) {
-        document.getElementById('rep-next-title').textContent = `🔜 다음 장 · ${nextCh.partLabel} 「${nextCh.title}」`;
-        document.getElementById('rep-next-desc').textContent = '베이커 가 221B에서의 동거, 「인생의 서」, 아프가니스탄 추론의 비밀, 그리고 로리스턴 가든 3호 사건의 서막이 열립니다.';
-        nextChBtn.textContent = `➡️ ${nextCh.partLabel} 「${nextCh.title}」 바로 시작`;
+        nextChBtn.textContent = `${nextCh.partLabel} 「${nextCh.title}」 계속 읽기 →`;
         nextChBtn.classList.remove('hidden');
       } else {
-        document.getElementById('rep-next-title').textContent = '🔜 다음 장 예고 · 제1부 제3장 「로리스턴 가든의 미스터리」';
-        document.getElementById('rep-next-desc').textContent = '안개 낀 브릭스턴 가 3호 빈집. 피로 쓰인 "RACHE", 결혼반지, 그리고 홈스의 돋보기 현장 감식이 곧 시작됩니다.';
         nextChBtn.classList.add('hidden');
       }
 
-      document.getElementById('report-modal').classList.remove('hidden');
-      pushOverlayState('report');
+      document.getElementById('modal-report').classList.add('active');
     }
-<!-- ... existing code ... -->
-      document.getElementById('btn-start-new').addEventListener('click', () => {
-        state.started = true;
-        state.chapterIdx = 0;
-        state.sectionIdx = 0;
+
+    function bindEvents() {
+      document.getElementById('btn-home').addEventListener('click', renderCover);
+
+      document.getElementById('btn-font').addEventListener('click', () => {
+        state.fontIdx = (state.fontIdx + 1) % FONT_CLASSES.length;
         saveState();
-        document.getElementById('cover-screen').classList.add('hidden');
-        AudioEngine.syncRain();
-        openQuestionGate();
+        applyFont();
       });
-      document.getElementById('btn-start-ch2').addEventListener('click', () => {
-        state.started = true;
-        state.chapterIdx = 1;
-        state.sectionIdx = 0;
+
+      document.getElementById('btn-sfx').addEventListener('click', () => {
+        state.sfxOn = !state.sfxOn;
         saveState();
-        document.getElementById('cover-screen').classList.add('hidden');
-        AudioEngine.syncRain();
-        openQuestionGate();
+        document.getElementById('btn-sfx').textContent = state.sfxOn ? '소리' : '음소거';
+        showToast(state.sfxOn ? '만년필·추리 효과음 켜짐' : '효과음 꺼짐');
       });
-      document.getElementById('btn-cover-toc').addEventListener('click', openTocModal);
-<!-- ... existing code ... -->
+
+      document.getElementById('btn-library').addEventListener('click', openLibraryModal);
+      document.getElementById('btn-cover-library').addEventListener('click', openLibraryModal);
+      document.getElementById('btn-close-library').addEventListener('click', () => {
+        document.getElementById('modal-library').classList.remove('active');
+      });
+
+      document.getElementById('btn-open-toc').addEventListener('click', openTocModal);
+      document.getElementById('btn-close-toc').addEventListener('click', () => {
+        document.getElementById('modal-toc').classList.remove('active');
+      });
+
+      document.getElementById('btn-start-ch1').addEventListener('click', () => startSection(0, 0));
+
+      document.getElementById('btn-resume').addEventListener('click', () => {
+        startSection(state.chapterIdx, state.sectionIdx);
+      });
+
+      document.getElementById('btn-enter-read').addEventListener('click', openReadingScreen);
+
+      document.getElementById('btn-toggle-q').addEventListener('click', () => {
+        const fullQ = document.getElementById('read-full-q');
+        const arrow = document.getElementById('read-q-arrow');
+        const isHidden = fullQ.classList.toggle('hidden');
+        arrow.textContent = isHidden ? '▼ 펼치기' : '▲ 접기';
+      });
+
+      document.getElementById('btn-my-lines').addEventListener('click', openMyLinesModal);
+      document.getElementById('btn-close-lines').addEventListener('click', () => {
+        document.getElementById('modal-lines').classList.remove('active');
+      });
+
+      document.getElementById('btn-submit-lines').addEventListener('click', enterHolmesReveal);
+      document.getElementById('btn-rev-step').addEventListener('click', revealNextClue);
+
+      document.getElementById('btn-rev-next').addEventListener('click', () => {
+        const ch = curChapter();
+        if (state.sectionIdx < ch.sections.length - 1) {
+          startSection(state.chapterIdx, state.sectionIdx + 1);
+        } else {
+          openChapterReport();
+        }
+      });
+
       document.getElementById('btn-rep-next-ch').addEventListener('click', () => {
-        document.getElementById('report-modal').classList.add('hidden');
-        state.chapterIdx = Math.min(state.chapterIdx + 1, window.CHAPTERS_DATA.length - 1);
-        state.sectionIdx = 0;
-        saveState();
-        AudioEngine.pageTurn();
-        openQuestionGate();
+        document.getElementById('modal-report').classList.remove('active');
+        if (state.chapterIdx + 1 < CHAPTERS.length) {
+          startSection(state.chapterIdx + 1, 0);
+        }
       });
-      document.getElementById('btn-rep-book').addEventListener('click', () => {
-<!-- ... existing code ... -->
+
+      document.getElementById('btn-rep-library').addEventListener('click', () => {
+        document.getElementById('modal-report').classList.remove('active');
+        openLibraryModal();
+      });
+
+      document.getElementById('btn-rep-home').addEventListener('click', () => {
+        document.getElementById('modal-report').classList.remove('active');
+        renderCover();
+      });
+    }
+
+    loadState();
+    applyFont();
+    document.getElementById('btn-sfx').textContent = state.sfxOn ? '소리' : '음소거';
+    bindEvents();
+    renderCover();
+  </script>
+</body>
+</html>
