@@ -173,16 +173,16 @@
     z-index: 30;
     background: #1C1714;
     color: #F4EAD8;
-    padding: calc(10px + var(--safe-top)) 14px 10px;
+    padding: calc(10px + var(--safe-top)) 12px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    border-bottom: 1px solid rgba(198, 156, 78, 0.35);
+    gap: 6px;
+    border-bottom: 1.5px solid rgba(198, 156, 78, 0.4);
   }
 
   .top-bar-title {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--gold-light);
     white-space: nowrap;
@@ -196,51 +196,18 @@
     border: 1px solid rgba(198, 156, 78, 0.3);
     color: #F4EAD8;
     border-radius: 8px;
-    padding: 6px 9px;
-    font-size: 12px;
+    padding: 6px 8px;
+    font-size: 11.5px;
     font-family: var(--font-sans);
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
   }
   .icon-btn:active {
     background: rgba(198, 156, 78, 0.22);
-  }
-
-  /* Collapsible Question Banner */
-  .question-banner {
-    background: #261F1B;
-    color: #F7EFE1;
-    border-bottom: 2px solid var(--gold);
-    padding: 11px 15px;
-    cursor: pointer;
-  }
-
-  .q-banner-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--gold-light);
-    margin-bottom: 4px;
-  }
-
-  .q-banner-text {
-    font-size: 14px;
-    line-height: 1.55;
-    color: #FFF9EF;
-    font-weight: 600;
-  }
-
-  .question-banner.collapsed .q-banner-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* Copperplate Illustration Frame */
@@ -266,7 +233,6 @@
     display: block;
   }
 
-  /* Forensic Overlays in SVG */
   .forensic-layer {
     opacity: 0;
     transition: opacity 0.45s ease;
@@ -278,9 +244,9 @@
 
   /* Reading Body */
   .reader-body {
-    padding: 14px 18px 120px;
+    padding: 14px 18px 115px;
     flex: 1;
-    line-height: 1.92;
+    line-height: 1.94;
     font-size: var(--reader-size);
     color: var(--ink-main);
   }
@@ -308,7 +274,7 @@
   }
 
   .para {
-    margin: 0 0 16px;
+    margin: 0 0 17px;
     text-align: justify;
     word-break: keep-all;
   }
@@ -345,6 +311,57 @@
     transition: background-size 0.43s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.35s ease;
   }
 
+  /* Post-Reading Question Card (Placed AFTER the reading passage) */
+  .post-question-card {
+    margin-top: 28px;
+    background: #211B17;
+    color: #F6EFE2;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 20px 18px;
+    box-shadow: 0 10px 28px rgba(20, 17, 15, 0.25);
+  }
+
+  .post-q-badge {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #1A1410;
+    background: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .post-q-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #FFF9EF;
+    margin: 0 0 10px;
+  }
+
+  .post-q-box {
+    background: rgba(184, 29, 36, 0.18);
+    border-left: 4px solid var(--holmes-scarlet-bright);
+    padding: 13px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.68;
+    font-weight: 600;
+    color: #FFF8EE;
+    margin-bottom: 14px;
+  }
+
+  .post-q-status {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: #D7C8B2;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+
   /* Gliding Golden Fountain Pen Nib */
   .pen-nib-glide {
     position: fixed;
@@ -378,7 +395,7 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
-    min-width: 96px;
+    min-width: 106px;
   }
 
   .ink-label {
@@ -389,8 +406,8 @@
 
   .ink-drops {
     display: flex;
-    gap: 4px;
-    font-size: 14px;
+    gap: 3px;
+    font-size: 13px;
   }
 
   .ink-drop {
@@ -428,7 +445,7 @@
     box-shadow: 0 4px 12px rgba(184, 29, 36, 0.38);
   }
 
-  /* Gate Modal (Question Before Section) */
+  /* Pre-Reading Question Gate Modal */
   .gate-overlay {
     position: fixed;
     inset: 0;
@@ -454,12 +471,24 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   }
 
+  .gate-stage-pill {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    color: #1A1410;
+    background: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
   .gate-kicker {
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 700;
     color: var(--gold-light);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .gate-title {
@@ -470,7 +499,7 @@
   }
 
   .gate-q-box {
-    background: rgba(184, 29, 36, 0.14);
+    background: rgba(184, 29, 36, 0.16);
     border-left: 4px solid var(--holmes-scarlet-bright);
     padding: 14px 14px;
     border-radius: 6px;
@@ -905,8 +934,8 @@
 
     <div class="cover-frame">
       <div class="cover-meta-box" id="coverStatsBox">
-        <div><strong>📖 수록 분량:</strong> 제1부 제1장 「셜록 홈스 씨」 100% 무삭제 완역 (전 6구간)</div>
-        <div><strong>✒️ 플레이 방식:</strong> 힌트 없는 원문 전체에서 역추리 단서를 만년필로 포착한 뒤, <strong>홈스의 시선</strong>과 정면으로 대조합니다.</div>
+        <div><strong>📖 수록 분량:</strong> 제1부 제1장 「셜록 홈스 씨」 100% 무삭제 완역 (구간당 약 40문장 호흡 · 전 4구간)</div>
+        <div><strong>✒️ 플레이 방식:</strong> <strong>독서 시작 전 질문</strong>을 먼저 확인한 뒤 40여 문장의 원문을 깊이 통독하며 단서를 밑줄 긋고, <strong>독서 후 질문</strong>에서 홈스의 시선과 대조합니다.</div>
         <div id="saveProgressText" style="margin-top:6px; color:#E8C77B;"></div>
       </div>
 
@@ -925,18 +954,11 @@
     <header class="top-bar">
       <button class="icon-btn" onclick="goCover()">🏠</button>
       <div class="top-bar-title" id="topBarTitle">제1장 · 셜록 홈스 씨</div>
+      <button class="icon-btn" onclick="openGate(true)">🔍 질문</button>
       <button class="icon-btn" onclick="cycleFontSize()">가±</button>
       <button class="icon-btn" onclick="openGlossaryModal()">📜 역주 <span id="glossaryBadge">0</span></button>
       <button class="icon-btn" onclick="openTocModal()">📚</button>
     </header>
-
-    <div class="question-banner" id="questionBanner" onclick="toggleQuestionBanner()">
-      <div class="q-banner-head">
-        <span id="qBannerStep">🔍 역추리 과제 (단서 3개 포착)</span>
-        <span id="qBannerToggle">접기 ▲</span>
-      </div>
-      <div class="q-banner-text" id="qBannerText"></div>
-    </div>
 
     <div class="illus-wrap">
       <div class="illus-frame" id="readingIllusFrame"></div>
@@ -946,7 +968,7 @@
 
     <div class="bottom-bar">
       <div class="ink-status">
-        <span class="ink-label" id="inkLabelText">남은 잉크 5/5</span>
+        <span class="ink-label" id="inkLabelText">남은 잉크 6/6</span>
         <div class="ink-drops" id="inkDropsRow"></div>
       </div>
       <button class="drawer-btn" onclick="openDrawerModal()">✒️ 밑줄 (<span id="selectedCountBadge">0</span>)</button>
@@ -961,7 +983,7 @@
         <div style="font-family:var(--font-sans); font-size:11px; color:#C69C4E;">THE SCIENCE OF DEDUCTION</div>
         <div class="holmes-header-title">👁️ 홈스의 시선 — 사건의 해부</div>
       </div>
-      <div class="holmes-score-pill" id="holmesSyncPill">동조 0 / 3</div>
+      <div class="holmes-score-pill" id="holmesSyncPill">동조 0 / 4</div>
     </header>
 
     <div class="holmes-illus-wrap">
@@ -973,14 +995,15 @@
     <div style="padding: 12px 16px 0;" id="holmesNextWrap"></div>
   </section>
 
-  <!-- QUESTION GATE MODAL -->
+  <!-- PRE-READING QUESTION GATE MODAL -->
   <div class="gate-overlay" id="gateOverlay">
     <div class="gate-card">
+      <div class="gate-stage-pill" id="gateStagePill">🔍 독서 시작 전 · 수사 목표 브리핑</div>
       <div class="gate-kicker" id="gateKicker">제1부 제1장 · 구간 1-1</div>
-      <h2 class="gate-title" id="gateTitle">전장의 총탄과 런던의 고독</h2>
+      <h2 class="gate-title" id="gateTitle">전장의 총탄, 런던의 고독과 크라이테리언 바의 재회</h2>
       <div class="gate-q-box" id="gateQuestion"></div>
       <div class="gate-rule" id="gateRule"></div>
-      <button class="btn-primary" onclick="closeGate()">✒️ 만년필을 들고 본문 읽기 시작</button>
+      <button class="btn-primary" id="gateActionBtn" onclick="closeGate()">✒️ 만년필을 들고 본문 읽기 시작</button>
     </div>
   </div>
 
@@ -1041,7 +1064,6 @@
   <div class="toast" id="toastMsg"></div>
 </div>
 
-<!-- Modular Chapter Data Files (ch01.js is active; ch02~ch14 plug in seamlessly when added) -->
 <script>
   window.SHERLOCK_CHAPTERS = window.SHERLOCK_CHAPTERS || {};
   window.NOVEL_OUTLINE = [
@@ -1068,10 +1090,10 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = "scarlet_unabridged_engine_v1";
+  const STORAGE_KEY = "scarlet_unabridged_engine_v2";
   let state = {
     currentSecIndex: 0,
-    completed: {}, // { secId: { watson: [idx...], synced: number, total: number } }
+    completed: {},
     fontStep: 1
   };
 
@@ -1124,7 +1146,6 @@
     }
   }
 
-  // Soft velvet cotton-paper fountain pen friction sound ("스으윽— 스윽—")
   function playPenSound(isRemove) {
     try {
       initAudio();
@@ -1182,7 +1203,6 @@
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
 
-      // 1. Sub-bass impact drop
       const sub = audioCtx.createOscillator();
       const subGain = audioCtx.createGain();
       sub.type = "sine";
@@ -1195,7 +1215,6 @@
       sub.start(now);
       sub.stop(now + 0.38);
 
-      // 2. Wax seal crisp snap
       const snapLen = Math.floor(audioCtx.sampleRate * 0.08);
       const snapBuf = audioCtx.createBuffer(1, snapLen, audioCtx.sampleRate);
       const sd = snapBuf.getChannelData(0);
@@ -1212,7 +1231,6 @@
       snapGain.connect(audioCtx.destination);
       snapSrc.start(now);
 
-      // 3. Ascending Violin Chord
       const pitchMult = Math.pow(1.07, Math.min(combo - 1, 5));
       const freqs = [293.66, 369.99, 440.0, 587.33].map(f => f * pitchMult);
       freqs.forEach((freq, idx) => {
@@ -1293,7 +1311,6 @@
     }, 410);
   }
 
-  // Particle Spark Canvas
   let particles = [];
   let rafId = null;
   function spawnParticles(count) {
@@ -1405,7 +1422,7 @@
       const nextIdx = Math.min(state.currentSecIndex, totalSecs - 1);
       startBtn.textContent = `✒️ 이어서 수사하기 (${allSections[nextIdx].code} · ${allSections[nextIdx].title})`;
     } else {
-      progressEl.textContent = `준비된 무삭제 원문: 총 ${totalSecs}개 구간 (단 한 문장도 생략 없음)`;
+      progressEl.textContent = `준비된 무삭제 원문: 총 ${totalSecs}개 구간 (구간당 약 40문장 · 총 168문장 완역)`;
       startBtn.textContent = "✒️ 제1장 첫 구간부터 수사 시작하기";
     }
   }
@@ -1419,7 +1436,27 @@
     loadSection(Math.min(state.currentSecIndex, allSections.length - 1), true);
   };
 
-  window.loadSection = function(idx, showGate) {
+  window.openGate = function(isMidReadPeek) {
+    const sec = allSections[state.currentSecIndex];
+    document.getElementById("gateStagePill").textContent = isMidReadPeek
+      ? "🔍 독서 중 질문 다시 보기"
+      : "🔍 독서 시작 전 · 수사 목표 브리핑";
+    document.getElementById("gateKicker").textContent = `${sec.partLabel} · ${sec.code}`;
+    document.getElementById("gateTitle").textContent = sec.title;
+    document.getElementById("gateQuestion").textContent = sec.question;
+    document.getElementById("gateRule").innerHTML = `원문 전체 <b>${sec.sentences.length}문장</b>을 깊이 통독하며 셜록 홈스가 포착할 결정적 단서 <b>${sec.clues.length}문장</b>에 만년필 밑줄을 그으세요. (최대 잉크 <b>${sec.maxInk}방울</b> · 본문을 다 읽으신 뒤 <b>독서 후 질문 카드</b>에서도 바로 대조할 수 있습니다.)`;
+    document.getElementById("gateActionBtn").textContent = isMidReadPeek
+      ? "✒️ 본문으로 돌아가 계속 읽기"
+      : "✒️ 질문을 염두에 두고 본문 읽기 시작";
+    document.getElementById("gateOverlay").classList.add("active");
+  };
+
+  window.closeGate = function() {
+    initAudio();
+    document.getElementById("gateOverlay").classList.remove("active");
+  };
+
+  window.loadSection = function(idx, showPreGate) {
     state.currentSecIndex = idx;
     saveState();
     const sec = allSections[idx];
@@ -1427,19 +1464,13 @@
     selectedIndices = prevSaved ? [...prevSaved.watson] : [];
 
     document.getElementById("topBarTitle").textContent = `${sec.code} · ${sec.title}`;
-    document.getElementById("qBannerStep").textContent = `🔍 역추리 과제 (결정적 단서 ${sec.clues.length}문장 포착)`;
-    document.getElementById("qBannerText").textContent = sec.question;
-    document.getElementById("questionBanner").classList.remove("collapsed");
-    document.getElementById("qBannerToggle").textContent = "접기 ▲";
     document.getElementById("glossaryBadge").textContent = (sec.glossary || []).length;
-
     document.getElementById("readingIllusFrame").innerHTML = sec.svg;
 
-    // Render paragraphs & sentences
     const readerBody = document.getElementById("readerBody");
     let html = `
       <div class="section-header-card">
-        <div class="section-kicker">${sec.partLabel} · 원문 문장 ${sec.sentences.length}개 무삭제 수록</div>
+        <div class="section-kicker">${sec.partLabel} · 원문 ${sec.sentences.length}문장 무삭제 수록</div>
         <h2 class="section-heading">${sec.title}</h2>
       </div>
     `;
@@ -1456,28 +1487,24 @@
       html += `</p>`;
     });
 
+    // Post-Reading Question Card placed AFTER the full passage
+    html += `
+      <div class="post-question-card" id="postQuestionCard">
+        <div class="post-q-badge">🔍 독서 후 역추리 질문 · 단서 확정</div>
+        <h3 class="post-q-title">${sec.code} 본문 통독 완료 — 이제 단서를 대조하십시오</h3>
+        <div class="post-q-box">${sec.question}</div>
+        <div class="post-q-status" id="postQStatusText"></div>
+        <button class="btn-primary" onclick="commitUnderlines()">👁️ 왓슨의 밑줄 마감 · 홈스의 시선 대조하기</button>
+      </div>
+    `;
+
     readerBody.innerHTML = html;
     updateInkUI();
     switchScreen("readingScreen");
 
-    if (showGate) {
-      document.getElementById("gateKicker").textContent = `${sec.partLabel} · ${sec.code}`;
-      document.getElementById("gateTitle").textContent = sec.title;
-      document.getElementById("gateQuestion").textContent = sec.question;
-      document.getElementById("gateRule").innerHTML = `원문 전체 <b>${sec.sentences.length}문장</b> 중 힌트 없이 직접 읽으며, 셜록 홈스가 포착할 결정적 단서 <b>${sec.clues.length}문장</b>을 찾아 만년필 밑줄을 그으세요. (최대 잉크 <b>${sec.maxInk}방울</b> 사용 가능)`;
-      document.getElementById("gateOverlay").classList.add("active");
+    if (showPreGate) {
+      openGate(false);
     }
-  };
-
-  window.closeGate = function() {
-    initAudio();
-    document.getElementById("gateOverlay").classList.remove("active");
-  };
-
-  window.toggleQuestionBanner = function() {
-    const b = document.getElementById("questionBanner");
-    const collapsed = b.classList.toggle("collapsed");
-    document.getElementById("qBannerToggle").textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
   };
 
   window.cycleFontSize = function() {
@@ -1500,6 +1527,11 @@
       dropsHtml += `<span class="ink-drop ${i >= rem ? "used" : ""}">💧</span>`;
     }
     document.getElementById("inkDropsRow").innerHTML = dropsHtml;
+
+    const postStatus = document.getElementById("postQStatusText");
+    if (postStatus) {
+      postStatus.innerHTML = `현재 왓슨의 만년필로 밑줄 그은 문장: <b>${used}개</b> / 최대 <b>${maxInk}방울</b> (핵심 단서 <b>${sec.clues.length}문장</b> 포함 여부 대조)`;
+    }
   }
 
   window.toggleSentence = function(sIdx, el) {
@@ -1577,7 +1609,7 @@
 
   window.openTocModal = function() {
     const body = document.getElementById("tocBody");
-    let html = `<div style="font-family:var(--font-sans); font-size:12.5px; color:#5E5246; margin-bottom:12px;">무삭제 완역이 탑재된 구간은 언제든 자유롭게 이동하여 다시 수사할 수 있습니다.</div>`;
+    let html = `<div style="font-family:var(--font-sans); font-size:12.5px; color:#5E5246; margin-bottom:12px;">구간당 약 40문장 호흡으로 구성된 무삭제 완역 구간을 자유롭게 선택할 수 있습니다.</div>`;
 
     allSections.forEach((sec, idx) => {
       const done = state.completed[sec.id];
@@ -1663,7 +1695,6 @@
     if (ev.target.id === id) closeModal(id);
   };
 
-  // Start Holmes Dissection Phase
   window.commitUnderlines = function() {
     if (selectedIndices.length === 0) {
       showToast("최소 1문장 이상 만년필 밑줄을 그은 뒤 대조해 주세요!");
@@ -1691,7 +1722,6 @@
     const stage = document.getElementById("clueStage");
     stage.innerHTML = "";
 
-    // Show Watson's non-matching picks if any
     const holmesSet = new Set(sec.clues.map(c => c.sentenceIndex));
     const misses = selectedIndices.filter(i => !holmesSet.has(i));
     if (misses.length > 0) {
@@ -1718,7 +1748,6 @@
     const item = dissectionQueue[dissectionCursor];
     dissectionCursor++;
 
-    // Unlock matching forensic overlay in SVG
     if (item.overlayId) {
       const layer = document.querySelector(`#holmesIllusFrame #${item.overlayId}`);
       if (layer) layer.classList.add("unlocked");
@@ -1779,7 +1808,6 @@
     }
   };
 
-  // Boot
   loadState();
   document.documentElement.style.setProperty("--reader-size", FONT_SIZES[state.fontStep]);
   allSections = collectAllSections();

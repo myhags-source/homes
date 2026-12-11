@@ -1,5 +1,5 @@
 // Arthur Conan Doyle - A Study in Scarlet (1887)
-// Part I, Chapter 1: Mr. Sherlock Holmes — 100% Unabridged Korean Translation
+// Part I, Chapter 1: Mr. Sherlock Holmes — 100% Unabridged Korean Translation (40-sentence rhythm)
 window.SHERLOCK_CHAPTERS = window.SHERLOCK_CHAPTERS || {};
 window.SHERLOCK_CHAPTERS[1] = {
   "chapter": 1,
@@ -10,15 +10,24 @@ window.SHERLOCK_CHAPTERS[1] = {
       "id": "1-1",
       "code": "제1장 · 구간 1-1",
       "partLabel": "제1부 · 전직 육군 의무부 군의관 존 H. 왓슨 의학박사의 회고록 재록",
-      "title": "전장의 총탄과 런던의 고독",
-      "question": "군복을 벗은 이 쇠약한 사내가 ‘아프가니스탄 전선에서 중상을 입고 돌아온 육군 군의관’이며 ‘공동 하숙을 택할 수밖에 없는 처지’임을 입증하는 결정적 물증 3문장은 무엇입니까?",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제1도 · 1880년 아프가니스탄 마이완드 전투와 귀환 군의관</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">제5 노섬벌랜드 퓨질리어 연대 · 버크셔 연대 배속 부상병</text>\n\n  \n    <path d=\"M30 290 L150 185 L270 245 L410 165 L610 280 L610 370 L30 370 Z\" fill=\"#2E231B\" stroke=\"#8C7355\" stroke-width=\"1.2\"/>\n    <circle cx=\"495\" cy=\"128\" r=\"34\" fill=\"#B81D24\" fill-opacity=\"0.22\" stroke=\"#E63946\" stroke-width=\"1.2\"/>\n    <circle cx=\"215\" cy=\"185\" r=\"24\" fill=\"#3B2E24\" stroke=\"#D9C39E\" stroke-width=\"1.4\"/>\n    <path d=\"M172 285 C172 232, 258 232, 258 285 Z\" fill=\"#3B2E24\" stroke=\"#D9C39E\" stroke-width=\"1.4\"/>\n    <path d=\"M235 222 L256 248 L220 272 L205 252 Z\" fill=\"#EFE4D2\" stroke=\"#B81D24\" stroke-width=\"1.5\"/>\n    <rect x=\"375\" y=\"225\" width=\"175\" height=\"96\" rx=\"6\" fill=\"#211A14\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"462\" y=\"250\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"12.5\" font-weight=\"700\">군 의무위원회 휴양 허가서</text>\n    <text x=\"462\" y=\"272\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">연금: 하루 11실링 6펜스</text>\n    <text x=\"462\" y=\"292\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">귀환선: 병력수송선 오론테스 호</text>\n    <text x=\"462\" y=\"310\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10\">거처: 런던 스트랜드 사설 호텔</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <circle cx=\"242\" cy=\"236\" r=\"22\" fill=\"none\" stroke=\"#FF4D5A\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\"/>\n      <rect x=\"44\" y=\"138\" width=\"184\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"136\" y=\"154\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">제자일 소총탄 · 왼쪽 쇄골하동맥</text>\n      <text x=\"136\" y=\"168\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">왼팔 부자연스러운 고정 자세 유발</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"44\" y=\"302\" width=\"196\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"142\" y=\"318\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">페샤와르 장티푸스 · 극심한 수척함</text>\n      <text x=\"142\" y=\"332\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">열대 햇볕 그을림 + 수개월 병상 투병</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"366\" y=\"176\" width=\"194\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"463\" y=\"192\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">연고 없는 독신 · 하루 11실링 6펜스</text>\n      <text x=\"463\" y=\"206\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">공동 하숙을 필연적으로 택할 경제 조건</text>\n    </g>\n    \n</svg>",
+      "title": "전장의 총탄, 런던의 고독, 그리고 크라이테리언 바의 재회",
+      "question": "군복을 벗은 이 쇠약한 사내가 ‘아프가니스탄 전선에서 중상을 입고 돌아온 육군 군의관’이며, 병원 화학 실험실의 낯선 연구자와 ‘베이커 가 공동 하숙을 맺게 되는 필연적 고리’를 이루는 결정적 단서 4문장을 찾아내십시오.",
+      "maxInk": 6,
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제1도 · 마이완드 전투의 중상과 크라이테리언 바의 재회</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">귀환 군의관 왓슨과 성 바르톨로메오 병원 화학 실험실 연구자의 첫 연결</text>\n\n  \n    <path d=\"M30 300 L140 195 L250 255 L340 205 L340 370 L30 370 Z\" fill=\"#2E231B\" stroke=\"#8C7355\" stroke-width=\"1.2\"/>\n    <circle cx=\"165\" cy=\"182\" r=\"22\" fill=\"#3B2E24\" stroke=\"#D9C39E\" stroke-width=\"1.4\"/>\n    <path d=\"M126 278 C126 228, 204 228, 204 278 Z\" fill=\"#3B2E24\" stroke=\"#D9C39E\" stroke-width=\"1.4\"/>\n    <path d=\"M184 218 L204 244 L170 266 L156 246 Z\" fill=\"#EFE4D2\" stroke=\"#B81D24\" stroke-width=\"1.5\"/>\n    <rect x=\"355\" y=\"102\" width=\"245\" height=\"236\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"477\" y=\"130\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">귀환 군의관과 공동 하숙 단서</text>\n    <line x1=\"375\" y1=\"143\" x2=\"580\" y2=\"143\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"477\" y=\"168\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 부상: 마이완드 전투 제자일 소총탄</text>\n    <text x=\"477\" y=\"192\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 병력: 페샤와르 장티푸스 투병·수척</text>\n    <text x=\"477\" y=\"216\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 연금: 일가친척 없는 독신 · 11실링 6펜스</text>\n    <text x=\"477\" y=\"246\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">• 재회: 크라이테리언 바 → 홀본 식당</text>\n    <text x=\"477\" y=\"270\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 제보: 병원 위층 화학 실험실 연구자</text>\n    <text x=\"477\" y=\"294\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 조건: 근사한 방 집세를 절반 나눌 동거인</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <circle cx=\"190\" cy=\"232\" r=\"20\" fill=\"none\" stroke=\"#FF4D5A\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\"/>\n      <rect x=\"42\" y=\"102\" width=\"225\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"154\" y=\"118\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">제자일 소총탄 · 왼쪽 쇄골하동맥 부상</text>\n      <text x=\"154\" y=\"132\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">왼팔을 뻣뻣하게 지탱하는 신체 흔적</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"42\" y=\"292\" width=\"225\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"154\" y=\"308\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">페샤와르 장티푸스 · 열대 그을림과 수척</text>\n      <text x=\"154\" y=\"322\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">검게 탄 얼굴과 대조되는 하얀 손목</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"364\" y=\"200\" width=\"226\" height=\"34\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"477\" y=\"215\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">하루 11실링 6펜스 연금 · 독신 군의관</text>\n      <text x=\"477\" y=\"229\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">공동 하숙을 필연적으로 택할 경제 조건</text>\n    </g>\n    <g id=\"ov4\" class=\"forensic-layer\">\n      <rect x=\"364\" y=\"278\" width=\"226\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"477\" y=\"294\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">화학 실험실 연구자 · 집세 절반 분담 희망</text>\n      <text x=\"477\" y=\"308\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">베이커 가 221B 동거 계약의 직접적 고리</text>\n    </g>\n    \n</svg>",
       "paragraphs": [
         5,
         5,
         3,
-        5
+        5,
+        4,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3
       ],
       "sentences": [
         "1878년에 나는 런던 대학교에서 의학박사 학위를 취득한 뒤, 육군 군의관에게 규정된 교육 과정을 밟기 위해 네틀리로 향했다.",
@@ -38,7 +47,26 @@ window.SHERLOCK_CHAPTERS[1] = {
         "그런 형편이었으니 내가 자연스럽게 런던으로 이끌린 것도 당연한 일이었는데, 그곳은 제국의 모든 빈둥거리는 자들과 한량들이 저항할 수 없이 빨려 들어가는 거대한 시궁창이었다.",
         "나는 그곳 스트랜드 거리의 한 사설 호텔에 얼마간 머물면서, 위안도 의미도 없는 나날을 보내며 가진 돈을 마땅히 써야 할 한도보다 훨씬 헤프게 탕진했다.",
         "재정 상태가 어찌나 위태로워졌는지, 나는 곧 대도시를 떠나 시골 어딘가에 틀어박히거나 아니면 생활 방식을 완전히 뜯어고쳐야만 한다는 사실을 깨달았다.",
-        "후자의 길을 택하기로 마음먹은 나는 우선 호텔을 나와 덜 화려하고 비용이 적게 드는 거처로 옮기기로 결심했다."
+        "후자의 길을 택하기로 마음먹은 나는 우선 호텔을 나와 덜 화려하고 비용이 적게 드는 거처로 옮기기로 결심했다.",
+        "바로 그 결심을 내린 바로 그날, 내가 크라이테리언 바에 서 있는데 누군가 내 어깨를 툭 쳤고, 뒤를 돌아보니 성 바르톨로메오 병원에서 내 밑에서 외과 조수로 일하던 젊은 스탬퍼드가 서 있었다.",
+        "런던이라는 거대한 황야 속에서 반가운 얼굴을 마주하는 것은 외로운 사내에게 참으로 기분 좋은 일이다.",
+        "예전 시절에 스탬퍼드는 나와 특별히 절친한 단짝은 아니었지만, 지금 나는 열렬한 반가움으로 그를 맞이했고, 그 역시 나를 만나 무척 기뻐하는 눈치였다.",
+        "기쁨이 넘친 나머지 나는 그에게 홀본 식당에서 함께 점심을 먹자고 청했고, 우리는 이륜 마차 한 대를 잡아타고 함께 출발했다.",
+        "붐비는 런던 거리를 덜컹거리며 달리는 마차 안에서 그가 노골적인 놀라움을 띤 채 물었다.",
+        "“대체 그동안 어떻게 지냈던 건가, 왓슨? 삐쩍 마른 널빤지처럼 변한 데다 개암나무 열매처럼 검게 그을렸잖나.”",
+        "나는 그에게 내가 겪은 모험담을 간략히 들려주었고, 그 이야기가 채 끝나기도 전에 우리는 목적지에 도착했다.",
+        "내 불운한 사연을 다 듣고 난 그가 동정 어린 어조로 말했다.",
+        "“안됐군, 이 사람! 그래서 지금은 뭘 하고 있나?”",
+        "“하숙집을 찾고 있네.” 내가 대답했다.",
+        "“적당한 가격에 편안한 방을 구할 수 있을지 그 문제를 해결해 보려고 애쓰는 중이야.”",
+        "“그거 참 기이한 일이군.” 내 동행이 말을 받았다.",
+        "“오늘 내게 똑같은 표현을 쓴 사람이 자네가 두 번째일세.”",
+        "“그럼 첫 번째 사람은 누구였나?” 내가 물었다.",
+        "“병원 위층 화학 실험실에서 연구하는 친구라네.",
+        "오늘 아침에도 자기가 봐 둔 근사한 방이 있는데 혼자 감당하기엔 집세가 너무 비싸서 반씩 나눌 사람을 구하지 못했다고 한탄하고 있었지.”",
+        "“이런 세상에!” 내가 소리쳤다.",
+        "“그 친구가 정말로 방과 비용을 함께 나눌 사람을 원한다면 내가 바로 적임자일세.",
+        "혼자 지내는 것보다는 동거인이 있는 편이 훨씬 낫겠어.”"
       ],
       "clues": [
         {
@@ -64,6 +92,14 @@ window.SHERLOCK_CHAPTERS[1] = {
           "inf": "호텔비를 감당하기 어려워 저렴한 공동 하숙을 절실히 찾는 상태",
           "conc": "베이커 가 221B의 집세를 절반 나눌 동거인이 될 필연적 배경",
           "explain": "연고 없는 독신 군의관의 빠듯한 연금 사정이 스탬퍼드를 통해 셜록 홈스와 연결되는 경제적 동기가 됩니다."
+        },
+        {
+          "sentenceIndex": 33,
+          "overlayId": "ov4",
+          "obs": "병원 화학 실험실 연구자가 봐 둔 근사한 방의 집세를 절반 나눌 사람을 찾고 있음",
+          "inf": "경제적 필요와 주거 조건이 왓슨과 정확히 맞물리는 기묘한 우연의 일치",
+          "conc": "두 사람이 베이커 가 221B에서 만나게 되는 직접적인 사건의 발단",
+          "explain": "홈스 역시 이미 베이커 가의 방을 점찍어 둔 상태였기에 스탬퍼드의 중매는 즉시 성사될 수 있었습니다."
         }
       ],
       "glossary": [
@@ -94,6 +130,10 @@ window.SHERLOCK_CHAPTERS[1] = {
         {
           "term": "하루 11실링 6펜스 (11s. 6d.)",
           "desc": "1880년대 영국 육군 퇴역·휴직 보좌 군의관의 일당 연금으로, 연봉 약 210파운드 수준입니다. 런던 중심가 사설 호텔에 장기 투숙하기에는 빠듯한 금액이었습니다."
+        },
+        {
+          "term": "크라이테리언 바 & 홀본 식당",
+          "desc": "피카딜리 서커스의 크라이테리언 바에서 재회한 두 사람이 이륜 마차(Hansom cab)를 타고 이동해 점심을 나눈 하이 홀본 거리의 고급 식당입니다."
         }
       ]
     },
@@ -101,95 +141,10 @@ window.SHERLOCK_CHAPTERS[1] = {
       "id": "1-2",
       "code": "제1장 · 구간 1-2",
       "partLabel": "제1부 제1장 · 셜록 홈스 씨",
-      "title": "크라이테리언 바의 재회와 마차 속 대화",
-      "question": "스탬퍼드가 왓슨의 외모에서 즉각 포착한 변화와, 아직 이름도 밝히지 않은 ‘병원 화학 실험실의 사내’가 왓슨과 정확히 같은 고민을 품고 있음을 보여 주는 3문장을 찾아내십시오.",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제2도 · 크라이테리언 바와 홀본 식당으로 달리는 이륜 마차</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">런던의 거대한 황야 속 우연한 재회와 기묘한 우연의 일치</text>\n\n  \n    <circle cx=\"195\" cy=\"278\" r=\"56\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"2.5\"/>\n    <circle cx=\"195\" cy=\"278\" r=\"10\" fill=\"#C69C4E\"/>\n    <line x1=\"195\" y1=\"222\" x2=\"195\" y2=\"334\" stroke=\"#C69C4E\" stroke-width=\"1.2\"/>\n    <line x1=\"139\" y1=\"278\" x2=\"251\" y2=\"278\" stroke=\"#C69C4E\" stroke-width=\"1.2\"/>\n    <line x1=\"155\" y1=\"238\" x2=\"235\" y2=\"318\" stroke=\"#C69C4E\" stroke-width=\"1.2\"/>\n    <line x1=\"235\" y1=\"238\" x2=\"155\" y2=\"318\" stroke=\"#C69C4E\" stroke-width=\"1.2\"/>\n    <path d=\"M125 268 L135 170 L245 170 L255 255 L210 268 Z\" fill=\"#2A211B\" stroke=\"#D9C39E\" stroke-width=\"1.4\"/>\n    <rect x=\"315\" y=\"112\" width=\"275\" height=\"218\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"452\" y=\"142\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">“오늘 그 말을 한 두 번째 사람이네”</text>\n    <line x1=\"340\" y1=\"155\" x2=\"565\" y2=\"155\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"452\" y=\"182\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">첫 번째 인물: 병원 화학 실험실 연구자</text>\n    <text x=\"452\" y=\"206\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">고민: 마음에 드는 방을 찾았으나</text>\n    <text x=\"452\" y=\"226\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">혼자 감당하기엔 집세가 너무 비쌈</text>\n    <text x=\"452\" y=\"256\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11.5\">두 번째 인물: 퇴역 군의관 왓슨 박사</text>\n    <text x=\"452\" y=\"278\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">목표: 적당한 가격의 편안한 공동 하숙</text>\n    <text x=\"452\" y=\"308\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">장소: 크라이테리언 바 → 홀본 식당</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"52\" y=\"96\" width=\"236\" height=\"38\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"170\" y=\"112\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">“널빤지처럼 마르고 개암 열매처럼 검다”</text>\n      <text x=\"170\" y=\"126\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">스탬퍼드조차 한눈에 알아본 열대 병색</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"326\" y=\"164\" width=\"252\" height=\"34\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"452\" y=\"179\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">성 바르톨로메오 병원 화학 실험실</text>\n      <text x=\"452\" y=\"193\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">이름보다 먼저 드러난 홈스의 거점</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"326\" y=\"242\" width=\"252\" height=\"34\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"452\" y=\"257\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">집세 절반 분담 · 완벽한 이해관계 일치</text>\n      <text x=\"452\" y=\"271\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">베이커 가 221B 입주의 직접적 계기</text>\n    </g>\n    \n</svg>",
-      "paragraphs": [
-        4,
-        2,
-        1,
-        2,
-        2,
-        2,
-        1,
-        2,
-        3
-      ],
-      "sentences": [
-        "바로 그 결심을 내린 바로 그날, 내가 크라이테리언 바에 서 있는데 누군가 내 어깨를 툭 쳤고, 뒤를 돌아보니 성 바르톨로메오 병원에서 내 밑에서 외과 조수로 일하던 젊은 스탬퍼드가 서 있었다.",
-        "런던이라는 거대한 황야 속에서 반가운 얼굴을 마주하는 것은 외로운 사내에게 참으로 기분 좋은 일이다.",
-        "예전 시절에 스탬퍼드는 나와 특별히 절친한 단짝은 아니었지만, 지금 나는 열렬한 반가움으로 그를 맞이했고, 그 역시 나를 만나 무척 기뻐하는 눈치였다.",
-        "기쁨이 넘친 나머지 나는 그에게 홀본 식당에서 함께 점심을 먹자고 청했고, 우리는 이륜 마차 한 대를 잡아타고 함께 출발했다.",
-        "붐비는 런던 거리를 덜컹거리며 달리는 마차 안에서 그가 노골적인 놀라움을 띤 채 물었다.",
-        "“대체 그동안 어떻게 지냈던 건가, 왓슨? 삐쩍 마른 널빤지처럼 변한 데다 개암나무 열매처럼 검게 그을렸잖나.”",
-        "나는 그에게 내가 겪은 모험담을 간략히 들려주었고, 그 이야기가 채 끝나기도 전에 우리는 목적지에 도착했다.",
-        "내 불운한 사연을 다 듣고 난 그가 동정 어린 어조로 말했다.",
-        "“안됐군, 이 사람! 그래서 지금은 뭘 하고 있나?”",
-        "“하숙집을 찾고 있네.” 내가 대답했다.",
-        "“적당한 가격에 편안한 방을 구할 수 있을지 그 문제를 해결해 보려고 애쓰는 중이야.”",
-        "“그거 참 기이한 일이군.” 내 동행이 말을 받았다.",
-        "“오늘 내게 똑같은 표현을 쓴 사람이 자네가 두 번째일세.”",
-        "“그럼 첫 번째 사람은 누구였나?” 내가 물었다.",
-        "“병원 위층 화학 실험실에서 연구하는 친구라네.",
-        "오늘 아침에도 자기가 봐 둔 근사한 방이 있는데 혼자 감당하기엔 집세가 너무 비싸서 반씩 나눌 사람을 구하지 못했다고 한탄하고 있었지.”",
-        "“이런 세상에!” 내가 소리쳤다.",
-        "“그 친구가 정말로 방과 비용을 함께 나눌 사람을 원한다면 내가 바로 적임자일세.",
-        "혼자 지내는 것보다는 동거인이 있는 편이 훨씬 낫겠어.”"
-      ],
-      "clues": [
-        {
-          "sentenceIndex": 5,
-          "overlayId": "ov1",
-          "obs": "‘삐쩍 마른 널빤지처럼 변하고 개암나무 열매처럼 검게 그을렸다’는 외모 묘사",
-          "inf": "본래 흰 피부의 영국인이 열대 지방 풍토병과 햇볕을 겪었음을 증명",
-          "conc": "후에 홈스가 왓슨의 얼굴과 손목 색깔 대비로 열대 귀환을 추리하는 객관적 근거",
-          "explain": "스탬퍼드의 직관적인 감탄사는 왓슨의 수척함과 열대 선탠이 타인의 눈에 얼마나 뚜렷하게 보였는지를 입증합니다."
-        },
-        {
-          "sentenceIndex": 14,
-          "overlayId": "ov2",
-          "obs": "‘병원 위층 화학 실험실에서 연구하는 친구’라는 스탬퍼드의 언급",
-          "inf": "일반 병동이나 강의실이 아닌 화학 실험실에 상주하는 비범한 연구자",
-          "conc": "셜록 홈스의 본거지와 과학적 성향이 최초로 드러나는 단서",
-          "explain": "홈스는 사교 클럽이나 하숙 소개소가 아니라 성 바르톨로메오 병원 화학 실험실에서 처음 그 존재가 드러납니다."
-        },
-        {
-          "sentenceIndex": 15,
-          "overlayId": "ov3",
-          "obs": "봐 둔 근사한 방의 집세가 혼자 감당하기 비싸 절반 나눌 사람을 찾음",
-          "inf": "베이커 가 221B 스위트룸 입주라는 물리적·경제적 퍼즐의 완성",
-          "conc": "두 사람의 우연한 만남이 공동 하숙 계약으로 직결되는 결정적 고리",
-          "explain": "홈스 역시 이미 베이커 가의 방을 점찍어 둔 상태였기에 두 사람의 필요는 단번에 맞아떨어집니다."
-        }
-      ],
-      "glossary": [
-        {
-          "term": "크라이테리언 바 (Criterion Bar)",
-          "desc": "런던 피카딜리 서커스에 1874년 개장한 화려한 빅토리아풍 레스토랑 겸 바입니다. 현재도 벽면에 홈스와 왓슨의 만남을 기념하는 명판이 걸려 있습니다."
-        },
-        {
-          "term": "성 바르톨로메오 병원 (St. Bartholomew's Hospital)",
-          "desc": "1123년 설립된 런던 스미스필드의 유서 깊은 대학병원으로, 흔히 애칭인 '바츠(Bart's)'로 불립니다. 왓슨의 모교이자 홈스가 화학 실험을 하던 곳입니다."
-        },
-        {
-          "term": "홀본 식당 (The Holborn)",
-          "desc": "런던 하이 홀본 거리에 있던 고급 식당으로, 크라이테리언 바에서 이륜 마차로 이동해 점심 식사를 나눈 장소입니다."
-        },
-        {
-          "term": "이륜 마차 (Hansom cab)",
-          "desc": "조지프 핸섬이 설계한 2인승 일두마차로, 마부가 뒤쪽 높은 좌석에 앉아 조종하며 런던 시내에서 가장 빠르고 흔하게 쓰이던 택시였습니다."
-        }
-      ]
-    },
-    {
-      "id": "1-3",
-      "code": "제1장 · 구간 1-3",
-      "partLabel": "제1부 제1장 · 셜록 홈스 씨",
-      "title": "홀본 식당의 와인잔 너머, 기이한 동거인 후보",
-      "question": "스탬퍼드가 와인잔 너머로 망설이며 들려준 이야기 속에서, 셜록 홈스가 ‘평범한 의대생이 아니라 기이한 목적을 향해 독학하는 괴짜 전문가’임을 드러내는 3문장을 찾아내십시오.",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제3도 · 홀본 식당의 와인잔 너머, 기이한 동거인 후보</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">체계적인 의학 수업 대신 기벽과 특이 지식을 쌓아 올린 사내</text>\n\n  \n    <path d=\"M155 135 L215 135 L205 195 C202 212, 168 212, 165 195 Z\" fill=\"#7A1820\" stroke=\"#E8C77B\" stroke-width=\"1.6\"/>\n    <line x1=\"185\" y1=\"208\" x2=\"185\" y2=\"275\" stroke=\"#E8C77B\" stroke-width=\"2\"/>\n    <ellipse cx=\"185\" cy=\"276\" rx=\"34\" ry=\"7\" fill=\"none\" stroke=\"#E8C77B\" stroke-width=\"1.8\"/>\n    <rect x=\"285\" y=\"102\" width=\"305\" height=\"236\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"437\" y=\"130\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"14\" font-weight=\"700\">스탬퍼드가 전한 ‘셜록 홈스’ 인물평</text>\n    <line x1=\"310\" y1=\"143\" x2=\"565\" y2=\"143\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"437\" y=\"168\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">• 정식 의대생 아님 (체계적 의학 강좌 미수강)</text>\n    <text x=\"437\" y=\"193\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">• 해부학에 정통하며 일류 화학 실력을 갖춤</text>\n    <text x=\"437\" y=\"218\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">• 교수들도 놀랄 만큼 기이하고 잡다한 지식 축적</text>\n    <text x=\"437\" y=\"243\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">• 속내를 쉽게 드러내지 않으나 흥미가 동하면 다변</text>\n    <text x=\"437\" y=\"268\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">• 몇 주씩 실험실에 안 오거나 아침부터 밤까지 몰두</text>\n    <text x=\"437\" y=\"305\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">왓슨의 희망 조건: 조용하고 학구적인 습관의 동거인</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"44\" y=\"294\" width=\"222\" height=\"38\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"155\" y=\"310\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">“자네는 아직 셜록 홈스를 몰라서 그래”</text>\n      <text x=\"155\" y=\"324\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">작품 사상 처음으로 불린 이름</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"300\" y=\"154\" width=\"275\" height=\"34\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"437\" y=\"169\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">해부학 + 일류 화학 + 비체계적 특이 지식</text>\n      <text x=\"437\" y=\"183\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">학위가 아닌 범죄 수사에 특화된 실용 학문</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"300\" y=\"252\" width=\"275\" height=\"34\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"437\" y=\"267\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">극단적 몰입과 방치의 불규칙 리듬</text>\n      <text x=\"437\" y=\"281\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">사건 유무에 따라 급변하는 홈스의 생활 패턴</text>\n    </g>\n    \n</svg>",
+      "title": "홀본 식당의 와인잔 너머, 기이한 동거인과 병원 골목길의 경고",
+      "question": "스탬퍼드가 들려준 증언 속에서, 셜록 홈스가 ‘평범한 의대생이 아니라 범죄 수사를 위해 독학한 괴짜 전문가’이며 ‘순수한 검증을 위해 독극물과 시신 타격마저 서슴지 않는 냉혈한 탐구자’임을 입증하는 4문장을 찾아내십시오.",
+      "maxInk": 6,
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제2도 · 홀본 식당의 인물평과 병원 골목길의 냉혈한 실험</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">정식 의대생이 아닌 독학 전문가와 해부실 시신 검증 일화</text>\n\n  \n    <path d=\"M85 335 L85 165 C85 118, 225 118, 225 165 L225 335 Z\" fill=\"#2B231D\" stroke=\"#C69C4E\" stroke-width=\"1.5\"/>\n    <line x1=\"125\" y1=\"280\" x2=\"195\" y2=\"185\" stroke=\"#D9C39E\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n    <rect x=\"142\" y=\"245\" width=\"38\" height=\"58\" rx=\"5\" fill=\"#3D161A\" stroke=\"#E63946\" stroke-width=\"1.4\"/>\n    <text x=\"161\" y=\"278\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"700\">알칼로이드</text>\n    <rect x=\"265\" y=\"102\" width=\"335\" height=\"236\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"432\" y=\"130\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">스탬퍼드가 증언한 ‘셜록 홈스’의 기벽</text>\n    <line x1=\"285\" y1=\"143\" x2=\"580\" y2=\"143\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"432\" y=\"168\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 정식 의학 강좌 미수강 · 해부학과 일류 화학 실력</text>\n    <text x=\"432\" y=\"192\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 교수들도 놀랄 만큼 기이하고 동떨어진 특수 지식</text>\n    <text x=\"432\" y=\"218\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">• 효과 검증을 위해 식물성 알칼로이드 직접 투여 가능</text>\n    <text x=\"432\" y=\"244\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">• 사후 멍 형성 검증을 위해 해부실 시신을 몽둥이로 구타</text>\n    <text x=\"432\" y=\"274\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">성 바르톨로메오 병원 별관 옆문 → 흰 회반죽 복도 → 실험실</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"278\" y=\"152\" width=\"308\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"432\" y=\"172\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">비체계적 해부학 + 일류 화학 (면허가 아닌 수사 목적)</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"278\" y=\"186\" width=\"308\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"432\" y=\"206\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">교수들도 놀랄 기이하고 동떨어진 특수 범죄 지식</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"278\" y=\"220\" width=\"308\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"432\" y=\"240\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">식물성 알칼로이드 투여 실험 · 냉철한 독극물 탐구</text>\n    </g>\n    <g id=\"ov4\" class=\"forensic-layer\">\n      <rect x=\"44\" y=\"292\" width=\"250\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"169\" y=\"308\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">해부실 시신 몽둥이 타격 검증 실험</text>\n      <text x=\"169\" y=\"322\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">생전 폭행과 사후 피하출혈 감별 법의학</text>\n    </g>\n    \n</svg>",
       "paragraphs": [
         3,
         1,
@@ -200,7 +155,19 @@ window.SHERLOCK_CHAPTERS[1] = {
         1,
         5,
         3,
-        1
+        1,
+        1,
+        3,
+        1,
+        2,
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3
       ],
       "sentences": [
         "젊은 스탬퍼드는 와인잔 너머로 다소 묘한 눈빛을 띠며 나를 바라보았다.",
@@ -224,68 +191,7 @@ window.SHERLOCK_CHAPTERS[1] = {
         "“실험실에 가 보면 틀림없이 있을 걸세.” 내 동행이 대답했다.",
         "“그 친구는 몇 주씩이나 그곳에 발길을 뚝 끊거나, 아니면 아침부터 밤까지 거기 틀어박혀 연구만 하거든.",
         "자네가 원한다면 점심을 마친 뒤에 함께 마차를 타고 들러 보지.”",
-        "“좋아, 그렇게 하세.” 내가 대답했고, 이후 대화는 다른 화제로 흘러갔다."
-      ],
-      "clues": [
-        {
-          "sentenceIndex": 9,
-          "overlayId": "ov2",
-          "obs": "해부학에 정통하고 일류 화학 실력을 갖췄으나 정식 의학 강좌는 수강한 적 없음",
-          "inf": "의사 면허 취득이 아니라 오직 범죄 수사에 필요한 도구만 골라 익힘",
-          "conc": "‘자문 탐정’이라는 전무후무한 직업을 위해 설계된 비정통 지식 체계",
-          "explain": "홈스의 지식은 학위를 위한 것이 아니라 철저히 사건 해결이라는 실용적 목적에만 집중되어 있음을 보여 줍니다."
-        },
-        {
-          "sentenceIndex": 10,
-          "overlayId": "ov1",
-          "obs": "산만하고 기벽이 넘치지만 교수들도 놀랄 만큼 기이하고 동떨어진 지식을 축적함",
-          "inf": "독극물, 토양, 범죄사 등 일반 학계에서 다루지 않는 특수 분야의 대가",
-          "conc": "범인의 흔적을 읽어 내는 압도적 전문성의 원천",
-          "explain": "다음 장에서 왓슨이 작성하는 ‘셜록 홈스 — 그의 한계’ 목록의 배경이 되는 핵심 단서입니다."
-        },
-        {
-          "sentenceIndex": 19,
-          "overlayId": "ov3",
-          "obs": "몇 주씩 발길을 끊거나 아침부터 밤까지 실험실에 틀어박혀 연구하는 극단적 패턴",
-          "inf": "사건이 없을 때의 무기력함과 단서를 잡았을 때의 초인적 몰입의 대비",
-          "conc": "셜록 홈스 특유의 조울적 연구 리듬을 예고하는 단서",
-          "explain": "평소에는 긴의자에 누워 침묵하다가도 사건이 터지면 사냥개처럼 돌변하는 홈스의 성격을 미리 드러냅니다."
-        }
-      ],
-      "glossary": [
-        {
-          "term": "셜록 홈스의 첫 이름 언급",
-          "desc": "원작 소설에서 '셜록 홈스(Sherlock Holmes)'라는 이름이 독자 앞에 처음 등장하는 바로 그 장면입니다."
-        },
-        {
-          "term": "비체계적 해부학 (Accurate, but unsystematic)",
-          "desc": "임상 진료용 전신 의학이 아니라, 타살·자살 감별, 골절, 독극물 작용, 사후 변화 등 범죄 감식에 필요한 영역만 깊이 파고든 지식을 뜻합니다."
-        }
-      ]
-    },
-    {
-      "id": "1-4",
-      "code": "제1장 · 구간 1-4",
-      "partLabel": "제1부 제1장 · 셜록 홈스 씨",
-      "title": "병원 골목길의 경고와 해부실의 몽둥이",
-      "question": "스탬퍼드가 공동 하숙의 책임을 회피하려 할 만큼 두려워한 ‘홈스의 냉혈한 과학적 기벽’을 증명하는 충격적 일화 2가지와, 두 사람이 들어선 병원 건물의 3번째 단서를 찾아내십시오.",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제4도 · 병원 골목길의 경고와 해부실의 몽둥이 실험</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">성 바르톨로메오 병원 옆문과 흰 회반죽 벽의 긴 복도</text>\n\n  \n    <path d=\"M95 340 L95 160 C95 110, 245 110, 245 160 L245 340 Z\" fill=\"#2B231D\" stroke=\"#C69C4E\" stroke-width=\"1.5\"/>\n    <path d=\"M125 340 L125 180 C125 145, 215 145, 215 180 L215 340 Z\" fill=\"#181310\" stroke=\"#8C7355\" stroke-width=\"1\"/>\n    <line x1=\"335\" y1=\"285\" x2=\"465\" y2=\"145\" stroke=\"#D9C39E\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <rect x=\"495\" y=\"185\" width=\"46\" height=\"72\" rx=\"6\" fill=\"#3D161A\" stroke=\"#E63946\" stroke-width=\"1.5\"/>\n    <rect x=\"507\" y=\"171\" width=\"22\" height=\"14\" fill=\"#C69C4E\"/>\n    <text x=\"518\" y=\"225\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"700\">알칼로이드</text>\n    <text x=\"445\" y=\"315\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">좁은 골목 → 작은 옆문 → 돌계단 → 긴 복도 → 아치형 통로</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"295\" y=\"96\" width=\"295\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"442\" y=\"112\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">냉혈한 탐구심 · 식물성 알칼로이드 실험</text>\n      <text x=\"442\" y=\"126\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">악의가 아닌 순수한 효과 검증을 위한 독극물 연구</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"295\" y=\"266\" width=\"295\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"442\" y=\"282\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">해부실 시신을 몽둥이로 구타한 법의학 검증</text>\n      <text x=\"442\" y=\"296\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">사후 멍(피하출혈) 형성 여부 판별 실험</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"48\" y=\"195\" width=\"235\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"165\" y=\"211\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">왓슨에게 익숙한 모교 병원 별관 구조</text>\n      <text x=\"165\" y=\"225\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">안내 없이도 찾아가는 성 바르톨로메오 병동</text>\n    </g>\n    \n</svg>",
-      "paragraphs": [
-        1,
-        3,
-        1,
-        2,
-        5,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        3
-      ],
-      "sentences": [
+        "“좋아, 그렇게 하세.” 내가 대답했고, 이후 대화는 다른 화제로 흘러갔다.",
         "홀본 식당을 나와 병원으로 발걸음을 옮기는 동안, 스탬퍼드는 내가 동거인으로 삼으려는 신사에 관해 몇 가지 세부 사항을 더 들려주었다.",
         "“나중에 그 친구와 마음이 맞지 않더라도 내 탓은 하지 말게.” 그가 말했다.",
         "“나도 실험실에서 가끔 마주치며 아는 정도일 뿐이니까.",
@@ -313,29 +219,45 @@ window.SHERLOCK_CHAPTERS[1] = {
         {
           "sentenceIndex": 9,
           "overlayId": "ov1",
+          "obs": "해부학에 정통하고 일류 화학 실력을 갖췄으나 정식 의학 강좌는 수강한 적 없음",
+          "inf": "의사 면허 취득이 아니라 오직 범죄 수사에 필요한 도구만 골라 익힘",
+          "conc": "‘자문 탐정’이라는 전무후무한 직업을 위해 설계된 비정통 지식 체계",
+          "explain": "홈스의 지식은 학위를 위한 것이 아니라 철저히 사건 해결이라는 실용적 목적에만 집중되어 있음을 보여 줍니다."
+        },
+        {
+          "sentenceIndex": 10,
+          "overlayId": "ov2",
+          "obs": "산만하고 기벽이 넘치지만 교수들도 놀랄 만큼 기이하고 동떨어진 지식을 축적함",
+          "inf": "독극물, 토양, 범죄사 등 일반 학계에서 다루지 않는 특수 분야의 대가",
+          "conc": "범인의 흔적을 읽어 내는 압도적 전문성의 원천",
+          "explain": "다음 장에서 왓슨이 작성하는 ‘셜록 홈스 — 그의 한계’ 목록의 배경이 되는 핵심 단서입니다."
+        },
+        {
+          "sentenceIndex": 31,
+          "overlayId": "ov3",
           "obs": "악의가 아니라 순수한 효과 검증을 위해 친구에게 식물성 알칼로이드를 먹일 수 있다는 일화",
           "inf": "감정이나 도덕적 통념보다 사실의 인과 검증을 최우선에 두는 냉철한 사고",
           "conc": "독살 사건의 증상과 치사 속도를 즉석에서 판별하는 법의학 감식력의 기반",
           "explain": "스탬퍼드는 기행으로 여겼지만, 실제로는 독극물 살인 사건에서 독의 정체를 꿰뚫는 실전 연구였습니다."
         },
         {
-          "sentenceIndex": 16,
-          "overlayId": "ov2",
-          "obs": "사후에 멍이 어느 정도 생길 수 있는지 검증하려 해부실 시신을 몽둥이로 두드림",
+          "sentenceIndex": 38,
+          "overlayId": "ov4",
+          "obs": "사람이 죽은 뒤에 멍이 어느 정도까지 생길 수 있는지 검증하려 해부실 시신을 몽둥이로 두드림",
           "inf": "시신에 남은 외상이 생전 폭행인지 사후 운반 중 충격인지 구별하는 법의학 실험",
           "conc": "현장 시신의 상처와 혈흔의 시점을 역추적하는 탐정 감식의 핵심 기술",
           "explain": "현대 법의학에서도 매우 중요한 ‘생활반응(생전 손상과 사후 손상의 구별)’을 스스로 실험으로 증명한 장면입니다."
-        },
-        {
-          "sentenceIndex": 20,
-          "overlayId": "ov3",
-          "obs": "왓슨이 안내 없이도 차가운 돌계단과 회반죽 벽 복도를 지나 실험실 통로를 찾아감",
-          "inf": "성 바르톨로메오 병원에서 수련했던 왓슨의 모교 지리 숙지",
-          "conc": "두 인물이 같은 학문적 토양 위에서 자연스럽게 결합하는 공간적 연결고리",
-          "explain": "왓슨의 의학적 배경이 홈스의 과학적 수사를 기록하고 보조할 수 있는 든든한 토대임을 보여 줍니다."
         }
       ],
       "glossary": [
+        {
+          "term": "셜록 홈스의 첫 이름 언급",
+          "desc": "원작 소설에서 '셜록 홈스(Sherlock Holmes)'라는 이름이 독자 앞에 처음 등장하는 바로 그 장면입니다."
+        },
+        {
+          "term": "비체계적 해부학 (Accurate, but unsystematic)",
+          "desc": "임상 진료용 전신 의학이 아니라, 타살·자살 감별, 골절, 독극물 작용, 사후 변화 등 범죄 감식에 필요한 영역만 깊이 파고든 지식을 뜻합니다."
+        },
         {
           "term": "식물성 알칼로이드 (Vegetable alkaloid)",
           "desc": "스트리크닌, 아트로핀(벨라도나), 모르핀, 아코니틴 등 식물에서 추출되는 질소 함유 유기 화합물로, 소량으로도 강력한 생리·독성 반응을 일으킵니다."
@@ -347,13 +269,13 @@ window.SHERLOCK_CHAPTERS[1] = {
       ]
     },
     {
-      "id": "1-5",
-      "code": "제1장 · 구간 1-5",
+      "id": "1-3",
+      "code": "제1장 · 구간 1-3",
       "partLabel": "제1부 제1장 · 셜록 홈스 씨",
       "title": "붉은 시약의 환호와 백만 분의 일의 증명",
-      "question": "실험실에서 첫 대면한 셜록 홈스가 ‘초면의 왓슨에게 던진 충격적 첫추리’와, ‘기존 법의학 검사의 한계를 완전히 뒤엎은 새 혈흔 시약의 핵심 성능’을 담은 3문장을 찾아내십시오.",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제5도 · 화학 실험실의 환호와 100만 분의 1 혈흔 시약</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">“찾았네! 찾았어! 헤모글로빈에만 반응해 침전하는 시약이라네!”</text>\n\n  \n    <rect x=\"135\" y=\"145\" width=\"76\" height=\"145\" rx=\"8\" fill=\"#2A221B\" stroke=\"#D9C39E\" stroke-width=\"1.6\"/>\n    <rect x=\"139\" y=\"195\" width=\"68\" height=\"91\" fill=\"#6E1D22\" fill-opacity=\"0.78\"/>\n    <ellipse cx=\"173\" cy=\"281\" rx=\"28\" ry=\"5\" fill=\"#3B1410\"/>\n    <text x=\"173\" y=\"232\" text-anchor=\"middle\" fill=\"#FFE6D6\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\">마호가니빛 침전</text>\n    <rect x=\"275\" y=\"108\" width=\"315\" height=\"225\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"432\" y=\"136\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"14\" font-weight=\"700\">‘셜록 홈스 시약’ 법의학 실험 기록</text>\n    <line x1=\"300\" y1=\"149\" x2=\"565\" y2=\"149\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"432\" y=\"176\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">1. 첫 대면 악수 직후: “아프가니스탄에 다녀오셨군요”</text>\n    <text x=\"432\" y=\"202\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">2. 물 1리터 + 혈액 1방울 = 100만 분의 1 희석액</text>\n    <text x=\"432\" y=\"228\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">3. 백색 결정 + 투명 용액 → 갈색 가루 즉시 침전</text>\n    <text x=\"432\" y=\"254\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">4. 구아이아쿰법·현미경 혈구 검사의 한계 극복</text>\n    <text x=\"432\" y=\"280\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11.5\">5. 수개월 묵은 갈색 얼룩(혈흔·흙·녹·과일) 완벽 판별</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"292\" y=\"156\" width=\"282\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"433\" y=\"176\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">초면 첫마디 통찰: “아프가니스탄에 다녀오셨군요”</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"44\" y=\"298\" width=\"215\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"151\" y=\"314\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">100만 분의 1 농도 반응 성공</text>\n      <text x=\"151\" y=\"328\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">육안으로 맹물 같은 시료에서 혈흔 검출</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"292\" y=\"236\" width=\"282\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"433\" y=\"256\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">오래된 혈흔 판별 · 수백 명 범죄자 검거 열쇠</text>\n    </g>\n    \n</svg>",
+      "question": "실험실에서 첫 대면한 셜록 홈스가 ‘초면의 왓슨에게 던진 충격적 첫추리’와, ‘기존 법의학 검사의 한계를 완전히 뒤엎은 새 혈흔 시약의 핵심 성능’을 입증하는 4문장을 찾아내십시오.",
+      "maxInk": 6,
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제3도 · 화학 실험실의 환호와 100만 분의 1 혈흔 시약</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">“헤모글로빈에 의해서만 침전되고, 다른 어떤 물질에도 반응하지 않는 시약이라네!”</text>\n\n  \n    <rect x=\"105\" y=\"140\" width=\"76\" height=\"150\" rx=\"8\" fill=\"#2A221B\" stroke=\"#D9C39E\" stroke-width=\"1.6\"/>\n    <rect x=\"109\" y=\"192\" width=\"68\" height=\"94\" fill=\"#6E1D22\" fill-opacity=\"0.78\"/>\n    <ellipse cx=\"143\" cy=\"281\" rx=\"28\" ry=\"5\" fill=\"#3B1410\"/>\n    <text x=\"143\" y=\"232\" text-anchor=\"middle\" fill=\"#FFE6D6\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"700\">마호가니빛 침전</text>\n    <rect x=\"245\" y=\"102\" width=\"350\" height=\"236\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"420\" y=\"130\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"14\" font-weight=\"700\">‘셜록 홈스 시약’ 법의학 실험 기록</text>\n    <line x1=\"265\" y1=\"143\" x2=\"575\" y2=\"143\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"420\" y=\"170\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">1. 헤모글로빈에만 특이적으로 침전하는 신규 시약</text>\n    <text x=\"420\" y=\"196\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">2. 초면 악수 직후: “아프가니스탄에 다녀오셨군요”</text>\n    <text x=\"420\" y=\"222\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">3. 물 1리터 + 혈액 1방울 = 100만 분의 1 희석액</text>\n    <text x=\"420\" y=\"248\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11.5\">4. 구아이아쿰법·현미경 혈구 검사의 한계 극복</text>\n    <text x=\"420\" y=\"274\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11.5\">5. 수개월 묵은 갈색 얼룩(피·흙·녹·과일) 완벽 판별</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"260\" y=\"152\" width=\"320\" height=\"30\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"420\" y=\"171\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">헤모글로빈 전용 침전 반응 (타 물질 위양성 차단)</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"260\" y=\"184\" width=\"320\" height=\"30\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"420\" y=\"203\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">초면 통찰: “아프가니스탄에 다녀오셨군요, 보아하니”</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"42\" y=\"296\" width=\"205\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"144\" y=\"312\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">100만 분의 1 농도 검출 성공</text>\n      <text x=\"144\" y=\"326\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">맹물 같은 1리터 시료에서 갈색 침전</text>\n    </g>\n    <g id=\"ov4\" class=\"forensic-layer\">\n      <rect x=\"260\" y=\"256\" width=\"320\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"420\" y=\"276\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">오래된 혈흔과 새 혈흔 모두 판별 · 미제 사건 해결 열쇠</text>\n    </g>\n    \n</svg>",
       "paragraphs": [
         3,
         3,
@@ -419,28 +341,36 @@ window.SHERLOCK_CHAPTERS[1] = {
       ],
       "clues": [
         {
-          "sentenceIndex": 9,
+          "sentenceIndex": 5,
           "overlayId": "ov1",
+          "obs": "헤모글로빈에 의해서만 침전되고 다른 어떤 물질에도 반응하지 않는 시약 발견",
+          "inf": "녹물·흙·과일즙 등 혈흔과 혼동되기 쉬운 물질과의 위양성 반응 원천 차단",
+          "conc": "용의자의 변명을 무너뜨리는 절대적 법의학 혈흔 판별법 확립",
+          "explain": "기존 구아이아쿰 검사법이 다른 유기물이나 녹에도 반응하던 결정적 약점을 완전히 해결한 화학적 돌파구입니다."
+        },
+        {
+          "sentenceIndex": 9,
+          "overlayId": "ov2",
           "obs": "악수 직후 초면의 왓슨에게 ‘아프가니스탄에 다녀오셨군요, 보아하니’라고 단언",
           "inf": "의사적 풍모·군인의 자세·검게 탄 얼굴과 흰 손목·왼쪽 어깨 부상을 1초 만에 결합",
           "conc": "관찰과 연역 추론이 결합된 셜록 홈스의 첫 번째 시범",
           "explain": "이 한 마디는 왓슨의 호기심을 완전히 사로잡아, 훗날 홈스의 사건 기록자가 되게 만드는 운명적 출발점입니다."
         },
         {
-          "sentenceIndex": 21,
-          "overlayId": "ov2",
+          "sentenceIndex": 22,
+          "overlayId": "ov3",
           "obs": "혈액 비율이 100만 분의 1에 불과한 맹물 같은 혼합액에서 침전 반응 유도",
           "inf": "육안이나 세탁으로 지워진 극미량의 혈흔까지 검출 가능한 초고감도 반응",
-          "conc": "완전범죄를 기도한 범인의 흔적을 추적할 화학적 돌파구",
+          "conc": "완전범죄를 기도한 범인의 흔적을 추적할 정밀 검출 능력",
           "explain": "겉보기에 순수한 물과 다름없는 1리터 용액에서 갈색 침전물을 뽑아내는 정밀도를 보여 줍니다."
         },
         {
-          "sentenceIndex": 31,
-          "overlayId": "ov3",
+          "sentenceIndex": 32,
+          "overlayId": "ov4",
           "obs": "몇 시간만 지나도 무용지물인 기존 검사법과 달리 오래된 혈흔과 새 혈흔 모두에 작동",
-          "inf": "수개월이 지난 용의자의 의복 얼룩(피·흙·녹·과일 즙)을 정확히 감별",
-          "conc": "시간이 흐른 미제 사건의 알리바이를 무너뜨리는 결정적 법의학 무기",
-          "explain": "홈스의 연구는 순수 학문이 아니라 범인을 교수대에 세우기 위한 실전 무기임을 천명하는 대목입니다."
+          "inf": "수개월이 지난 용의자의 의복 얼룩을 정확히 감별해 사후 알리바이 격파",
+          "conc": "시간이 흐른 미제 사건의 진범을 교수대에 세우는 실전 법의학 무기",
+          "explain": "홈스의 연구는 순수 학문이 아니라 범인을 검거하기 위한 실전 무기임을 천명하는 대목입니다."
         }
       ],
       "glossary": [
@@ -459,13 +389,13 @@ window.SHERLOCK_CHAPTERS[1] = {
       ]
     },
     {
-      "id": "1-6",
-      "code": "제1장 · 구간 1-6",
+      "id": "1-4",
+      "code": "제1장 · 구간 1-4",
       "partLabel": "제1부 제1장 · 셜록 홈스 씨",
-      "title": "범죄 연대기, 베이커 가의 약속과 작별",
-      "question": "실험을 마친 홈스가 ‘살아 있는 범죄 백과사전이자 위험한 독극물 연구자’임을 드러내는 물증 2가지와, 스탬퍼드가 작별 인사와 함께 남긴 ‘관계 역전의 복선’ 1문장을 찾아내십시오.",
-      "maxInk": 5,
-      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제6도 · 베이커 가 공동 입주 약속과 호텔로 향하는 작별</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">반창고 투성이 손, 서로의 결점 고백, 그리고 알렉산더 포프의 경구</text>\n\n  \n    <rect x=\"65\" y=\"112\" width=\"250\" height=\"220\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"190\" y=\"138\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">상호 결점 공개 문답</text>\n    <line x1=\"85\" y1=\"150\" x2=\"295\" y2=\"150\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"190\" y=\"176\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 홈스: 독한 담배, 화학 실험, 며칠간 침묵</text>\n    <text x=\"190\" y=\"200\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"11\">• 왓슨: 불독 한 마리, 예민한 신경, 늦잠, 게으름</text>\n    <text x=\"190\" y=\"224\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">• 합의: 내일 정오에 만나 베이커 가 방 계약</text>\n    <text x=\"190\" y=\"256\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">거론된 미제 살인: 폰 비쇼프·메이슨·뮬러·르페브르·샘슨</text>\n    <rect x=\"335\" y=\"112\" width=\"255\" height=\"220\" rx=\"8\" fill=\"#241C16\" stroke=\"#B81D24\" stroke-width=\"1.4\"/>\n    <text x=\"462\" y=\"144\" text-anchor=\"middle\" fill=\"#FF8A93\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">스탬퍼드의 작별 예언</text>\n    <text x=\"462\" y=\"182\" text-anchor=\"middle\" fill=\"#FFF8EE\" font-family=\"serif\" font-size=\"12.5\">“인간이 탐구해야 할</text>\n    <text x=\"462\" y=\"204\" text-anchor=\"middle\" fill=\"#FFF8EE\" font-family=\"serif\" font-size=\"12.5\">가장 적절한 대상은 인간이지.”</text>\n    <line x1=\"360\" y1=\"224\" x2=\"565\" y2=\"224\" stroke=\"#B81D24\" stroke-opacity=\"0.45\"/>\n    <text x=\"462\" y=\"254\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">“그는 골치 아픈 수수께끼일 걸세.</text>\n    <text x=\"462\" y=\"276\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">자네가 그를 연구하는 것보다</text>\n    <text x=\"462\" y=\"298\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">그가 자네를 더 많이 알아낼 걸세.”</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"65\" y=\"268\" width=\"250\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"190\" y=\"284\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">반창고 투성이 손 · 강산 변색 흔적</text>\n      <text x=\"190\" y=\"298\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">독극물과 시약을 수시로 다루는 실전 증거</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"65\" y=\"158\" width=\"250\" height=\"32\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"190\" y=\"178\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">‘걸어 다니는 범죄 달력’ · 유럽·미국 사건 정통</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"342\" y=\"236\" width=\"241\" height=\"72\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"462\" y=\"256\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">역전된 관찰자 관계의 복선</text>\n      <text x=\"462\" y=\"274\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">왓슨이 홈스를 탐구하려 했으나</text>\n      <text x=\"462\" y=\"290\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">이미 홈스는 왓슨의 과거를 꿰뚫어 봄</text>\n    </g>\n    \n</svg>",
+      "title": "범죄 연대기, 베이커 가의 약속과 호텔로 향하는 작별",
+      "question": "실험을 마친 홈스가 ‘살아 있는 범죄 백과사전이자 위험한 독극물 연구자’임을 드러내는 물증 3가지와, 스탬퍼드가 작별 인사와 함께 남긴 ‘관계 역전의 복선’ 1문장을 찾아내십시오.",
+      "maxInk": 6,
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#281F18\"/>\n      <stop offset=\"100%\" stop-color=\"#140F0C\"/>\n    </linearGradient>\n    <pattern id=\"crossHatch\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(35)\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"#D9C39E\" stroke-width=\"0.6\" stroke-opacity=\"0.12\"/>\n      <line x1=\"0\" y1=\"4\" x2=\"8\" y2=\"4\" stroke=\"#D9C39E\" stroke-width=\"0.5\" stroke-opacity=\"0.09\"/>\n    </pattern>\n  </defs>\n  <rect width=\"640\" height=\"400\" fill=\"url(#bgGrad)\"/>\n  <rect width=\"640\" height=\"400\" fill=\"url(#crossHatch)\"/>\n  <rect x=\"12\" y=\"12\" width=\"616\" height=\"376\" rx=\"8\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"1.6\" stroke-opacity=\"0.65\"/>\n  <rect x=\"18\" y=\"18\" width=\"604\" height=\"364\" rx=\"5\" fill=\"none\" stroke=\"#C69C4E\" stroke-width=\"0.7\" stroke-opacity=\"0.35\"/>\n\n  <rect x=\"34\" y=\"26\" width=\"572\" height=\"42\" rx=\"6\" fill=\"#17120E\" stroke=\"#C69C4E\" stroke-width=\"1\"/>\n  <text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"Noto Serif KR, Batang, serif\" font-size=\"14\" font-weight=\"700\">제4도 · 범죄 연대기, 베이커 가의 약속과 스탬퍼드의 작별</text>\n  <text x=\"320\" y=\"61\" text-anchor=\"middle\" fill=\"#C4B094\" font-family=\"sans-serif\" font-size=\"10.5\">반창고 투성이 손, 상호 결점 고백, 그리고 역전된 관찰자 구도</text>\n\n  \n    <rect x=\"55\" y=\"106\" width=\"265\" height=\"228\" rx=\"8\" fill=\"#1E1813\" stroke=\"#C69C4E\" stroke-width=\"1.3\"/>\n    <text x=\"187\" y=\"132\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">범죄 연대기와 상호 결점 문답</text>\n    <line x1=\"75\" y1=\"144\" x2=\"300\" y2=\"144\" stroke=\"#C69C4E\" stroke-opacity=\"0.35\"/>\n    <text x=\"187\" y=\"168\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"10.8\">• 유럽·미국 미제 살인 20여 건 즉시 인용</text>\n    <text x=\"187\" y=\"191\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"10.8\">• 손 전체의 반창고와 독한 산성 용액 변색</text>\n    <text x=\"187\" y=\"214\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"10.8\">• 홈스 결점: 독한 담배·화학 실험·며칠간 침묵</text>\n    <text x=\"187\" y=\"237\" text-anchor=\"middle\" fill=\"#DFD2BE\" font-family=\"sans-serif\" font-size=\"10.8\">• 왓슨 결점: 불독·예민한 신경·늦잠·게으름</text>\n    <text x=\"187\" y=\"264\" text-anchor=\"middle\" fill=\"#E8C77B\" font-family=\"sans-serif\" font-size=\"11\">• 합의: 내일 정오 베이커 가 스위트룸 계약</text>\n    <rect x=\"335\" y=\"106\" width=\"255\" height=\"228\" rx=\"8\" fill=\"#241C16\" stroke=\"#B81D24\" stroke-width=\"1.4\"/>\n    <text x=\"462\" y=\"138\" text-anchor=\"middle\" fill=\"#FF8A93\" font-family=\"serif\" font-size=\"13.5\" font-weight=\"700\">스탬퍼드의 작별 예언</text>\n    <text x=\"462\" y=\"174\" text-anchor=\"middle\" fill=\"#FFF8EE\" font-family=\"serif\" font-size=\"12.5\">“인간이 탐구해야 할</text>\n    <text x=\"462\" y=\"196\" text-anchor=\"middle\" fill=\"#FFF8EE\" font-family=\"serif\" font-size=\"12.5\">가장 적절한 대상은 인간이지.”</text>\n    <line x1=\"360\" y1=\"216\" x2=\"565\" y2=\"216\" stroke=\"#B81D24\" stroke-opacity=\"0.45\"/>\n    <text x=\"462\" y=\"246\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">“그는 만만찮은 난제일 걸세.</text>\n    <text x=\"462\" y=\"268\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">자네가 그에 대해 알아내는 것보다</text>\n    <text x=\"462\" y=\"290\" text-anchor=\"middle\" fill=\"#F3D999\" font-family=\"sans-serif\" font-size=\"11.5\">그가 자네에 대해 더 많이 알아낼 거야.”</text>\n    \n  \n    <g id=\"ov1\" class=\"forensic-layer\">\n      <rect x=\"62\" y=\"152\" width=\"251\" height=\"30\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"187\" y=\"171\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">‘걸어 다니는 범죄 달력’ · 국제 미제 사건 정통</text>\n    </g>\n    <g id=\"ov2\" class=\"forensic-layer\">\n      <rect x=\"62\" y=\"184\" width=\"251\" height=\"30\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"187\" y=\"203\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">반창고 투성이 손 · 독극물과 강산 실험의 실증</text>\n    </g>\n    <g id=\"ov3\" class=\"forensic-layer\">\n      <rect x=\"62\" y=\"280\" width=\"251\" height=\"36\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"187\" y=\"296\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">며칠간 침묵과 바이올린 연주 · 극단적 집중 기질</text>\n      <text x=\"187\" y=\"310\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">사건 해결을 위한 홈스 고유의 사색 방식</text>\n    </g>\n    <g id=\"ov4\" class=\"forensic-layer\">\n      <rect x=\"342\" y=\"232\" width=\"241\" height=\"72\" rx=\"5\" fill=\"#7A0E14\" stroke=\"#FF8A93\" stroke-width=\"1.2\"/>\n      <text x=\"462\" y=\"252\" text-anchor=\"middle\" fill=\"#FFF\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"700\">역전된 관찰자 구도의 복선</text>\n      <text x=\"462\" y=\"270\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">왓슨이 홈스를 탐구하려 했으나</text>\n      <text x=\"462\" y=\"286\" text-anchor=\"middle\" fill=\"#FFD6D8\" font-family=\"sans-serif\" font-size=\"10\">이미 홈스는 왓슨의 과거를 꿰뚫어 봄</text>\n    </g>\n    \n</svg>",
       "paragraphs": [
         1,
         1,
@@ -543,7 +473,7 @@ window.SHERLOCK_CHAPTERS[1] = {
       "clues": [
         {
           "sentenceIndex": 3,
-          "overlayId": "ov2",
+          "overlayId": "ov1",
           "obs": "프랑크푸르트·브래드퍼드·몽펠리에·뉴올리언스의 미제 살인 사건들을 줄줄이 열거",
           "inf": "영국뿐 아니라 유럽 대륙과 미국의 범죄 기록까지 통달한 방대한 범죄학 데이터",
           "conc": "기존 형사들이 놓친 사건 패턴을 과거 사례와 대조하는 홈스식 데이터베이스",
@@ -551,15 +481,23 @@ window.SHERLOCK_CHAPTERS[1] = {
         },
         {
           "sentenceIndex": 10,
-          "overlayId": "ov1",
+          "overlayId": "ov2",
           "obs": "손 전체가 반창고로 얼룩덜룩 덮여 있고 독한 산성 용액에 변색되어 있음",
           "inf": "독극물과 시약을 수시로 직접 다루며 실험을 반복해 온 육체적 흔적",
           "conc": "말뿐인 이론가가 아닌 실전 실험 과학자임을 증명하는 신체 단서",
           "explain": "이 손의 얼룩과 반창고는 훗날 왓슨이 홈스의 능력을 분석할 때도 가장 먼저 떠올리는 인상적인 특징이 됩니다."
         },
         {
-          "sentenceIndex": 40,
+          "sentenceIndex": 20,
           "overlayId": "ov3",
+          "obs": "울적한 기분에 빠져 며칠 동안이고 입을 뻥긋하지 않는 시기가 있다는 고백",
+          "inf": "사건을 머릿속에서 재구성하거나 단서가 끊겼을 때 외부 자극을 차단하는 몰입 습관",
+          "conc": "베이커 가 221B에서 반복될 홈스 특유의 사색 침묵 모드 예고",
+          "explain": "감정 기복이 아니라 두뇌 에너지를 온전히 추리 연산에만 집중시키는 탐정 고유의 작동 방식입니다."
+        },
+        {
+          "sentenceIndex": 43,
+          "overlayId": "ov4",
           "obs": "‘자네가 그에 대해 알아내는 것보다 그가 자네에 대해 더 많이 알아낼 거야’라는 작별 인사",
           "inf": "인간을 연구하겠다는 왓슨이 오히려 홈스의 관찰 대상이 될 것임을 예고",
           "conc": "제1부 전체를 관통하는 관찰자와 피관찰자의 역전 구도 완성",
