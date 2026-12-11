@@ -347,7 +347,7 @@
       </button>
 
       <div id="header-progress-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background: rgba(139,30,36,0.12); color: var(--crimson);">
-        0 / 10구간 완료
+        0 / 13구간 완료
       </div>
 
       <div class="flex items-center gap-1">
@@ -412,8 +412,8 @@
 
       <div class="rounded-2xl p-3.5 border space-y-2.5" style="background: rgba(232,222,195,0.68); border-color: rgba(176,141,66,0.45);">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold" style="color: var(--crimson);">수록 구간 바로가기 (제1장~제3장 완역)</span>
-          <span id="cover-stats" class="text-[11px] font-bold opacity-75">완료 0 / 10구간</span>
+          <span class="text-xs font-bold" style="color: var(--crimson);">수록 구간 바로가기 (제1장~제4장 완역)</span>
+          <span id="cover-stats" class="text-[11px] font-bold opacity-75">완료 0 / 13구간</span>
         </div>
         <div id="quick-chapters-list" class="space-y-2.5 text-xs"></div>
       </div>
@@ -542,7 +542,7 @@
         <div class="flex items-center justify-between border-b pb-2.5" style="border-color: rgba(176,141,66,0.4);">
           <div>
             <h3 class="text-sm font-bold" style="color: var(--crimson);">주홍색 연구 · 전 14장 전체 목차</h3>
-            <p class="text-[10.5px] opacity-75">제1부 제1장~제3장(10구간) 완역 플레이 가능 (제4장~제14장 편찬 중)</p>
+            <p class="text-[10.5px] opacity-75">제1부 제1장~제4장(13구간) 완역 플레이 가능 (제5장~제14장 편찬 중)</p>
           </div>
           <button id="btn-close-toc" class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="border-color: rgba(176,141,66,0.52);">닫기</button>
         </div>
@@ -580,8 +580,8 @@
     <div id="modal-report" class="modal">
       <div class="w-full max-w-sm rounded-2xl p-5 border-2 text-center space-y-3.5 shadow-2xl" style="background: #fbf5e6; border-color: var(--gold);">
         <div class="text-[10.5px] tracking-[0.2em] font-bold" style="color: var(--crimson);">베이커 가 221B 사건 종결 증서</div>
-        <h2 class="text-xl font-black" style="color: var(--crimson);">제1장~제3장 완독 보고서</h2>
-        <p class="text-xs opacity-80">「셜록 홈스 씨」 · 「추리의 과학」 · 「로리스턴 가든의 미스터리」 완역 완료</p>
+        <h2 class="text-xl font-black" style="color: var(--crimson);">제1장~제4장 완독 보고서</h2>
+        <p class="text-xs opacity-80">「셜록 홈스 씨」 · 「추리의 과학」 · 「로리스턴 가든의 미스터리」 · 「존 랜스가 들려준 이야기」 완역 완료</p>
 
         <div id="rep-grade" class="inline-block px-4 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--crimson);">
           S등급 · 베이커 가의 명예 파트너
@@ -590,7 +590,7 @@
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="p-2.5 rounded-xl border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.4);">
             <div class="text-[10px] opacity-70">홈스와의 시선 동조율</div>
-            <div id="rep-sync" class="font-bold text-sm mt-0.5" style="color: var(--crimson);">0 / 30</div>
+            <div id="rep-sync" class="font-bold text-sm mt-0.5" style="color: var(--crimson);">0 / 39</div>
           </div>
           <div class="p-2.5 rounded-xl border" style="background: var(--parchment-deep); border-color: rgba(176,141,66,0.4);">
             <div class="text-[10px] opacity-70">최고 연속 동조</div>
@@ -1530,6 +1530,241 @@
             }
           }
         ]
+      },
+      {
+        id: 'p1c4',
+        partLabel: '제1부 제4장',
+        title: '존 랜스가 들려준 이야기',
+        sections: [
+          {
+            id: '4-1',
+            stepLabel: '구간 1 / 3',
+            title: '켄싱턴으로 향하는 이륜 마차와 금화 반 소버린',
+            question: '사건 현장을 뒤로하고 켄싱턴의 순경 집으로 향하던 홈스는 이미 범인의 얼굴 윤곽까지 그려 놓고 있었습니다. 마차 안에서 홈스가 「살인자의 체격과 안색」을 확정 지은 3가지 추리 근거를 찾아내십시오.',
+            shortQ: '마차 안에서 홈스가 「살인자의 체격과 안색」을 확정 지은 근거 3가지는?',
+            svgId: 'svg-4-1',
+            caption: '제11도 · 켄싱턴으로 향하는 이륜 마차와 순경 랜스를 깨우는 금화 반 소버린',
+            synthAnswer: '홈스는 앞선 현장 감식의 수치들을 결합해 이미 범인의 몽타주를 완성했습니다. ①벽면 글씨 높이와 긴 보폭으로 산출한 키 6피트 이상의 장신 및 건장한 체구, ②시신 위 핏방울을 통해 밝혀낸 "격앙되면 코피를 쏟는 다혈질의 붉은 얼굴", ③비싸지 않은 낡은 사각 앞코 구두와 인도산 트리키노폴리 엽궐련이라는 고유한 조합입니다.',
+            glossary: [
+              {
+                term: '금화 반 소버린 (Half-sovereign)',
+                category: '19세기 영국 화폐',
+                desc: '1파운드 금화(소버린)의 절반인 10실링짜리 순금 화폐입니다. 당시 순경의 며칠 치 급여에 해당하는 큰돈으로, 비번 날 잠든 순경의 입을 열기 위한 홈스의 현명한 사례금이었습니다.'
+              },
+              {
+                term: '다혈질의 붉은 얼굴 (Florid face)',
+                category: '의학 · 법의학 추론',
+                desc: '상처 없는 시신 위에 흩뿌려진 핏방울을 보고 홈스가 도출한 신체 조건입니다. 격한 분노나 흥분 상태에서 혈압이 급상승해 코피를 쏟는 체질은 대개 혈색이 붉고 건장한 사내에게서 나타납니다.'
+              },
+              {
+                term: '오들리 코트 46번지 (46, Audley Court)',
+                category: '런던 지리 · 케닝턴/켄싱턴',
+                desc: '로리스턴 가든 3호 사건을 가장 먼저 발견한 순찰 경관 존 랜스가 거주하던 하숙집 주소입니다. 홈스는 본부 보고서 대신 최초 목격자의 생생한 기억을 직접 듣기 위해 곧장 달려갔습니다.'
+              }
+            ],
+            paragraphs: [
+              {
+                dropCap: true,
+                sentences: [
+                  { id: '4_1_1', text: '우리는 전신국에 들러 짧은 전보 한 통을 보낸 뒤, 곧바로 이륜 마차를 잡아타고 오들리 코트 46번지를 향해 달렸다.' },
+                  { id: '4_1_2', text: '마차가 덜컹거리며 달리는 동안 셜록 홈스는 이 사건의 전말이 마치 손바닥 보듯 훤하다는 듯 생기가 넘쳤다.' },
+                  { id: '4_1_3', text: '"방금 레스트레이드와 그레그슨에게 진실을 다 털어놓았더라면 얼마나 우스웠을까요!" 홈스가 웃으며 말했다. "두 녀석 모두 저 벽지의 \'RACHE\'를 따라 엉뚱한 여자를 찾아 런던을 뒤지고 있을 겁니다."' },
+                  { id: '4_1_4', text: '"그렇다면 자네는 범인이 어떤 사내인지 벌써 파악했다는 말인가?" 내가 놀라 물었다.' },
+                  { id: '4_1_5', text: '"물론입니다! 키는 육 피트가 넘고, 늙지 않은 건장한 체격이며, 발은 키에 비해 작은 편이고, 투박한 사각 앞코 구두를 신었으며, 트리키노폴리 엽궐련을 피우는 사내지요."' },
+                  { id: '4_1_6', text: '"게다가 그는 혈색이 유난히 붉은 다혈질의 사내일 가능성이 매우 높습니다. 시신에 상처가 전혀 없는데 방 안에 핏방울이 떨어져 있었다는 건, 범인이 격한 흥분 끝에 코피를 쏟았다는 뜻이니까요."' },
+                  { id: '4_1_7', text: '"사건의 동기는 한 여성과 얽힌 오래된 원한이나 복수입니다. 드레버의 시신에서 굴러떨어진 그 황금 결혼반지가 바로 모든 비극의 열쇠이지요."' }
+                ]
+              },
+              {
+                sentences: [
+                  { id: '4_1_8', text: '우리가 오들리 코트 46번지에 도착했을 때, 야간 근무를 마친 존 랜스 순경은 막 잠자리에 들려던 참이었다.' },
+                  { id: '4_1_9', text: '처음에는 귀찮은 기색을 보이던 순경도, 홈스가 손바닥 위에 금화 반 소버린 한 닢을 반짝이며 올려놓자 단숨에 눈빛이 달라졌다.' },
+                  { id: '4_1_10', text: '"기꺼이 말씀드리고말고요, 선생님! 간밤에 제가 보고 들은 것을 처음부터 끝까지 하나도 빠짐없이 말씀드리겠습니다."' }
+                ]
+              }
+            ],
+            holmesClues: {
+              '4_1_5': {
+                overlayId: '4_1_5',
+                tag: '근거 ① · 키 6피트 이상, 작은 발과 사각 앞코 구두, 트리키노폴리 시가',
+                observe: '벽면 글씨 높이(6피트), 진흙 발자국 윤곽, 바닥의 거친 검은 담뱃재',
+                deduce: '신체 비례와 착용한 구두 형태, 기호품의 교집합을 하나의 인물상으로 통합',
+                conclude: '런던 시내에서 용의자를 좁힐 수 있는 구체적 인상착의 확정',
+                hitText: '정확해, 왓슨! 현장의 자국과 재 한 줌만으로도 용의자의 체격과 구두 모양, 즐겨 피우는 시가까지 완벽히 복원할 수 있지!',
+                missText: '키는 육 피트가 넘고 투박한 사각 앞코 구두를 신었으며 트리키노폴리 엽궐련을 피우는 사내—현장 물증들을 하나로 묶은 범인의 윤곽이라네.'
+              },
+              '4_1_6': {
+                overlayId: '4_1_6',
+                tag: '근거 ② · 격한 흥분 끝에 코피를 쏟은 "붉은 얼굴의 다혈질 체질"',
+                observe: '외상 없는 시신 위와 바닥에 점점이 흩뿌려진 신선한 핏방울',
+                deduce: '격렬한 분노로 혈압이 치솟으며 코피가 터졌을 가능성이 높으며, 이는 다혈질 적면 체질의 특징임',
+                conclude: '혈흔 한 방울에서 범인의 안색과 체질이라는 의학적 단서까지 연역',
+                hitText: '예리하군! 피의 주인이 피해자가 아니라면 범인의 몸에서 나온 것이고, 상처 없는 출혈은 곧 다혈질 사내의 코피를 가리키지!',
+                missText: '방 안에 핏방울이 떨어져 있었다는 사실에서 범인이 격한 흥분 끝에 코피를 쏟은 다혈질의 붉은 얼굴임을 추론한 의학적 통찰이야.'
+              },
+              '4_1_7': {
+                overlayId: '4_1_7',
+                tag: '근거 ③ · 황금 결혼반지와 「RACHE」가 가리키는 여성 관련 복수극',
+                observe: '시신 옷자락에서 떨어진 여성용 결혼반지와 독일어 "복수" 혈서',
+                deduce: '강도나 우발적 다툼이 아니라 한 여성의 혼인과 관련된 치밀한 응징',
+                conclude: '사건의 근원적 동기와 향후 수사의 방향 확정',
+                hitText: '완벽해! 물증과 동기가 하나로 맞물릴 때 비로소 추리의 톱니바퀴가 빈틈없이 돌아간다네!',
+                missText: '사건의 동기가 한 여성과 얽힌 오래된 복수이며 드레버의 시신에서 굴러떨어진 황금 결혼반지가 열쇠라는 통찰이라네.'
+              }
+            },
+            redHerrings: {
+              '4_1_1': '전신국에 들러 전보를 보낸 건 다음 행보를 준비하는 동작일 뿐, 범인의 체격과 안색 근거는 아니지.',
+              '4_1_3': '레스트레이드와 그레그슨에 대한 농담일 뿐, 몽타주 근거는 아래 문장들에 있네.',
+              '4_1_9': '금화 반 소버린은 순경의 협조를 이끌어 낸 사례금일 뿐, 범인 추리 근거가 아니라네.'
+            }
+          },
+          {
+            id: '4-2',
+            stepLabel: '구간 2 / 3',
+            title: '순찰 경관 존 랜스의 현장 발견 증언',
+            question: '새벽 두 시경 비 내리는 로리스턴 가든을 순찰하던 존 랜스 순경이 텅 빈 집 안에서 시신을 발견하기까지 포착한 「이상 징후 3가지」를 찾아내십시오.',
+            shortQ: '랜스 순경이 빈집에서 시신을 발견하며 포착한 「이상 징후 3가지」는?',
+            svgId: 'svg-4-2',
+            caption: '제12도 · 새벽 2시 랜턴 불빛 아래 드러난 빈집의 촛불과 열쇠 없는 자물쇠',
+            synthAnswer: '랜스 순경의 담담한 진술 속에는 평범한 침입 사건과 다른 세 가지 핵심 단서가 들어 있습니다. ①주인도 세입자도 없는 빈집 앞방 창문에서 촛불이 깜빡이며 새어 나온 점, ②현관문이 잠기지 않고 살짝 열려 있었으며 문 안쪽에도 열쇠가 꽂혀 있지 않았던 점, ③촛불이 타들어 간 길이와 방 안의 고요함으로 보아 범인이 막 자리를 뜬 직후였다는 정황입니다.',
+            glossary: [
+              {
+                term: '황소눈 랜턴 (Bull\'s-eye lantern)',
+                category: '19세기 영국 경찰 장비',
+                desc: '두꺼운 볼록렌즈가 달려 있어 어두운 골목에 한 줄기 강한 빛을 비출 수 있는 빅토리아 시대 런던 경찰의 휴대용 기름 랜턴입니다. 평소에는 빛을 가리는 셔터를 닫아 허리띠에 차고 다녔습니다.'
+              },
+              {
+                term: '밀랍 양초 (Wax candle)',
+                category: '현장 감식 · 시간 추정',
+                desc: '가구가 텅 빈 집의 벽난로 선반 위에 세워져 있던 양초입니다. 당시 일반적인 양초의 연소 속도를 역산하면 범인이 방 안에 불을 밝히고 머문 시간을 가늠할 수 있었습니다.'
+              }
+            ],
+            paragraphs: [
+              {
+                sentences: [
+                  { id: '4_2_1', text: '"간밤 한 시쯤부터 가랑비가 내리기 시작했습니다." 존 랜스 순경이 기억을 더듬으며 차분히 입을 열었다. "두 시가 조금 지났을 때, 저는 순찰 구역을 돌며 로리스턴 가든 쪽으로 접어들었습니다."' },
+                  { id: '4_2_2', text: '"그 거리는 밤이면 개미 새끼 한 마리 지나다니지 않는 적막한 곳입니다. 그런데 저택들 사이를 지나다가 로리스턴 가든 3호 집 앞방 창문에서 희미한 불빛이 새어 나오는 걸 보았습니다."' },
+                  { id: '4_2_3', text: '"그 집은 마지막 세입자가 장티푸스로 세상을 뜬 뒤 몇 달째 텅 비어 있는 집이라는 걸 제가 잘 알고 있었기에, 곧장 이상하다는 생각이 들었습니다."' },
+                  { id: '4_2_4', text: '"정원 오솔길을 걸어 현관문 앞에 다다라 보니, 문이 완전히 닫히지 않고 살짝 열려 있더군요. 자물쇠 안쪽을 비춰 보았지만 열쇠는 꽂혀 있지 않았습니다."' },
+                  { id: '4_2_5', text: '"저는 황소눈 랜턴의 덮개를 열고 오른쪽 앞방으로 들어섰습니다. 벽난로 선반 위에는 붉은 밀랍 양초 하나가 세워져 깜빡이며 타오르고 있었지요."' },
+                  { id: '4_2_6', text: '"그리고 그 촛불 아래 텅 빈 마룻바닥 한가운데에 양팔과 양다리를 벌린 채 쓰러져 있는 신사의 시신을 발견했습니다."' },
+                  { id: '4_2_7', text: '"가까이 다가가 맥박을 짚어 보았지만 이미 숨이 멎은 뒤였고, 촛불이 아직 절반 넘게 남아 있는 것으로 보아 불을 켠 지 그리 오래되지 않은 상태였습니다."' },
+                  { id: '4_2_8', text: '"저는 곧바로 호루라기를 불어 인근 순찰 경관들을 부르고 상부에 보고했습니다."' }
+                ]
+              }
+            ],
+            holmesClues: {
+              '4_2_3': {
+                overlayId: '4_2_3',
+                tag: '징후 ① · 전 세입자 사망 후 몇 달째 비어 있던 집의 심야 불빛',
+                observe: '관리인이나 세입자가 전혀 없는 공실(空室)의 1층 앞방에서 새벽 2시에 불빛이 보임',
+                deduce: '집 내부 사정을 알고 있거나 빈집임을 확인한 인물이 의도적으로 불을 밝혔음',
+                conclude: '우발적 노상 강도가 아니라 사전에 물색된 은밀한 범행 장소임을 입증',
+                hitText: '정확해! 몇 달째 비어 있던 집이라는 랜스 순경의 지역 지식이 이 사건이 사전 계획된 유인극임을 뒷받침하지!',
+                missText: '마지막 세입자가 세상을 뜬 뒤 몇 달째 텅 비어 있는 집에서 새벽 두 시에 불빛이 새어 나왔다는 핵심 현장 증언이라네.'
+              },
+              '4_2_4': {
+                overlayId: '4_2_4',
+                tag: '징후 ② · 살짝 열려 있던 현관문과 자물쇠에 없던 열쇠',
+                observe: '강제로 부순 흔적 없이 살짝 열려 있는 현관문과 안쪽에 꽂혀 있지 않은 열쇠',
+                deduce: '범인이 현관 열쇠를 직접 소지하고 문을 연 뒤, 퇴장하면서 열쇠를 회수해 갔음',
+                conclude: '범인이 로리스턴 가든 3호의 열쇠를 확보할 수 있는 인물(또는 마부 등)임을 시사',
+                hitText: '예리하군! 문이 부서지지 않았고 열쇠도 사라졌다면, 범인이 자기 주머니에 그 집 열쇠를 넣고 걸어 나갔다는 결정적 증거지!',
+                missText: '현관문이 살짝 열려 있었고 자물쇠 안쪽에 열쇠가 꽂혀 있지 않았다는 증언—범인이 열쇠를 직접 가지고 나갔음을 입증하는 단서야.'
+              },
+              '4_2_7': {
+                overlayId: '4_2_7',
+                tag: '징후 ③ · 절반 넘게 남아 타오르던 밀랍 양초 (범행 직후 이탈)',
+                observe: '벽난로 선반 위 밀랍 양초가 아직 절반 이상 남아 있는 연소 상태',
+                deduce: '점화 시각으로부터 길어야 30~40분 이내에 범행과 벽면 혈서 작성이 모두 끝남',
+                conclude: '사망 및 범인 이탈 시각을 새벽 1시 30분 전후로 정밀 압축',
+                hitText: '완벽해! 타다 남은 양초의 길이만 보아도 범인이 그 방을 빠져나간 정확한 시각을 분 단위로 계산할 수 있네!',
+                missText: '촛불이 아직 절반 넘게 남아 있었다는 관찰—범인이 불과 몇십 분 전에 범행을 마치고 현장을 떠났음을 입증하는 시간 단서라네.'
+              }
+            },
+            redHerrings: {
+              '4_2_1': '새벽 한 시부터 가랑비가 내렸다는 건 날씨 배경일 뿐, 빈집 내부의 이상 징후는 아니지.',
+              '4_2_6': '바닥에 신사의 시신이 쓰러져 있었다는 건 이미 알고 있던 기본 사실이라네.',
+              '4_2_8': '호루라기를 불어 지원 요청을 했다는 건 순경의 사후 조치일 뿐이야.'
+            }
+          },
+          {
+            id: '4-3',
+            stepLabel: '구간 3 / 3',
+            title: '대문 앞의 수상한 주정뱅이와 황금 결혼반지의 덫',
+            question: '증언을 마치고 일어서던 홈스가 던진 단 한 마디 질문에, 랜스 순경은 대문 앞에서 마주쳤던 「수상한 사내」를 떠올리며 땅을 쳤습니다. 그 사내가 단순한 주정뱅이가 아니라 「범인 자신」임을 폭로하는 3가지 결정적 단서를 찾아내십시오.',
+            shortQ: '대문 앞의 사내가 「범인 자신」임을 폭로하는 결정적 단서 3가지는?',
+            svgId: 'svg-4-3',
+            caption: '제13도 · 대문 앞 가로등 아래의 얼스터 외투 사내와 황금 결혼반지의 유인책',
+            synthAnswer: '홈스의 눈빛이 불꽃처럼 타오른 결정적 순간입니다. ①현장 발견 직후 대문 앞을 서성이며 술 취한 척 행세하던 키 큰 사내(두꺼운 갈색 얼스터 외투, 손에 쥔 승마용 채찍), ②반지를 잃어버린 사실을 깨닫고 맹수의 본능으로 위험을 무릅쓴 채 현장으로 되돌아온 범인의 행동 심리, ③범인이 그 황금 결혼반지를 되찾으러 반드시 다시 나타날 것이라는 홈스의 역이용 함정입니다.',
+            glossary: [
+              {
+                term: '얼스터 외투 (Ulster overcoat)',
+                category: '19세기 영국 복식',
+                desc: '북아일랜드 얼스터 지방산 두꺼운 모직으로 만든 길고 헐렁한 겨울 외투로, 어깨 망토(케이프)가 달린 것이 특징입니다. 키 큰 사내의 체격을 가리고 추위와 비를 피하기에 안성맞춤인 의복이었습니다.'
+              },
+              {
+                term: '승마용 채찍 (Riding whip)',
+                category: '소지품 · 직업 암시',
+                desc: '가죽 손잡이가 달린 짧고 단단한 채찍으로, 말을 몰거나 마차를 다루는 사람들이 손에 쥐고 다니는 물건입니다. 범인의 평소 직업이나 이동 수단과 직결되는 중요한 소지품입니다.'
+              },
+              {
+                term: '신문 분실물 광고 함정',
+                category: '홈스의 역추리 전략',
+                desc: '범인이 목숨을 걸고 현장까지 되돌아올 만큼 간절히 되찾으려 한 물건이 바로 "여자의 황금 결혼반지"임을 간파한 홈스는, 반지를 미끼로 신문에 광고를 내어 범인을 스스로 걸어 나오게 만들 계획을 세웁니다.'
+              }
+            ],
+            paragraphs: [
+              {
+                sentences: [
+                  { id: '4_3_1', text: '"매우 명확한 진술이군요." 홈스가 모자를 집어 들며 물었다. "그런데 순경님, 집 안에서 시신을 발견한 직후 대문 바깥이나 거리에서 누군가를 마주친 적은 없습니까?"' },
+                  { id: '4_3_2', text: '"아, 별사람은 없었습니다. 그저 술에 잔뜩 취해 비틀거리던 사내 하나가 대문 앞 가로등 기둥에 기대어 횡설수설 노래를 부르고 있었을 뿐이지요."' },
+                  { id: '4_3_3', text: '"그 사내는 어떻게 생겼습니까?" 홈스가 몸을 앞으로 확 기울이며 날카롭게 물었다.' },
+                  { id: '4_3_4', text: '"키가 아주 크고 덩치가 좋았습니다. 두꺼운 갈색 얼스터 외투를 입고 모자를 깊게 눌러썼으며, 한 손에는 승마용 채찍을 쥐고 있었습니다."' },
+                  { id: '4_3_5', text: '"술에 취해 혀가 꼬부라져서 제게 말을 걸길래, 제가 그저 주정뱅이인 줄 알고 큰길 쪽으로 쫓아 보내 버렸지요."' },
+                  { id: '4_3_6', text: '"세상에, 랜스 순경님!" 홈스가 탄식을 내뱉으며 이마를 짚었다. "당신은 방금 손안에 들어온 살인범을 제 발로 걸어 나가게 놓아준 겁니다! 그자가 바로 우리가 찾던 범인이었습니다!"' },
+                  { id: '4_3_7', text: '"범인은 마차를 타고 떠나다가 시신에서 떨어뜨린 그 여자의 황금 결혼반지가 사라진 사실을 깨닫고, 심지어 경찰이 도착해 있을 위험까지 무릅쓴 채 반지를 되찾으려고 현장으로 되돌아왔던 것입니다!"' },
+                  { id: '4_3_8', text: '"순경이 대문 앞을 지키고 있는 것을 보자, 그는 즉시 술 취한 주정뱅이 연기를 하며 위기를 모면하고 유유히 빠져나간 것이지요."' },
+                  { id: '4_3_9', text: '"하지만 걱정하지 마십시오, 왓슨!" 켄싱턴을 빠져나오는 마차 안에서 홈스가 눈을 번뜩이며 말했다. "그자가 목숨까지 걸고 되찾으려 했던 그 황금 결혼반지를 미끼로 내일 아침 신문에 광고를 내면, 범인은 제 발로 우리 손아귀에 걸어 들어올 테니까요!"' }
+                ]
+              }
+            ],
+            holmesClues: {
+              '4_3_4': {
+                overlayId: '4_3_4',
+                tag: '단서 ① · 키 크고 건장한 체격, 갈색 얼스터 외투와 손에 쥔 승마용 채찍',
+                observe: '가로등 아래 서 있던 키 큰 사내의 체격, 갈색 얼스터 외투, 손의 승마용 채찍',
+                deduce: '현장 감식으로 산출한 6피트 이상의 장신 조건 및 마차·말을 다루는 소지품과 정확히 일치함',
+                conclude: '대문 앞의 사내가 바로 로리스턴 가든 3호의 살인범 본인임을 확정',
+                hitText: '정확해, 왓슨! 키 크고 덩치 좋은 체격에 승마용 채찍까지—현장 물증과 한 치의 오차도 없이 맞아떨어지는 범인의 실체라네!',
+                missText: '키가 아주 크고 덩치가 좋았으며 갈색 얼스터 외투와 승마용 채찍을 쥐고 있었다는 묘사—현장 물증과 정확히 일치하는 범인의 모습이라네.'
+              },
+              '4_3_7': {
+                overlayId: '4_3_7',
+                tag: '단서 ② · 떨어뜨린 황금 결혼반지를 되찾으려 위험을 무릅쓰고 현장으로 귀환',
+                observe: '경찰 출동 직후 대문 앞을 서성인 수상한 타이밍과 현장에 남겨진 여성용 금반지',
+                deduce: '범인이 떠나던 중 반지 분실을 알아채고, 체포 위험보다 반지 회수가 더 절박해 되돌아옴',
+                conclude: '범인의 심리와 그 황금 결혼반지가 지닌 절대적 가치를 완벽히 파악',
+                hitText: '예리하군! 살인범이 범행 현장으로 제 발로 되돌아올 이유는 단 하나—그곳에 절대 남기면 안 될 물건을 떨어뜨렸기 때문이지!',
+                missText: '떨어뜨린 여자의 황금 결혼반지가 사라진 사실을 깨닫고 경찰이 도착한 위험까지 무릅쓴 채 반지를 되찾으려 현장으로 되돌아왔다는 통찰이야.'
+              },
+              '4_3_9': {
+                overlayId: '4_3_9',
+                tag: '단서 ③ · 황금 결혼반지를 미끼로 신문 광고를 내어 유인하는 역전 함정',
+                observe: '범인이 반지를 되찾기 위해 목숨의 위험까지 감수한 집착의 강도',
+                deduce: '습득물 신문 광고를 내면 범인이 대리인이나 본인을 보내 반지를 회수하려 할 것이 필연임',
+                conclude: '수동적 추적을 끝내고 범인을 베이커 가로 끌어들이는 능동적 덫 완성',
+                hitText: '통쾌하지 않나, 왓슨! 범인이 목숨을 걸고 찾으려던 그 반지를 우리가 쥐고 있으니, 이제 사냥감은 제 발로 베이커 가로 걸어 들어올 걸세!',
+                missText: '그 황금 결혼반지를 미끼로 내일 아침 신문에 광고를 내어 범인을 제 발로 걸어 들어오게 만드는 홈스의 역이용 함정이라네.'
+              }
+            },
+            redHerrings: {
+              '4_3_1': '홈스가 대문 바깥을 마주친 사람이 있는지 묻는 질문 문장일 뿐, 범인을 입증하는 단서는 아래에 있네.',
+              '4_3_5': '순경이 진짜 주정뱅이로 착각해 쫓아 보냈다는 실수 서술일 뿐, 범인 입증 근거는 아니야.',
+              '4_3_6': '홈스가 안타까워하며 탄식하는 대사일 뿐, 구체적 추리 단서는 다음 문장들에 담겨 있네.'
+            }
+          }
+        ]
       }
     ];
 
@@ -1964,6 +2199,114 @@
               ${svgKoreanTag(214, 172, 166, '트리키노폴리 엽궐련 재 감식', 'crimson')}
             </g>
             ${ornateFrame('제10도 · 벽지의 핏빛 「RACHE」와 돋보기 감식')}
+          </svg>`,
+
+        'svg-4-1': `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <rect x="24" y="42" width="166" height="178" rx="4" fill="#faf2df" stroke="#23170e" stroke-width="1.8"/>
+              <text x="107" y="61" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9.5" font-weight="900" fill="#8b1e24">용의자 몽타주 연역표</text>
+              <line x1="34" y1="68" x2="180" y2="68" stroke="#23170e" stroke-width="1"/>
+              <text x="36" y="88" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1f1a14">· 신장: 6피트(183cm) 이상</text>
+              <text x="36" y="106" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1f1a14">· 구두: 투박한 사각 앞코</text>
+              <text x="36" y="124" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#8b1e24">· 안색: 다혈질 · 흥분 시 코피</text>
+              <text x="36" y="142" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#1b365d">· 동기: 여성 관련 복수극</text>
+              <line x1="34" y1="154" x2="180" y2="154" stroke="#5c4128" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="107" y="175" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="9" font-weight="800" fill="#4a3828">오들리 코트 46번지 행</text>
+              <circle cx="294" cy="126" r="66" fill="#23170e" stroke="#b08d42" stroke-width="2.5"/>
+              <circle cx="294" cy="126" r="46" fill="radial-gradient(#fef08a, #d97706)" stroke="#fbbf24" stroke-width="3"/>
+              <circle cx="294" cy="126" r="38" fill="none" stroke="#92400e" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <text x="294" y="122" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="11" font-weight="900" fill="#451a03">금화</text>
+              <text x="294" y="138" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="9.5" font-weight="900" fill="#451a03">반 소버린</text>
+            </g>
+            <g class="forensic-layer${has('4_1_5')}" filter="url(#crimson-glow)">
+              <rect x="30" y="74" width="154" height="38" rx="4" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.8"/>
+              ${svgKoreanTag(22, 36, 168, '키 6피트 · 사각 앞코 구두', 'gold')}
+            </g>
+            <g class="forensic-layer${has('4_1_6')}" filter="url(#crimson-glow)">
+              <rect x="30" y="112" width="154" height="18" rx="4" fill="rgba(225,29,72,0.24)" stroke="#fb7185" stroke-width="1.8"/>
+              ${svgKoreanTag(212, 42, 166, '다혈질 붉은 얼굴 · 코피 흔적', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('4_1_7')}" filter="url(#crimson-glow)">
+              <rect x="30" y="130" width="154" height="18" rx="4" fill="rgba(225,29,72,0.24)" stroke="#fb7185" stroke-width="1.8"/>
+              ${svgKoreanTag(212, 206, 166, '결혼반지 · 여성 관련 복수극', 'crimson')}
+            </g>
+            ${ornateFrame('제11도 · 켄싱턴 행 마차와 금화 반 소버린')}
+          </svg>`,
+
+        'svg-4-2': `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <rect x="26" y="46" width="154" height="176" fill="#2c221b" stroke="#18120e" stroke-width="2"/>
+              <rect x="52" y="76" width="54" height="72" fill="#fbbf24" stroke="#18120e" stroke-width="1.8"/>
+              <line x1="79" y1="76" x2="79" y2="148" stroke="#18120e" stroke-width="1.5"/>
+              <line x1="52" y1="112" x2="106" y2="112" stroke="#18120e" stroke-width="1.5"/>
+              <rect x="122" y="122" width="44" height="100" fill="#18120e" stroke="#b08d42" stroke-width="1.4"/>
+              <polygon points="122,122 146,128 146,216 122,222" fill="#463a30"/>
+              <circle cx="141" cy="172" r="4" fill="#090706"/>
+              <rect x="208" y="46" width="166" height="176" rx="6" fill="#23170e" stroke="#5c4128" stroke-width="1.8"/>
+              <rect x="242" y="182" width="98" height="12" rx="2" fill="#5c4128"/>
+              <rect x="278" y="106" width="26" height="76" rx="3" fill="#faf2df" stroke="#1e140c" stroke-width="1.6"/>
+              <path d="M291 74 Q282 90 291 102 Q300 90 291 74 Z" fill="#fbbf24" stroke="#ea580c" stroke-width="1.2"/>
+              <ellipse cx="291" cy="88" rx="46" ry="38" fill="url(#gaslight-beam)"/>
+            </g>
+            <g class="forensic-layer${has('4_2_3')}" filter="url(#crimson-glow)">
+              <rect x="46" y="70" width="66" height="84" rx="5" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="2.2"/>
+              ${svgKoreanTag(18, 38, 160, '몇 달째 비어 있던 집의 불빛', 'gold')}
+            </g>
+            <g class="forensic-layer${has('4_2_4')}" filter="url(#crimson-glow)">
+              <rect x="118" y="118" width="52" height="106" rx="4" fill="rgba(225,29,72,0.24)" stroke="#fb7185" stroke-width="2.2"/>
+              ${svgKoreanTag(36, 206, 162, '열린 현관문 · 사라진 열쇠', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('4_2_7')}" filter="url(#crimson-glow)">
+              <rect x="268" y="68" width="46" height="120" rx="6" fill="rgba(225,29,72,0.2)" stroke="#fb7185" stroke-width="2.2"/>
+              ${svgKoreanTag(214, 206, 156, '절반 넘게 남은 밀랍 양초', 'crimson')}
+            </g>
+            ${ornateFrame('제12도 · 새벽 2시 빈집의 촛불과 열쇠 없는 문')}
+          </svg>`,
+
+        'svg-4-3': `
+          <svg width="400" height="250" viewBox="0 0 400 250" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+            ${sharedDefs}
+            <g class="base-art">
+              <rect width="400" height="250" fill="url(#parchment-glow)"/>
+              <rect width="400" height="250" fill="url(#hatch-light)"/>
+              <rect x="64" y="78" width="8" height="148" fill="#1c1917"/>
+              <polygon points="54,50 82,50 76,78 60,78" fill="#fef08a" stroke="#1c1917" stroke-width="1.6"/>
+              <ellipse cx="68" cy="72" rx="54" ry="44" fill="url(#gaslight-beam)"/>
+              <circle cx="136" cy="76" r="16" fill="#3a291a"/>
+              <ellipse cx="136" cy="66" rx="24" ry="6" fill="#1e140c"/>
+              <rect x="122" y="54" width="28" height="12" fill="#1e140c"/>
+              <path d="M104 224 L114 96 Q136 86 158 96 L168 224 Z" fill="#5c3a21" stroke="#23170e" stroke-width="1.8"/>
+              <line x1="162" y1="142" x2="196" y2="198" stroke="#23170e" stroke-width="4" stroke-linecap="round"/>
+              <rect x="224" y="48" width="152" height="172" rx="4" fill="#faf2df" stroke="#23170e" stroke-width="1.8"/>
+              <text x="300" y="68" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="10" font-weight="900" fill="#1f1a14">런던 일간지 습득물 광고</text>
+              <line x1="234" y1="75" x2="366" y2="75" stroke="#23170e" stroke-width="1"/>
+              <circle cx="300" cy="116" r="20" fill="none" stroke="#d97706" stroke-width="6.5"/>
+              <circle cx="300" cy="116" r="20" fill="none" stroke="#fef08a" stroke-width="1.6"/>
+              <text x="300" y="156" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#8b1e24">브릭스턴 가에서 습득한</text>
+              <text x="300" y="171" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8.5" font-weight="800" fill="#8b1e24">여자의 황금 결혼반지</text>
+              <text x="300" y="192" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="8" fill="#44403c">베이커 가 221B로 문의 바람</text>
+            </g>
+            <g class="forensic-layer${has('4_3_4')}" filter="url(#crimson-glow)">
+              <rect x="98" y="48" width="102" height="178" rx="6" fill="rgba(253,224,71,0.16)" stroke="#fde047" stroke-width="2.2"/>
+              ${svgKoreanTag(18, 36, 166, '얼스터 외투 · 승마용 채찍 사내', 'gold')}
+            </g>
+            <g class="forensic-layer${has('4_3_7')}" filter="url(#crimson-glow)">
+              <circle cx="300" cy="116" r="28" fill="none" stroke="#fb7185" stroke-width="2.4"/>
+              ${svgKoreanTag(216, 40, 168, '반지를 되찾으러 현장 귀환', 'crimson')}
+            </g>
+            <g class="forensic-layer${has('4_3_9')}" filter="url(#crimson-glow)">
+              <rect x="220" y="140" width="160" height="64" rx="5" fill="rgba(225,29,72,0.18)" stroke="#fb7185" stroke-width="2"/>
+              ${svgKoreanTag(216, 208, 168, '신문 광고 미끼 · 역이용 함정', 'crimson')}
+            </g>
+            ${ornateFrame('제13도 · 대문 앞의 수상한 사내와 결혼반지 덫')}
           </svg>`
       };
 
@@ -2238,7 +2581,7 @@
       return { burst };
     })();
 
-    const STORAGE_KEY = 'scarlet_detective_ch3_v1';
+    const STORAGE_KEY = 'scarlet_detective_ch4_v1';
     const FONT_CLASSES = ['font-sm', 'font-md', 'font-lg'];
 
     let state = {
@@ -2788,7 +3131,7 @@
         document.getElementById('btn-rev-step').classList.add('hidden');
         const nextBtn = document.getElementById('btn-rev-next');
         const isVeryLast = (state.chapterIdx === CHAPTERS.length - 1) && (state.sectionIdx === ch.sections.length - 1);
-        nextBtn.textContent = isVeryLast ? '제1장~제3장 완독 보고서 확인 →' : '다음 구간으로 계속 →';
+        nextBtn.textContent = isVeryLast ? '제1장~제4장 완독 보고서 확인 →' : '다음 구간으로 계속 →';
         nextBtn.classList.remove('hidden');
       }
 
