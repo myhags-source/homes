@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#261C16" />
+<meta name="theme-color" content="#1C1511" />
 <title>주홍색 연구: 왓슨의 만년필, 홈스의 시선 — 100% 무삭제 완역판</title>
 <style>
   :root {
-    --bg-outer: #221913;
-    --wood-dark: #2B2019;
-    --wood-mid: #382A21;
+    --bg-outer: #18120E;
+    --wood-dark: #241B15;
+    --wood-mid: #33261D;
     --parchment: #FAF4E8;
     --parchment-warm: #F1E6D2;
     --parchment-deep: #E5D6BC;
-    --ink-main: #2A2018;
-    --ink-muted: #635343;
-    --watson-blue: #1D4E7A;
-    --watson-blue-bg: rgba(29, 78, 122, 0.11);
-    --burgundy: #8B2635;
-    --burgundy-dark: #691A26;
-    --brass: #B58938;
-    --brass-light: #E5C47B;
+    --ink-main: #261D16;
+    --ink-muted: #615141;
+    --watson-blue: #1B4975;
+    --watson-blue-bg: rgba(27, 73, 117, 0.12);
+    --scarlet: #B81D24;
+    --scarlet-bright: #E63946;
+    --brass: #C69C4E;
+    --brass-light: #E8C77B;
     --border-sepia: rgba(130, 100, 62, 0.28);
     --font-serif: "Noto Serif KR", "Batang", "바탕", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
     --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -54,7 +54,7 @@
     margin: 0 auto;
     background: var(--parchment);
     position: relative;
-    box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 44px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
   }
@@ -69,9 +69,9 @@
     display: flex;
   }
 
-  /* Cover Screen — Warm Victorian Mahogany & Brass Bookbinding */
+  /* Cover Screen — Classic Mahogany & Brass Bookbinding */
   .cover-screen {
-    background: radial-gradient(circle at 50% 22%, #473325 0%, #261B14 82%);
+    background: radial-gradient(circle at 50% 22%, #3D2B1F 0%, #19120E 82%);
     color: #F7EFE0;
     padding: calc(28px + var(--safe-top)) 22px calc(28px + var(--safe-bottom));
     justify-content: space-between;
@@ -79,11 +79,11 @@
   }
 
   .cover-frame {
-    border: 1.5px solid rgba(229, 196, 123, 0.45);
+    border: 1.5px solid rgba(232, 199, 123, 0.45);
     border-radius: 14px;
     padding: 26px 18px;
-    background: rgba(34, 24, 18, 0.62);
-    box-shadow: inset 0 0 24px rgba(18, 12, 8, 0.45);
+    background: rgba(24, 17, 13, 0.68);
+    box-shadow: inset 0 0 28px rgba(10, 6, 4, 0.55);
   }
 
   .cover-badge {
@@ -93,11 +93,11 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--brass-light);
-    border: 1px solid rgba(229, 196, 123, 0.45);
+    border: 1px solid rgba(232, 199, 123, 0.45);
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 14px;
-    background: rgba(181, 137, 56, 0.14);
+    background: rgba(198, 156, 78, 0.14);
   }
 
   .cover-title {
@@ -122,7 +122,7 @@
 
   .cover-meta-box {
     background: rgba(250, 244, 232, 0.06);
-    border: 1px solid rgba(229, 196, 123, 0.28);
+    border: 1px solid rgba(232, 199, 123, 0.28);
     border-radius: 10px;
     padding: 14px;
     margin: 16px 0 20px;
@@ -139,15 +139,15 @@
   .btn-primary {
     width: 100%;
     padding: 15px 18px;
-    border: 1px solid rgba(229, 196, 123, 0.35);
+    border: 1px solid rgba(232, 199, 123, 0.35);
     border-radius: 10px;
-    background: linear-gradient(135deg, #8B2635 0%, #691A26 100%);
+    background: linear-gradient(135deg, #B81D24 0%, #861117 100%);
     color: #FFF9F0;
     font-family: var(--font-serif);
     font-size: 15.5px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 5px 16px rgba(105, 26, 38, 0.35);
+    box-shadow: 0 6px 18px rgba(184, 29, 36, 0.38);
     transition: transform 0.15s ease;
   }
   .btn-primary:active {
@@ -157,7 +157,7 @@
   .btn-secondary {
     width: 100%;
     padding: 13px 16px;
-    border: 1px solid rgba(229, 196, 123, 0.42);
+    border: 1px solid rgba(232, 199, 123, 0.42);
     border-radius: 10px;
     background: rgba(250, 244, 232, 0.08);
     color: #F4EAD8;
@@ -180,7 +180,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    border-bottom: 1.5px solid rgba(181, 137, 56, 0.42);
+    border-bottom: 1.5px solid rgba(198, 156, 78, 0.42);
   }
 
   .top-bar-title {
@@ -195,7 +195,7 @@
 
   .icon-btn {
     background: rgba(250, 244, 232, 0.09);
-    border: 1px solid rgba(229, 196, 123, 0.32);
+    border: 1px solid rgba(232, 199, 123, 0.32);
     color: #F7EFE0;
     border-radius: 8px;
     padding: 6px 8px;
@@ -209,7 +209,7 @@
     white-space: nowrap;
   }
   .icon-btn:active {
-    background: rgba(181, 137, 56, 0.25);
+    background: rgba(198, 156, 78, 0.25);
   }
 
   /* Copperplate Illustration Frame */
@@ -223,8 +223,8 @@
     aspect-ratio: 16 / 10;
     border-radius: 10px;
     overflow: hidden;
-    border: 1.5px solid #8C6D46;
-    box-shadow: 0 4px 14px rgba(58, 42, 28, 0.14);
+    border: 1.5px solid #7C5E3B;
+    box-shadow: 0 4px 14px rgba(48, 34, 22, 0.16);
     background: #EADCC4;
     position: relative;
   }
@@ -246,7 +246,7 @@
 
   /* Reading Body — Generous bottom padding so persistent bottom dock never hides text */
   .reader-body {
-    padding: 14px 18px 235px;
+    padding: 14px 18px 245px;
     flex: 1;
     line-height: 1.94;
     font-size: var(--reader-size);
@@ -263,7 +263,7 @@
     font-family: var(--font-sans);
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--burgundy);
+    color: var(--scarlet);
     letter-spacing: 0.04em;
     margin-bottom: 3px;
   }
@@ -288,7 +288,7 @@
     padding-right: 8px;
     padding-top: 3px;
     font-weight: 800;
-    color: var(--burgundy);
+    color: var(--scarlet);
   }
 
   .sentence {
@@ -304,7 +304,7 @@
   }
 
   .sentence:hover {
-    background-color: rgba(181, 137, 56, 0.14);
+    background-color: rgba(198, 156, 78, 0.15);
   }
 
   .sentence.underlined {
@@ -313,7 +313,7 @@
     transition: background-size 0.43s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.35s ease;
   }
 
-  /* Post-Reading Question Card (Placed AFTER the reading passage) */
+  /* Post-Reading Watson Question Card (Placed AFTER the reading passage) */
   .post-question-card {
     margin-top: 28px;
     background: var(--parchment-warm);
@@ -321,7 +321,7 @@
     border: 1.5px solid var(--brass);
     border-radius: 14px;
     padding: 20px 18px;
-    box-shadow: 0 8px 22px rgba(60, 44, 28, 0.12);
+    box-shadow: 0 8px 22px rgba(60, 44, 28, 0.14);
   }
 
   .post-q-badge {
@@ -331,7 +331,7 @@
     font-weight: 800;
     letter-spacing: 0.04em;
     color: #FFF9F0;
-    background: var(--burgundy);
+    background: var(--watson-blue);
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -346,13 +346,13 @@
 
   .post-q-box {
     background: #FCF8F0;
-    border-left: 4px solid var(--burgundy);
+    border-left: 4px solid var(--watson-blue);
     padding: 13px 14px;
     border-radius: 6px;
     font-size: 15px;
-    line-height: 1.68;
+    line-height: 1.7;
     font-weight: 600;
-    color: #241A13;
+    color: #221912;
     margin-bottom: 14px;
   }
 
@@ -375,7 +375,7 @@
     transition: left 0.43s cubic-bezier(0.22, 0.61, 0.36, 1), top 0.43s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
   }
 
-  /* Unified Bottom Dock: Persistent Question Card + Fountain Pen Ink Bar */
+  /* Unified Bottom Dock: Persistent Watson Question Card + Fountain Pen Ink Bar */
   .bottom-dock-wrap {
     position: fixed;
     bottom: 0;
@@ -386,15 +386,15 @@
     z-index: 35;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 -6px 24px rgba(35, 24, 16, 0.22);
+    box-shadow: 0 -6px 24px rgba(28, 20, 14, 0.26);
   }
 
   .bottom-question-dock {
-    background: #F4E9D4;
+    background: #F3E7D0;
     border-top: 2px solid var(--brass);
-    border-bottom: 1px solid rgba(130, 100, 62, 0.3);
+    border-bottom: 1px solid rgba(130, 100, 62, 0.32);
     padding: 9px 14px 10px;
-    color: #261C14;
+    color: #241A13;
     cursor: pointer;
   }
 
@@ -405,7 +405,7 @@
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 800;
-    color: var(--burgundy);
+    color: var(--watson-blue);
     margin-bottom: 4px;
   }
 
@@ -413,7 +413,7 @@
     font-size: 13.5px;
     line-height: 1.54;
     font-weight: 600;
-    color: #241A13;
+    color: #221811;
     word-break: keep-all;
   }
 
@@ -460,7 +460,7 @@
   }
 
   .drawer-btn {
-    background: rgba(29, 78, 122, 0.52);
+    background: rgba(27, 73, 117, 0.55);
     border: 1px solid rgba(136, 178, 224, 0.45);
     color: #EAF2FF;
     border-radius: 9px;
@@ -474,23 +474,24 @@
 
   .commit-btn {
     flex: 1;
-    background: linear-gradient(135deg, #8B2635 0%, #691A26 100%);
+    background: linear-gradient(135deg, #B81D24 0%, #861117 100%);
     color: #FFF9F0;
-    border: 1px solid rgba(229, 196, 123, 0.32);
+    border: 1px solid rgba(232, 199, 123, 0.35);
     border-radius: 9px;
     padding: 11px 12px;
     font-family: var(--font-serif);
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 3px 10px rgba(184, 29, 36, 0.35);
   }
 
-  /* Pre-Reading Question Gate Modal — Warm Mahogany & Parchment Briefing */
+  /* Pre-Reading Question Gate Modal — Watson's Notebook Briefing */
   .gate-overlay {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(30, 21, 15, 0.78);
+    background: rgba(24, 17, 12, 0.80);
     backdrop-filter: blur(3px);
     display: none;
     align-items: center;
@@ -509,7 +510,7 @@
     border-radius: 14px;
     padding: 24px 20px;
     color: var(--ink-main);
-    box-shadow: 0 18px 44px rgba(24, 16, 10, 0.45);
+    box-shadow: 0 18px 44px rgba(18, 12, 8, 0.52);
   }
 
   .gate-stage-pill {
@@ -518,7 +519,7 @@
     font-size: 11px;
     font-weight: 800;
     color: #FFF9F0;
-    background: var(--burgundy);
+    background: var(--watson-blue);
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -541,11 +542,11 @@
 
   .gate-q-box {
     background: var(--parchment-warm);
-    border-left: 4px solid var(--burgundy);
+    border-left: 4px solid var(--watson-blue);
     padding: 14px 14px;
     border-radius: 6px;
     font-size: 15.5px;
-    line-height: 1.65;
+    line-height: 1.68;
     font-weight: 700;
     color: #231912;
     margin-bottom: 14px;
@@ -559,38 +560,41 @@
     margin-bottom: 20px;
   }
 
-  /* Holmes Gaze Dissection Screen — Warm 221B Study & Lamp-lit Paper */
+  /* =====================================================================
+     HOLMES GAZE DISSECTION SCREEN — HIGH-IMPACT DEDUCTION STAGE (RESTORED!)
+     ===================================================================== */
   .holmes-screen {
-    background: #EFE4D0;
-    color: var(--ink-main);
-    padding-bottom: calc(34px + var(--safe-bottom));
+    background: radial-gradient(circle at 50% 18%, #241C1A 0%, #110F12 78%);
+    color: #F4EDE2;
+    padding-bottom: calc(36px + var(--safe-bottom));
   }
 
   .holmes-header {
-    background: var(--wood-dark);
-    border-bottom: 2px solid var(--brass);
+    background: #1A1518;
+    border-bottom: 2px solid var(--scarlet-bright);
     padding: calc(14px + var(--safe-top)) 16px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #F7EFE0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
   }
 
   .holmes-header-title {
     font-size: 16px;
     font-weight: 800;
-    color: var(--brass-light);
+    color: #FF757C;
+    letter-spacing: -0.01em;
   }
 
   .holmes-score-pill {
     font-family: var(--font-sans);
     font-size: 12px;
-    font-weight: 700;
-    background: rgba(139, 38, 53, 0.35);
-    border: 1px solid var(--brass-light);
-    padding: 4px 10px;
+    font-weight: 800;
+    background: rgba(184, 29, 36, 0.32);
+    border: 1px solid var(--scarlet-bright);
+    padding: 4px 11px;
     border-radius: 999px;
-    color: #FFF6E8;
+    color: #FFE2E4;
   }
 
   .holmes-illus-wrap {
@@ -598,39 +602,39 @@
   }
 
   .holmes-illus-wrap .illus-frame {
-    border-color: var(--burgundy);
-    box-shadow: 0 6px 18px rgba(72, 46, 28, 0.18);
+    border: 2px solid var(--scarlet-bright);
+    box-shadow: 0 0 28px rgba(230, 57, 70, 0.36);
   }
 
   .clue-stage {
     padding: 12px 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
   }
 
   .clue-card {
-    background: #FCF8F0;
-    border: 1px solid var(--border-sepia);
+    background: #1C191E;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     padding: 16px;
-    box-shadow: 0 4px 14px rgba(58, 42, 26, 0.08);
-    animation: cardSlideUp 0.38s ease forwards;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    animation: cardImpactIn 0.40s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
   }
 
   .clue-card.synced {
-    border: 2px solid var(--burgundy);
-    background: linear-gradient(180deg, #FFFDF8 0%, #F7ECDA 100%);
-    box-shadow: 0 6px 20px rgba(139, 38, 53, 0.16);
+    border: 1.8px solid #E63946;
+    background: linear-gradient(180deg, rgba(184, 29, 36, 0.28) 0%, #1C191E 100%);
+    box-shadow: 0 0 26px rgba(230, 57, 70, 0.32);
   }
 
   .clue-card.missed {
-    border: 1.5px solid rgba(181, 137, 56, 0.55);
+    border: 1px solid rgba(232, 199, 123, 0.45);
   }
 
-  @keyframes cardSlideUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes cardImpactIn {
+    0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .clue-status-row {
@@ -641,31 +645,33 @@
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 800;
-    color: var(--ink-muted);
+    color: #D7CBB8;
   }
 
   .badge-sync {
-    background: var(--burgundy);
-    color: #FFF9F0;
-    padding: 3px 9px;
+    background: linear-gradient(135deg, #E63946, #B81D24);
+    color: #FFF;
+    padding: 3px 10px;
     border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(230, 57, 70, 0.45);
   }
 
   .badge-miss {
-    background: #E8D9BE;
-    color: #5C4322;
-    padding: 3px 9px;
+    background: #362E28;
+    color: #E8C77B;
+    border: 1px solid rgba(232, 199, 123, 0.35);
+    padding: 3px 10px;
     border-radius: 6px;
   }
 
   .clue-quote {
     font-size: 15px;
     line-height: 1.72;
-    color: #211710;
-    background: var(--parchment-warm);
+    color: #FFF9F0;
+    background: rgba(0, 0, 0, 0.38);
     padding: 11px 13px;
     border-radius: 8px;
-    border-left: 3.5px solid var(--burgundy);
+    border-left: 3.5px solid var(--scarlet-bright);
     margin-bottom: 12px;
   }
 
@@ -674,38 +680,47 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 11px;
     font-family: var(--font-sans);
     font-size: 11.5px;
   }
 
   .chain-step {
-    background: #F2E5CE;
-    border: 1px solid rgba(181, 137, 56, 0.45);
-    color: #3D2B18;
+    background: rgba(198, 156, 78, 0.16);
+    border: 1px solid rgba(232, 199, 123, 0.4);
+    color: #F5DD9E;
     padding: 4px 8px;
     border-radius: 6px;
   }
 
   .chain-arrow {
-    color: var(--burgundy);
+    color: #FF6B72;
     font-weight: 800;
   }
 
+  .holmes-voice-tag {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brass-light);
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+  }
+
   .clue-explain {
-    font-size: 14px;
-    line-height: 1.74;
-    color: #3A2E24;
+    font-size: 14.5px;
+    line-height: 1.76;
+    color: #E7DFD2;
   }
 
   .watson-miss-note {
-    background: #EAF1F8;
-    border: 1px solid rgba(29, 78, 122, 0.32);
+    background: rgba(27, 73, 117, 0.28);
+    border: 1px solid rgba(122, 166, 224, 0.42);
     border-radius: 10px;
     padding: 13px 15px;
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: #1B3652;
+    font-size: 13.8px;
+    line-height: 1.68;
+    color: #DCE9FF;
   }
 
   /* Modals (Drawer, Glossary, Library, TOC) */
@@ -713,7 +728,7 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: rgba(28, 20, 14, 0.72);
+    background: rgba(18, 13, 9, 0.78);
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -779,7 +794,7 @@
   }
   .glossary-term {
     font-weight: 800;
-    color: var(--burgundy);
+    color: var(--scarlet);
     font-size: 15px;
     margin-bottom: 4px;
   }
@@ -826,20 +841,22 @@
   }
 
   .lib-sentence.watson {
-    background: rgba(29, 78, 122, 0.14);
+    background: rgba(27, 73, 117, 0.14);
     border-bottom: 2px solid var(--watson-blue);
   }
   .lib-sentence.holmes {
-    background: rgba(139, 38, 53, 0.14);
-    border-bottom: 2px solid var(--burgundy);
+    background: rgba(184, 29, 36, 0.14);
+    border-bottom: 2px solid var(--scarlet);
   }
   .lib-sentence.both {
-    background: rgba(181, 137, 56, 0.28);
-    border-bottom: 2.5px solid var(--burgundy);
+    background: rgba(230, 57, 70, 0.24);
+    border-bottom: 2.5px solid var(--scarlet);
     font-weight: 700;
   }
 
-  /* Warm Brass & Burgundy Impact VFX (Non-horror, classic literary feel) */
+  /* =====================================================================
+     FULL-STRENGTH MULTI-SENSORY IMPACT VFX ENGINE
+     ===================================================================== */
   #fxCanvas {
     position: fixed;
     inset: 0;
@@ -850,75 +867,128 @@
   .flash-overlay {
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle, rgba(245, 212, 138, 0.38) 0%, rgba(181, 137, 56, 0.15) 100%);
+    background: radial-gradient(circle, rgba(255, 224, 175, 0.55) 0%, rgba(184, 29, 36, 0.42) 100%);
     opacity: 0;
     pointer-events: none;
     z-index: 95;
   }
   .flash-overlay.boom {
-    animation: flashAnim 0.42s ease-out forwards;
+    animation: flashAnim 0.48s ease-out forwards;
   }
   @keyframes flashAnim {
     0% { opacity: 1; }
     100% { opacity: 0; }
   }
 
+  /* Double Shockwave Rings */
+  .shockwave-ring {
+    position: fixed;
+    top: 36%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    border-radius: 50%;
+    border: 4px solid #FF6B72;
+    box-shadow: 0 0 24px rgba(230, 57, 70, 0.8), inset 0 0 16px rgba(255, 214, 153, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 98;
+  }
+  .shockwave-ring.ring2 {
+    border-color: #F4C96B;
+    border-width: 3px;
+  }
+  .shockwave-ring.pulse {
+    animation: shockwaveExpand 0.68s cubic-bezier(0.12, 0.8, 0.28, 1) forwards;
+  }
+  .shockwave-ring.ring2.pulse {
+    animation: shockwaveExpand 0.82s 0.08s cubic-bezier(0.12, 0.8, 0.28, 1) forwards;
+  }
+  @keyframes shockwaveExpand {
+    0% { transform: scale(0.5); opacity: 0.95; }
+    100% { transform: scale(3.8); opacity: 0; }
+  }
+
   .wax-stamp-wrap {
     position: fixed;
     top: 36%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(2.0) rotate(-12deg);
+    transform: translate(-50%, -50%) scale(2.4) rotate(-16deg);
     z-index: 105;
     pointer-events: none;
     opacity: 0;
   }
   .wax-stamp-wrap.slam {
-    animation: stampSlam 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: stampSlam 0.96s cubic-bezier(0.14, 1, 0.28, 1) forwards;
   }
   @keyframes stampSlam {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(2.1) rotate(-14deg); }
-    18% { opacity: 1; transform: translate(-50%, -50%) scale(0.95) rotate(-5deg); }
-    28% { opacity: 1; transform: translate(-50%, -50%) scale(1.02) rotate(-6deg); }
-    78% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-6deg); }
-    100% { opacity: 0; transform: translate(-50%, -54%) scale(0.96) rotate(-6deg); }
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(2.5) rotate(-18deg); }
+    16% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-6deg); }
+    26% { opacity: 1; transform: translate(-50%, -50%) scale(1.04) rotate(-7deg); }
+    78% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-7deg); }
+    100% { opacity: 0; transform: translate(-50%, -54%) scale(0.95) rotate(-7deg); }
   }
 
   .wax-seal {
-    width: 134px;
-    height: 134px;
+    width: 142px;
+    height: 142px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #A83242 0%, #7C1E2B 68%, #54111B 100%);
-    border: 3.5px dashed rgba(245, 214, 148, 0.8);
-    box-shadow: 0 10px 26px rgba(42, 24, 14, 0.45), inset 0 0 14px rgba(36, 8, 12, 0.55);
+    background: radial-gradient(circle at 35% 30%, #E63946 0%, #9E1118 65%, #5C070C 100%);
+    border: 4px dashed rgba(255, 220, 158, 0.8);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), inset 0 0 18px rgba(40, 0, 0, 0.78);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #FFF7E8;
+    color: #FFF6E8;
     text-align: center;
     padding: 10px;
   }
   .wax-seal-main {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 900;
     letter-spacing: -0.02em;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
   }
   .wax-seal-combo {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 800;
-    color: #F7DDA0;
+    color: #FFE09E;
     margin-top: 3px;
   }
 
   .screen-shake {
-    animation: shakeAnim 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    animation: shakeAnim 0.40s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   }
   @keyframes shakeAnim {
-    15%, 85% { transform: translate3d(-2px, 1px, 0); }
-    30%, 70% { transform: translate3d(3px, -2px, 0); }
-    50% { transform: translate3d(-3px, 1px, 0); }
+    10%, 90% { transform: translate3d(-4px, 3px, 0); }
+    20%, 80% { transform: translate3d(6px, -4px, 0); }
+    30%, 50%, 70% { transform: translate3d(-7px, 3px, 0); }
+    40%, 60% { transform: translate3d(7px, -3px, 0); }
+  }
+
+  .miss-slash {
+    position: fixed;
+    top: 42%;
+    left: -10%;
+    width: 120%;
+    height: 3.5px;
+    background: linear-gradient(90deg, transparent, #E63946, #FFD6DA, #E63946, transparent);
+    box-shadow: 0 0 12px rgba(230, 57, 70, 0.85);
+    transform: rotate(-16deg) scaleX(0);
+    z-index: 104;
+    pointer-events: none;
+  }
+  .miss-slash.cut {
+    animation: slashAnim 0.46s ease-out forwards;
+  }
+  @keyframes slashAnim {
+    0% { transform: rotate(-16deg) scaleX(0); opacity: 1; }
+    45% { transform: rotate(-16deg) scaleX(1); opacity: 1; }
+    100% { transform: rotate(-16deg) scaleX(1); opacity: 0; }
   }
 
   .toast {
@@ -926,7 +996,7 @@
     bottom: 148px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(43, 32, 25, 0.95);
+    background: rgba(36, 27, 21, 0.96);
     color: #FAF0DF;
     border: 1px solid var(--brass);
     padding: 9px 16px;
@@ -958,8 +1028,8 @@
     <div class="cover-frame">
       <div class="cover-meta-box" id="coverStatsBox">
         <div><strong>📖 수록 분량:</strong> 제1부 제1장 「셜록 홈스 씨」 100% 무삭제 완역 (구간당 약 40문장 호흡 · 전 4구간)</div>
-        <div><strong>✒️ 플레이 방식:</strong> 독서 시작 전 브리핑과 하단 상시 질문창을 보며 40여 문장의 원문에 만년필 밑줄을 긋고, <strong>홈스의 시선</strong>과 대조합니다.</div>
-        <div id="saveProgressText" style="margin-top:6px; color:#E5C47B;"></div>
+        <div><strong>✒️ 플레이 방식:</strong> <strong>왓슨의 시선</strong>으로 40여 문장의 원문을 추리하며 만년필 밑줄을 긋고, <strong>홈스의 시선</strong>에서 명탐정의 직접적인 가르침과 정면으로 대조합니다.</div>
+        <div id="saveProgressText" style="margin-top:6px; color:#E8C77B;"></div>
       </div>
 
       <button class="btn-primary" id="startBtn" onclick="startOrResume()">✒️ 제1장 첫 구간부터 수사 시작하기</button>
@@ -968,7 +1038,7 @@
     </div>
 
     <div style="font-family:var(--font-sans); font-size:11.5px; color:#C4B49C;">
-      사운드와 햅틱 효과를 켜시면 만년필 필기감과 추리 감식 효과를 온전히 즐길 수 있습니다.
+      사운드와 햅틱 효과를 켜시면 만년필 필기감과 시선 동조 타격감을 온전히 즐길 수 있습니다.
     </div>
   </section>
 
@@ -988,11 +1058,11 @@
 
     <main class="reader-body" id="readerBody"></main>
 
-    <!-- Persistent Bottom Question Dock + Action Bar -->
+    <!-- Persistent Bottom Watson Question Dock + Action Bar -->
     <div class="bottom-dock-wrap" id="bottomDockWrap">
       <div class="bottom-question-dock" id="bottomQuestionDock" onclick="toggleBottomQuestion()">
         <div class="bqd-head">
-          <span id="bqdStep">🔍 역추리 질문 · 아래 단서 4문장을 찾아 밑줄 그으세요</span>
+          <span id="bqdStep">✒️ 왓슨의 수첩 · 아래 단서 4문장을 찾아 밑줄 그으세요</span>
           <span id="bqdToggle">접기 ▼</span>
         </div>
         <div class="bqd-text" id="bqdText"></div>
@@ -1013,7 +1083,7 @@
   <section class="screen holmes-screen" id="holmesScreen">
     <header class="holmes-header">
       <div>
-        <div style="font-family:var(--font-sans); font-size:11px; color:#E5C47B;">221B BAKER STREET · DEDUCTION NOTES</div>
+        <div style="font-family:var(--font-sans); font-size:11px; color:#E8C77B;">THE SCIENCE OF DEDUCTION</div>
         <div class="holmes-header-title">👁️ 홈스의 시선 — 사건의 해부</div>
       </div>
       <div class="holmes-score-pill" id="holmesSyncPill">동조 0 / 4</div>
@@ -1031,7 +1101,7 @@
   <!-- PRE-READING QUESTION GATE MODAL -->
   <div class="gate-overlay" id="gateOverlay">
     <div class="gate-card">
-      <div class="gate-stage-pill" id="gateStagePill">🔍 독서 시작 전 · 수사 목표 브리핑</div>
+      <div class="gate-stage-pill" id="gateStagePill">✒️ 왓슨의 시선 · 독서 전 추리 목표</div>
       <div class="gate-kicker" id="gateKicker">제1부 제1장 · 구간 1-1</div>
       <h2 class="gate-title" id="gateTitle">전장의 총탄, 런던의 고독과 크라이테리언 바의 재회</h2>
       <div class="gate-q-box" id="gateQuestion"></div>
@@ -1087,6 +1157,9 @@
   <!-- VFX OVERLAYS -->
   <canvas id="fxCanvas"></canvas>
   <div class="flash-overlay" id="flashOverlay"></div>
+  <div class="shockwave-ring" id="shockRing1"></div>
+  <div class="shockwave-ring ring2" id="shockRing2"></div>
+  <div class="miss-slash" id="missSlash"></div>
   <div class="wax-stamp-wrap" id="waxStampWrap">
     <div class="wax-seal">
       <div class="wax-seal-main" id="waxSealMain">시선 동조!</div>
@@ -1122,7 +1195,7 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = "scarlet_unabridged_engine_v3";
+  const STORAGE_KEY = "scarlet_unabridged_engine_v4";
   let state = {
     currentSecIndex: 0,
     completed: {},
@@ -1230,84 +1303,95 @@
     } catch (e) {}
   }
 
+  // Heavy multi-layered impact audio for Holmes's Gaze sync
   function playSyncImpactSound(combo) {
     try {
       initAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
 
-      // 1. Warm mahogany desk stamp thump
+      // 1. Sub-bass punch drop
       const sub = audioCtx.createOscillator();
       const subGain = audioCtx.createGain();
       sub.type = "sine";
-      sub.frequency.setValueAtTime(112, now);
-      sub.frequency.exponentialRampToValueAtTime(38, now + 0.30);
-      subGain.gain.setValueAtTime(0.28, now);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      sub.frequency.setValueAtTime(126, now);
+      sub.frequency.exponentialRampToValueAtTime(28, now + 0.36);
+      subGain.gain.setValueAtTime(0.38, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
       sub.connect(subGain);
       subGain.connect(audioCtx.destination);
       sub.start(now);
-      sub.stop(now + 0.34);
+      sub.stop(now + 0.40);
 
-      // 2. Wax seal crisp press
-      const snapLen = Math.floor(audioCtx.sampleRate * 0.07);
+      // 2. Wax seal crisp snap burst
+      const snapLen = Math.floor(audioCtx.sampleRate * 0.085);
       const snapBuf = audioCtx.createBuffer(1, snapLen, audioCtx.sampleRate);
       const sd = snapBuf.getChannelData(0);
-      for (let i = 0; i < snapLen; i++) sd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapLen * 0.25));
+      for (let i = 0; i < snapLen; i++) sd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapLen * 0.24));
       const snapSrc = audioCtx.createBufferSource();
       snapSrc.buffer = snapBuf;
       const snapFilter = audioCtx.createBiquadFilter();
       snapFilter.type = "bandpass";
-      snapFilter.frequency.value = 1750;
+      snapFilter.frequency.value = 1850;
       const snapGain = audioCtx.createGain();
-      snapGain.gain.value = 0.20;
+      snapGain.gain.value = 0.28;
       snapSrc.connect(snapFilter);
       snapFilter.connect(snapGain);
       snapGain.connect(audioCtx.destination);
       snapSrc.start(now);
 
-      // 3. Warm Violin Harmonic Chord
-      const pitchMult = Math.pow(1.065, Math.min(combo - 1, 5));
+      // 3. Dramatic Ascending Violin Chord
+      const pitchMult = Math.pow(1.07, Math.min(combo - 1, 5));
       const freqs = [293.66, 369.99, 440.0, 587.33].map(f => f * pitchMult);
       freqs.forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-        osc.type = idx % 2 === 0 ? "triangle" : "sine";
+        osc.type = idx % 2 === 0 ? "sawtooth" : "triangle";
         osc.frequency.setValueAtTime(freq, now + 0.03);
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2400, now + 0.03);
         g.gain.setValueAtTime(0.001, now + 0.03);
-        g.gain.linearRampToValueAtTime(0.065, now + 0.12);
-        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.80);
-        osc.connect(g);
+        g.gain.linearRampToValueAtTime(0.07, now + 0.13);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.88);
+        osc.connect(lp);
+        lp.connect(g);
         g.connect(audioCtx.destination);
         osc.start(now + 0.03);
-        osc.stop(now + 0.84);
+        osc.stop(now + 0.90);
       });
     } catch (e) {}
   }
 
-  // Gentle brass pocket-watch chime for Holmes-only clues (calm, non-horror)
-  function playGentleNoteSound() {
+  function playMissSlashSound() {
     try {
       initAudio();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
+      const len = Math.floor(audioCtx.sampleRate * 0.24);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 3.2;
+      bp.frequency.setValueAtTime(2400, now);
+      bp.frequency.exponentialRampToValueAtTime(420, now + 0.24);
       const g = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(392.0, now + 0.28);
-      g.gain.setValueAtTime(0.07, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
-      osc.connect(g);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      src.connect(bp);
+      bp.connect(g);
       g.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.32);
+      src.start(now);
     } catch (e) {}
   }
 
-  function triggerVibrate(ms) {
+  function triggerVibrate(pattern) {
     if (navigator.vibrate) {
-      try { navigator.vibrate(ms); } catch (e) {}
+      try { navigator.vibrate(pattern); } catch (e) {}
     }
   }
 
@@ -1345,16 +1429,16 @@
     canvas.height = window.innerHeight;
     const cx = canvas.width * 0.5;
     const cy = canvas.height * 0.36;
-    const colors = ["#E5C47B", "#F5DFA9", "#D49B42", "#FFF6DF", "#9E3342"];
+    const colors = ["#E63946", "#FF6B72", "#F4C96B", "#FFF3D6", "#B81D24"];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-      const speed = 3.0 + Math.random() * 7.5;
+      const speed = 3.5 + Math.random() * 9.0;
       particles.push({
         x: cx,
         y: cy,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.2,
-        size: 2.4 + Math.random() * 3.5,
+        vy: Math.sin(angle) * speed - 2.6,
+        size: 2.6 + Math.random() * 4.0,
         color: colors[i % colors.length],
         alpha: 1
       });
@@ -1369,8 +1453,8 @@
     particles.forEach(p => {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.22;
-      p.alpha -= 0.022;
+      p.vy += 0.25;
+      p.alpha -= 0.021;
       if (p.alpha > 0) {
         ctx.globalAlpha = p.alpha;
         ctx.fillStyle = p.color;
@@ -1399,6 +1483,14 @@
     void flash.offsetWidth;
     flash.classList.add("boom");
 
+    const r1 = document.getElementById("shockRing1");
+    const r2 = document.getElementById("shockRing2");
+    r1.classList.remove("pulse");
+    r2.classList.remove("pulse");
+    void r1.offsetWidth;
+    r1.classList.add("pulse");
+    r2.classList.add("pulse");
+
     const labels = ["시선 동조!", "완벽 간파!", "전율의 일치!", "명탐정의 눈!"];
     document.getElementById("waxSealMain").textContent = labels[Math.min(combo - 1, labels.length - 1)];
     document.getElementById("waxSealCombo").textContent = "COMBO ×" + combo;
@@ -1408,9 +1500,18 @@
     void stamp.offsetWidth;
     stamp.classList.add("slam");
 
-    spawnParticles(32);
+    spawnParticles(42);
     playSyncImpactSound(combo);
-    triggerVibrate([30, 25, 45]);
+    triggerVibrate([40, 30, 60]);
+  }
+
+  function triggerMissFX() {
+    const slash = document.getElementById("missSlash");
+    slash.classList.remove("cut");
+    void slash.offsetWidth;
+    slash.classList.add("cut");
+    playMissSlashSound();
+    triggerVibrate(20);
   }
 
   function switchScreen(id) {
@@ -1455,12 +1556,12 @@
 
   window.openGate = function() {
     const sec = allSections[state.currentSecIndex];
-    document.getElementById("gateStagePill").textContent = "🔍 독서 시작 전 · 수사 목표 브리핑";
+    document.getElementById("gateStagePill").textContent = "✒️ 왓슨의 시선 · 독서 전 추리 목표";
     document.getElementById("gateKicker").textContent = `${sec.partLabel} · ${sec.code}`;
     document.getElementById("gateTitle").textContent = sec.title;
     document.getElementById("gateQuestion").textContent = sec.question;
-    document.getElementById("gateRule").innerHTML = `원문 전체 <b>${sec.sentences.length}문장</b>을 통독하며 셜록 홈스가 포착할 결정적 단서 <b>${sec.clues.length}문장</b>에 만년필 밑줄을 그으세요. (최대 잉크 <b>${sec.maxInk}방울</b> · 읽는 동안과 다시 올라가 밑줄을 그을 때도 <b>하단 질문창</b>에서 질문을 계속 확인할 수 있습니다.)`;
-    document.getElementById("gateActionBtn").textContent = "✒️ 질문을 염두에 두고 본문 읽기 시작";
+    document.getElementById("gateRule").innerHTML = `원문 전체 <b>${sec.sentences.length}문장</b>을 통독하며 왓슨의 추리 과제에 해당하는 결정적 단서 <b>${sec.clues.length}문장</b>에 만년필 밑줄을 그으세요. (최대 잉크 <b>${sec.maxInk}방울</b> · 위로 올라가 밑줄을 고칠 때도 <b>하단 질문창</b>에서 계속 확인할 수 있습니다.)`;
+    document.getElementById("gateActionBtn").textContent = "✒️ 수첩을 펼치고 본문 읽기 시작";
     document.getElementById("gateOverlay").classList.add("active");
   };
 
@@ -1486,10 +1587,9 @@
     document.getElementById("glossaryBadge").textContent = (sec.glossary || []).length;
     document.getElementById("readingIllusFrame").innerHTML = sec.svg;
 
-    // Populate Persistent Bottom Question Dock (expanded by default)
     const dock = document.getElementById("bottomQuestionDock");
     dock.classList.remove("collapsed");
-    document.getElementById("bqdStep").textContent = `🔍 역추리 질문 (결정적 단서 ${sec.clues.length}문장 포착)`;
+    document.getElementById("bqdStep").textContent = `✒️ 왓슨의 수첩 · 결정적 단서 ${sec.clues.length}문장 포착`;
     document.getElementById("bqdToggle").textContent = "접기 ▼";
     document.getElementById("bqdText").textContent = sec.question;
 
@@ -1513,11 +1613,10 @@
       html += `</p>`;
     });
 
-    // Post-Reading Question Card at the end of the passage
     html += `
       <div class="post-question-card" id="postQuestionCard">
-        <div class="post-q-badge">🔍 독서 후 역추리 질문 · 단서 확정</div>
-        <h3 class="post-q-title">${sec.code} 본문 통독 완료 — 이제 단서를 대조하십시오</h3>
+        <div class="post-q-badge">✒️ 왓슨의 독서 후 추리 점검</div>
+        <h3 class="post-q-title">${sec.code} 본문 통독 완료 — 이제 홈스의 시선과 대조할 차례다</h3>
         <div class="post-q-box">${sec.question}</div>
         <div class="post-q-status" id="postQStatusText"></div>
         <button class="btn-primary" onclick="commitUnderlines()">👁️ 왓슨의 밑줄 마감 · 홈스의 시선 대조하기</button>
@@ -1556,7 +1655,7 @@
 
     const postStatus = document.getElementById("postQStatusText");
     if (postStatus) {
-      postStatus.innerHTML = `현재 왓슨의 만년필로 밑줄 그은 문장: <b>${used}개</b> / 최대 <b>${maxInk}방울</b> (핵심 단서 <b>${sec.clues.length}문장</b> 포함 여부 대조 · 위로 올라가 밑줄을 수정할 때도 하단 질문창이 계속 유지됩니다.)`;
+      postStatus.innerHTML = `현재 내 만년필로 밑줄 그은 문장: <b>${used}개</b> / 최대 <b>${maxInk}방울</b> (본문 위쪽으로 다시 올라가 밑줄을 고칠 때도 하단 질문창이 계속 유지됩니다.)`;
     }
   }
 
@@ -1590,7 +1689,7 @@
     const sec = allSections[state.currentSecIndex];
     const body = document.getElementById("drawerBody");
     if (selectedIndices.length === 0) {
-      body.innerHTML = `<p style="color:#635343; text-align:center; padding:24px 0;">아직 만년필로 밑줄을 그은 문장이 없습니다.<br>본문에서 결정적 단서라고 생각되는 문장을 눌러보세요.</p>`;
+      body.innerHTML = `<p style="color:#615141; text-align:center; padding:24px 0;">아직 만년필로 밑줄을 그은 문장이 없습니다.<br>본문에서 결정적 단서라고 생각되는 문장을 눌러보세요.</p>`;
     } else {
       const sorted = [...selectedIndices].sort((a, b) => a - b);
       body.innerHTML = sorted.map((idx, n) => `
@@ -1621,7 +1720,7 @@
     const list = sec.glossary || [];
     const body = document.getElementById("glossaryBody");
     if (list.length === 0) {
-      body.innerHTML = `<p style="color:#635343;">이 구간에 등록된 역주 해설이 없습니다.</p>`;
+      body.innerHTML = `<p style="color:#615141;">이 구간에 등록된 역주 해설이 없습니다.</p>`;
     } else {
       body.innerHTML = list.map(g => `
         <div class="glossary-item">
@@ -1635,17 +1734,17 @@
 
   window.openTocModal = function() {
     const body = document.getElementById("tocBody");
-    let html = `<div style="font-family:var(--font-sans); font-size:12.5px; color:#635343; margin-bottom:12px;">구간당 약 40문장 호흡으로 구성된 무삭제 완역 구간을 자유롭게 선택할 수 있습니다.</div>`;
+    let html = `<div style="font-family:var(--font-sans); font-size:12.5px; color:#615141; margin-bottom:12px;">구간당 약 40문장 호흡으로 구성된 무삭제 완역 구간을 자유롭게 선택할 수 있습니다.</div>`;
 
     allSections.forEach((sec, idx) => {
       const done = state.completed[sec.id];
       html += `
         <div class="toc-card" onclick="closeModal('tocModal'); loadSection(${idx}, true);">
           <div>
-            <div style="font-family:var(--font-sans); font-size:11.5px; font-weight:700; color:var(--burgundy);">${sec.code} · 원문 ${sec.sentences.length}문장 완역</div>
+            <div style="font-family:var(--font-sans); font-size:11.5px; font-weight:700; color:var(--scarlet);">${sec.code} · 원문 ${sec.sentences.length}문장 완역</div>
             <div style="font-weight:800; font-size:15px; margin-top:2px;">${sec.title}</div>
           </div>
-          <div style="font-family:var(--font-sans); font-size:12px; font-weight:700; color:${done ? "#1D4E7A" : "#7A6A58"};">
+          <div style="font-family:var(--font-sans); font-size:12px; font-weight:700; color:${done ? "#1B4975" : "#7A6A58"};">
             ${done ? `✅ 동조 ${done.synced}/${done.total}` : "미완료 →"}
           </div>
         </div>
@@ -1653,7 +1752,7 @@
     });
 
     html += `<hr style="border:none; border-top:1px solid var(--border-sepia); margin:16px 0;">`;
-    html += `<div style="font-family:var(--font-sans); font-size:12px; font-weight:700; color:#635343; margin-bottom:8px;">『주홍색 연구』 전체 14장 구성 로드맵</div>`;
+    html += `<div style="font-family:var(--font-sans); font-size:12px; font-weight:700; color:#615141; margin-bottom:8px;">『주홍색 연구』 전체 14장 구성 로드맵</div>`;
 
     window.NOVEL_OUTLINE.forEach(item => {
       const loaded = Boolean(window.SHERLOCK_CHAPTERS[item.ch]);
@@ -1661,7 +1760,7 @@
         <div class="toc-card ${loaded ? "" : "locked"}">
           <div>
             <div style="font-weight:700; font-size:14px;">${item.title}</div>
-            <div style="font-family:var(--font-sans); font-size:11.5px; color:#635343;">${loaded ? "100% 무삭제 완역 탑재 완료" : "추후 무삭제 모듈 추가 예정"}</div>
+            <div style="font-family:var(--font-sans); font-size:11.5px; color:#615141;">${loaded ? "100% 무삭제 완역 탑재 완료" : "추후 무삭제 모듈 추가 예정"}</div>
           </div>
           <div style="font-family:var(--font-sans); font-size:11.5px; font-weight:700;">${loaded ? "수록됨" : "대기중"}</div>
         </div>
@@ -1676,7 +1775,7 @@
     const body = document.getElementById("libraryBody");
     const doneKeys = Object.keys(state.completed);
     if (doneKeys.length === 0) {
-      body.innerHTML = `<p style="text-align:center; color:#635343; padding:26px 0;">아직 수사를 마친 구간이 없습니다.<br>구간을 완료하면 왓슨의 밑줄(남색)과 홈스의 시선(주홍색)이 겹쳐진 이중 주석본으로 소장됩니다.</p>`;
+      body.innerHTML = `<p style="text-align:center; color:#615141; padding:26px 0;">아직 수사를 마친 구간이 없습니다.<br>구간을 완료하면 왓슨의 밑줄(남색)과 홈스의 시선(주홍색)이 겹쳐진 이중 주석본으로 소장됩니다.</p>`;
       document.getElementById("libraryModal").classList.add("active");
       return;
     }
@@ -1691,7 +1790,7 @@
       const rec = state.completed[sec.id];
       if (!rec) return;
       const holmesIndices = sec.clues.map(c => c.sentenceIndex);
-      html += `<h4 style="margin:16px 0 8px; color:var(--burgundy);">${sec.code} · ${sec.title} (동조 ${rec.synced}/${rec.total})</h4>`;
+      html += `<h4 style="margin:16px 0 8px; color:var(--scarlet);">${sec.code} · ${sec.title} (동조 ${rec.synced}/${rec.total})</h4>`;
       let sCursor = 0;
       sec.paragraphs.forEach(pCount => {
         html += `<p class="para">`;
@@ -1754,8 +1853,8 @@
       const sampleMiss = sec.sentences[misses[0]];
       stage.innerHTML += `
         <div class="watson-miss-note">
-          <strong>✒️ 왓슨이 짚은 문장에 대한 홈스의 논평:</strong><br>
-          “자네가 주목한 <i>‘${sampleMiss}’</i> 대목도 흥미로운 배경이지만, 사건의 본질을 꿰뚫는 물리적 인과관계는 다음 단서들에 숨어 있네.”
+          <strong>👁️ 홈스의 가르침 — 자네가 짚은 문장에 대하여:</strong><br>
+          “보게나, 왓슨. 자네가 만년필로 표시한 <i>‘${sampleMiss}’</i> 대목도 훌륭한 정황 묘사지만, 그건 현상의 배경일 뿐이라네. 연역 추리의 핵심은 결과로부터 원인을 역산하게 해 주는 결정적 물증을 가려내는 데 있지. 자, 내가 무엇을 보았는지 차례로 짚어 주겠네.”
         </div>
       `;
     }
@@ -1784,8 +1883,7 @@
       triggerSyncFX(comboCount);
     } else {
       comboCount = 0;
-      playGentleNoteSound();
-      triggerVibrate(12);
+      triggerMissFX();
     }
 
     const stage = document.getElementById("clueStage");
@@ -1804,7 +1902,8 @@
         <span class="chain-arrow">→</span>
         <span class="chain-step"><b>결론:</b> ${item.conc}</span>
       </div>
-      <div class="clue-explain">${item.explain}</div>
+      <div class="holmes-voice-tag">👁️ 홈스의 해설</div>
+      <div class="clue-explain">${item.matched ? item.explainSync : item.explainMiss}</div>
     `;
     stage.appendChild(card);
     card.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1820,16 +1919,16 @@
         const nextSec = allSections[state.currentSecIndex + 1];
         wrap.innerHTML = `
           <button class="btn-primary" onclick="loadSection(${state.currentSecIndex + 1}, true)">다음 구간으로 이동: ${nextSec.code} · ${nextSec.title} →</button>
-          <button class="btn-secondary" style="background:#382A21; color:#F7EFE0;" onclick="openLibraryModal()">📖 이중 주석본 서재에서 대조하기</button>
+          <button class="btn-secondary" onclick="openLibraryModal()">📖 이중 주석본 서재에서 대조하기</button>
         `;
       } else {
         wrap.innerHTML = `
           <div class="clue-card synced" style="text-align:center; margin-bottom:12px;">
-            <div style="font-size:18px; font-weight:800; color:#8B2635; margin-bottom:6px;">🏆 제1부 제1장 「셜록 홈스 씨」 100% 무삭제 완독 완료!</div>
-            <div style="font-size:14px; color:#3A2E24;">원서의 모든 문장과 대사를 단 한 줄도 빠짐없이 주파하셨습니다.</div>
+            <div style="font-size:18px; font-weight:800; color:#FFE09E; margin-bottom:6px;">🏆 제1부 제1장 「셜록 홈스 씨」 100% 무삭제 완독 완료!</div>
+            <div style="font-size:14px; color:#EFE4D2;">“훌륭하네, 왓슨! 이제 자네도 사건의 표면을 넘어 이면을 보는 법을 익히기 시작했군.”</div>
           </div>
           <button class="btn-primary" onclick="openLibraryModal()">📖 제1장 전체 이중 주석본 서재 열람</button>
-          <button class="btn-secondary" style="background:#382A21; color:#F7EFE0;" onclick="goCover()">🏠 표지 화면으로 돌아가기</button>
+          <button class="btn-secondary" onclick="goCover()">🏠 표지 화면으로 돌아가기</button>
         `;
       }
     }
